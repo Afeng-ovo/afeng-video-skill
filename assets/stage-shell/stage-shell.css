@@ -1,0 +1,496 @@
+/* 一只阿风｜Neobrutalism + 高仿真教学标准共享舞台壳（严禁 CSS transition / animation，全由 __renderAt 确定性驱动） */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #FFFDF5;
+}
+
+.afeng-canvas {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 顶部 Neobrutalism 章节进度条 */
+.afeng-progress-bar {
+  position: absolute;
+  top: 22px;
+  left: 48px;
+  right: 48px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #FFFFFF;
+  border: 4px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  z-index: 40;
+}
+
+.afeng-step-pill {
+  flex: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #555555;
+  background: #EDE8D5;
+  border: 3px solid #111111;
+  white-space: nowrap;
+}
+
+.afeng-step-pill.is-done {
+  background: #DCFCE7;
+  color: #14532D;
+}
+
+.afeng-step-pill.is-active {
+  background: #FFDB58;
+  color: #111111;
+  box-shadow: 3px 3px 0 #111111;
+  transform: translate(-1px, -1px);
+}
+
+/* 主舞台安全区：底部预留 y: 980-1080px 动态大字幕安全带；禁止 overflow:hidden 以免切掉 .sim-window 阴影 */
+.afeng-stage {
+  position: absolute;
+  top: 96px;
+  left: 48px;
+  right: 48px;
+  bottom: 112px;
+}
+
+/* 阿风角色层（默认停靠在 y=968px 之上，绝不深埋至 66px 字幕禁入区） */
+.afeng-presenter-wrap {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  z-index: 25;
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+
+.afeng-presenter-wrap .afeng-avatar {
+  height: 640px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(10px 10px 0 #111111);
+}
+
+/* 多机位景别：右镜像主讲 / 居中直视 / 右下探头 / 左下角小画中画（bottom:0 用零优先级 :where()，确保场景 .actor-* 自定义底距不被覆盖） */
+:where(.afeng-presenter-wrap.pos-right, .afeng-presenter-wrap.pos-center, .afeng-presenter-wrap.pos-peek-br, .afeng-presenter-wrap.pos-pip-bl, .afeng-presenter-wrap.is-compact) {
+  bottom: 0;
+}
+.afeng-presenter-wrap.pos-right {
+  left: auto;
+  right: 20px;
+}
+.afeng-presenter-wrap.pos-right .afeng-avatar {
+  transform: scaleX(-1);
+  filter: drop-shadow(-10px 10px 0 #111111);
+}
+
+.afeng-presenter-wrap.pos-center {
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.afeng-presenter-wrap.pos-peek-br {
+  left: auto;
+  right: 22px;
+  z-index: 28;
+}
+.afeng-presenter-wrap.pos-peek-br .afeng-avatar {
+  height: 360px;
+  transform: scaleX(-1);
+  filter: drop-shadow(-8px 8px 0 #111111);
+}
+
+.afeng-presenter-wrap.pos-pip-bl {
+  left: 20px;
+  z-index: 28;
+}
+.afeng-presenter-wrap.pos-pip-bl .afeng-avatar {
+  height: 360px;
+  filter: drop-shadow(8px 8px 0 #111111);
+}
+
+.afeng-presenter-wrap.is-compact .afeng-avatar {
+  height: 300px;
+}
+
+/* 克制爆点型画面重点印章（每拍 1-2 个核心关键词/结论锚点，48-72px 高对比大字） */
+.afeng-kw-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 26px;
+  background: #FFDB58;
+  color: #111111;
+  border: 5px solid #111111;
+  box-shadow: 8px 8px 0 #111111;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.afeng-kw-stamp--xl {
+  font-size: 68px;
+  padding: 14px 32px;
+}
+
+.afeng-kw-stamp--danger {
+  background: #FF5C5C;
+  color: #FFFFFF;
+}
+
+/* 仿真软件窗口壳 */
+.sim-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border: 5px solid #111111;
+  box-shadow: 12px 12px 0 #111111;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-window--dark {
+  background: #13151A;
+  color: #F3F4F6;
+}
+
+.sim-chrome {
+  height: 52px;
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  background: #EDE8D5;
+  border-bottom: 4px solid #111111;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111111;
+  z-index: 10;
+}
+
+.sim-window--dark .sim-chrome {
+  background: #1E222A;
+  color: #E5E7EB;
+}
+
+.sim-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.sim-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #111111;
+}
+
+.sim-url-bar {
+  flex: 1;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #FFFFFF;
+  border: 3px solid #111111;
+  font-family: var(--afeng-font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.sim-window--dark .sim-url-bar {
+  background: #111318;
+  color: #D1D5DB;
+  border-color: #374151;
+}
+
+.sim-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sim-cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.sim-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 50px;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(3px 3px 0 rgba(17, 17, 17, 0.85));
+}
+
+.sim-ripple {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  margin-top: -48px;
+  border-radius: 50%;
+  border: 6px solid #111111;
+  background: rgba(255, 219, 88, 0.55);
+  z-index: 55;
+  pointer-events: none;
+}
+
+.nb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #111111;
+  background: #FFDB58;
+  border: 3px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.nb-badge--danger {
+  background: #FF5C5C;
+  color: #FFFFFF;
+}
+
+.nb-badge--success {
+  background: #4ADE80;
+  color: #111111;
+}
+
+/* 通用角色配件叠加层（优先由 POSE_RIG 按姿势精确锚定，CSS 仅作零优先级兜底） */
+:where(.afeng-acc-layer) {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+  transform-origin: center center;
+}
+
+:where(.afeng-acc--sunglasses, .afeng-acc--glasses) {
+  top: 25.4%;
+  left: 31.0%;
+  width: 27.5%;
+  height: 11.2%;
+}
+
+:where(.afeng-acc--sweat) {
+  top: 17%;
+  left: 65%;
+  width: 11%;
+  height: 14%;
+}
+
+:where(.afeng-acc--anger) {
+  top: 11%;
+  left: 61%;
+  width: 11%;
+  height: 11%;
+}
+
+:where(.afeng-acc--question) {
+  top: 4%;
+  left: 66%;
+  width: 12%;
+  height: 14%;
+}
+
+:where(.afeng-presenter-wrap.pos-right .afeng-acc-layer, .afeng-presenter-wrap.pos-peek-br .afeng-acc-layer) {
+  transform: scaleX(-1);
+}
+
+:where(.afeng-presenter-wrap.pos-right .afeng-acc--sunglasses,
+.afeng-presenter-wrap.pos-right .afeng-acc--glasses,
+.afeng-presenter-wrap.pos-peek-br .afeng-acc--sunglasses,
+.afeng-presenter-wrap.pos-peek-br .afeng-acc--glasses) {
+  left: auto;
+  right: 31.0%;
+}
+
+:where(.afeng-presenter-wrap.pos-right .afeng-acc--sweat, .afeng-presenter-wrap.pos-peek-br .afeng-acc--sweat) {
+  left: auto;
+  right: 65%;
+}
+
+:where(.afeng-presenter-wrap.pos-right .afeng-acc--anger, .afeng-presenter-wrap.pos-peek-br .afeng-acc--anger) {
+  left: auto;
+  right: 61%;
+}
+
+:where(.afeng-presenter-wrap.pos-right .afeng-acc--question, .afeng-presenter-wrap.pos-peek-br .afeng-acc--question) {
+  left: auto;
+  right: 66%;
+}
+
+/* 辩论分屏与剧场对话气泡 */
+.afeng-debate-split {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+}
+
+.afeng-debate-pane {
+  position: relative;
+  height: 100%;
+  border: 5px solid #111111;
+  box-shadow: 10px 10px 0 #111111;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.afeng-debate-pane.is-speaking {
+  box-shadow: 14px 14px 0 #111111;
+}
+
+.afeng-debate-pane.is-dimmed {
+  background: #F4EFE0;
+}
+
+.afeng-speech-pop {
+  position: relative;
+  display: inline-block;
+  padding: 16px 24px;
+  background: #FFFFFF;
+  color: #111111;
+  border: 4px solid #111111;
+  box-shadow: 7px 7px 0 #111111;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.3;
+  max-width: 620px;
+}
+
+.afeng-speech-pop--yellow {
+  background: #FFDB58;
+}
+
+.afeng-speech-pop--danger {
+  background: #FF5C5C;
+  color: #FFFFFF;
+}
+
+/* 真实截图主角框与动态仪表盘 */
+.afeng-real-shot {
+  position: relative;
+  background: #111111;
+  border: 5px solid #111111;
+  box-shadow: 12px 12px 0 #111111;
+  overflow: hidden;
+}
+
+.afeng-real-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.afeng-meter {
+  position: relative;
+  height: 38px;
+  background: #EDE8D5;
+  border: 4px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+  overflow: hidden;
+}
+
+.afeng-meter-fill {
+  height: 100%;
+  background: #FFDB58;
+  border-right: 4px solid #111111;
+}
+
+.afeng-meter-fill--danger {
+  background: #FF5C5C;
+}
+
+/* 现代动漫综艺舞台预设（非 Neobrutalism：柔和景深投影、毛玻璃卡片、聚光灯、轻角标） */
+.afeng-presenter-wrap.is-soft-shadow .afeng-avatar {
+  filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.30));
+}
+
+.afeng-presenter-wrap.pos-right.is-soft-shadow .afeng-avatar,
+.afeng-presenter-wrap.pos-peek-br.is-soft-shadow .afeng-avatar {
+  transform: scaleX(-1);
+  filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.30));
+}
+
+.afeng-cinema-card {
+  position: relative;
+  border-radius: 20px;
+  background: #0F172A;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+
+.afeng-glass-bubble {
+  position: relative;
+  display: inline-block;
+  padding: 16px 26px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0F172A;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.20);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.afeng-spotlight {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.afeng-chapter-pill {
+  position: absolute;
+  top: 22px;
+  left: 36px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  z-index: 65;
+}

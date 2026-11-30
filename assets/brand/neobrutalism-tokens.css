@@ -1,0 +1,92 @@
+/* 一只阿风｜Neobrutalism 品牌视觉 Tokens（锁定品牌底色与规范，不限制动态编排） */
+:root {
+  --afeng-bg-start: #FFFDF5;
+  --afeng-bg-mid: #FFF7DC;
+  --afeng-bg-end: #FFF2C2;
+  --afeng-grid-gap: 36px;
+  --afeng-grid-dot: rgba(17, 17, 17, 0.12);
+
+  --afeng-ink: #111111;
+  --afeng-accent: #FFDB58;
+  --afeng-panel-muted: #EDE8D5;
+  --afeng-paper: #FFFFFF;
+  --afeng-danger: #FF5C5C;
+  --afeng-success: #4ADE80;
+
+  --afeng-border-w: 4px;
+  --afeng-border: 4px solid #111111;
+  --afeng-border-heavy: 5px solid #111111;
+  --afeng-shadow-sm: 5px 5px 0 #111111;
+  --afeng-shadow-md: 8px 8px 0 #111111;
+  --afeng-shadow-lg: 12px 12px 0 #111111;
+
+  --afeng-font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --afeng-font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+.afeng-canvas {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  color: var(--afeng-ink);
+  font-family: var(--afeng-font-sans);
+  background:
+    radial-gradient(circle, var(--afeng-grid-dot) 1.5px, transparent 1.5px) 0 0 / var(--afeng-grid-gap) var(--afeng-grid-gap),
+    linear-gradient(155deg, var(--afeng-bg-start) 0%, var(--afeng-bg-mid) 52%, var(--afeng-bg-end) 100%);
+}
+
+.afeng-card {
+  background: var(--afeng-paper);
+  border: var(--afeng-border);
+  box-shadow: var(--afeng-shadow-md);
+}
+
+.afeng-card--muted {
+  background: var(--afeng-panel-muted);
+  border: var(--afeng-border);
+  box-shadow: var(--afeng-shadow-md);
+}
+
+.afeng-card--accent {
+  background: var(--afeng-accent);
+  border: var(--afeng-border-heavy);
+  box-shadow: var(--afeng-shadow-lg);
+}
+
+.afeng-title-beat1 {
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--afeng-ink);
+  background: var(--afeng-accent);
+  border: var(--afeng-border-heavy);
+  box-shadow: var(--afeng-shadow-lg);
+}
+
+.afeng-title-beat2 {
+  display: inline-block;
+  padding: 10px 24px;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--afeng-ink);
+  background: var(--afeng-paper);
+  border: var(--afeng-border-heavy);
+  box-shadow: var(--afeng-shadow-md);
+}
+
+/* 阿风角色图必须透明去白底，使用硬偏移投影自然融入背景；严禁套白色矩形窗框 */
+.afeng-avatar {
+  display: block;
+  height: 650px; /* ~60% of 1080p canvas */
+  width: auto;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(8px 8px 0 #111111);
+  pointer-events: none;
+}

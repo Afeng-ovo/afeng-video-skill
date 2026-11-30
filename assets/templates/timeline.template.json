@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "projectName": "",
+  "profile": "afeng-neobrutalism-v1",
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "voice": {
+    "provider": "index-tts",
+    "refWav": "D:\\AI\\index-tts\\examples\\afeng_lanye_opening.wav",
+    "targetLufs": -16,
+    "breathGapMs": 150
+  },
+  "gates": {
+    "gate1ScriptApproved": { "approved": false, "approvedAt": null, "evidence": null, "snapshotHash": null },
+    "gate2VoiceAndLookApproved": { "approved": false, "approvedAt": null, "evidence": null, "snapshotHash": null },
+    "gate3FinalWatchApproved": { "approved": false, "approvedAt": null, "evidence": null, "snapshotHash": null }
+  },
+  "segments": [
+    {
+      "id": "P01",
+      "title": "开场钩子",
+      "hookOrGoal": "写一句看点：谁对谁做了什么",
+      "layer": "mg",
+      "text": "",
+      "textHash": null,
+      "audioPath": null,
+      "audioHash": null,
+      "rmsPath": null,
+      "durationSec": null,
+      "startSec": 0,
+      "endSec": null,
+      "words": [],
+      "bigTitle": "",
+      "brandAssets": [],
+      "afengPose": "讲解指右态",
+      "sceneHtml": null,
+      "sceneHash": null,
+      "renderPath": null,
+      "renderHash": null,
+      "dirty": {
+        "audio": true,
+        "render": true,
+        "qc": true
+      },
+      "qc": {
+        "status": "pending",
+        "stillnessReport": null,
+        "contactSheet": null
+      }
+    }
+  ]
+}
