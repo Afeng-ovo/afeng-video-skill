@@ -274,6 +274,68 @@ export function lintSceneHtml(html, {file = 'scene.html', baseDir = null} = {}) 
     });
   }
 
+
+  // V2 Rule 4: Warn when scene mentions >=3 AI brands/models but renders zero SVG/img brand icons
+  const mentionedBrands = new Set(
+    [...clean.matchAll(/\b(?:OpenAI|Anthropic|Claude|Gemini|GPT-?\d|DeepSeek|Kimi|Qwen|GLM-?\d|MiniMax|Grok)\b/gi)].map(m => m[0].toLowerCase().replace(/\d.*$/, '')),
+  );
+  const hasBrandIcon = /<svg\b|brand-ico|logo|icon\.(?:png|svg|webp)/i.test(clean);
+  if (mentionedBrands.size >= 3 && !hasBrandIcon) {
+    warnings.push({
+      code: 'MISSING_BRAND_ICONS',
+      file,
+      message: `场景提及 ${mentionedBrands.size} 个具体 AI 品牌/模型却未检测到任何品牌 Logo 图标（SVG 或 <img>）；提及具体公司/模型时必须配真实图标，避免退化成纯文字清单。`,
+    });
+  }
+
+
+  // V2.1 Rule 5 (Blocking): Catch leaked internal prompt/task instructions on visible HTML canvas
+  const visibleHtmlText = clean
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  const promptLeakMatch = visibleHtmlText.match(/(?:任务要求|修改要求|用户要求|按照要求|系统提示|提示词[:：]|\[待补充\]|\bTODO:|\bFIXME:)/);
+  if (promptLeakMatch) {
+    errors.push({
+      code: 'PROMPT_LEAK_ON_CANVAS',
+      file,
+      message: `检测到画布可见文本疑似泄漏内部任务/提示词（"${promptLeakMatch[0]}"）；必须彻底隔离工程指令与观众可见文案。`,
+    });
+  }
+
+  // V2.1 Rule 6: Warn if corner-peek / side IP sits on the right edge (occluded by Douyin right-side avatar/buttons & talks to wall)
+  const rightPeekCss = /(?:#peek-actor|\.corner-peek|\.ip-peek|\.pos-peek-right)[^{]*\{[^}]*\bright\s*:\s*\d+(?:\.\d+)?\s*(?:px|%)/i.test(styleBlocks);
+  const rightPeekJs = /applyCornerPeek\s*\([^)]*side\s*:\s*['"]right['"]/i.test(clean);
+  if (rightPeekCss || rightPeekJs) {
+    warnings.push({
+      code: 'RIGHT_EDGE_IP_OCCLUSION',
+      file,
+      message: '检测到角落探头 IP 放在画面右侧（right），既会让朝右人物“对着墙说话”，又会被抖音右侧头像与互动按钮遮挡；请默认改放左下角（left）。',
+    });
+  }
+
+  // V2.1 Rule 7: Warn if p21 front-facing sprite is used without bottom crop protection (prevents stray 3rd hand artifact)
+  const usesP21 = /['"`]p21['"`]|p21_(?:closed|half|open)\.png/i.test(clean);
+  const hasP21Crop = /overflow\s*:\s*hidden/i.test(clean) || /clip-path\s*:/i.test(clean);
+  if (usesP21 && !hasP21Crop) {
+    warnings.push({
+      code: 'UNPROTECTED_P21_EXTRA_HAND',
+      file,
+      message: '检测到正面立绘 p21 但缺少 overflow:hidden 底部裁切保护，原图底边残留的多余手部易穿帮；请用裁切容器遮住底部约 14% 并自然落在桌沿上。',
+    });
+  }
+
+  // V2.1 Rule 8: Warn when scene contains >=2 prominent numeric stats without a KPI pop-out / stamp emphasis class
+  const statHits = visibleHtmlText.match(/\d+(?:\.\d+)?\s*(?:倍|%|万|亿|分|个月)/g) || [];
+  const hasKpiPopout = /(?:kpi-pop|kpi-stamp|stat-pop|afeng-kw-stamp|pop-num|num-pop)/i.test(clean);
+  if (statHits.length >= 2 && !hasKpiPopout) {
+    warnings.push({
+      code: 'MISSING_KPI_POPOUT_ON_STATS',
+      file,
+      message: `场景出现 ${statHits.length} 处关键数据（如 ${statHits.slice(0, 2).join('、')}）却未配置关键数据弹跳突现样式（kpi-pop / kpi-stamp / afeng-kw-stamp），建议让核心数字随口播节奏弹跳突现增强动感。`,
+    });
+  }
+
   // Verify local image asset references and sprite pose prefixes when running against disk file
   if (baseDir) {
     const absBase = path.resolve(baseDir);

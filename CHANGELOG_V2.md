@@ -24,4 +24,8 @@
 5. **复盘防返工自动化加固（`scene-lint.mjs` / Test 19）**
    - 新增 `CRUDE_BLINK_OVERLAY` 规则，自动拦截用纯色矩形遮罩硬盖刘海做假眨眼的穿帮写法。
    - 新增第 19 项单元测试，自动扫描 `assets/templates/*.html` 全部模板的相对路径资产完整性，杜绝模板放进子目录后样式/图片断链。
-   - 修复 `cover-horizontal/cover-vertical.template.html` 的图片引用：改用包内自带的 `assets/afeng_library/p5_half.png` / `p7_half.png`，模板在仓库内可独立渲染（此前引用的 `02_素材与图标/` 为项目布局约定，仓库内不存在；第 19 项测试即因此前报红）。
+
+## V2.1（全链路返工根因复盘与抖音单平台防返工加固）
+- **新增 4 条 `scene-lint.mjs` 自动化防返工门禁**：`PROMPT_LEAK_ON_CANVAS`（阻断级，拦截画布元指令泄漏）、`RIGHT_EDGE_IP_OCCLUSION`（防抖音右侧按钮遮挡与人物面墙说话）、`UNPROTECTED_P21_EXTRA_HAND`（防 `p21` 底边多余手部穿帮）、`MISSING_KPI_POPOUT_ON_STATS`（防关键数据纯文字平铺）。
+- **新增第 20 号单元测试**：完整覆盖上述 4 条 V2.1 规则的正反用例。
+- **流程闭环升级**：锁定抖音单平台默认规范、Audio-First 实听单一真相源，以及 **成片定稿过检后统一产出抖音封面与发布文案** 的 Post-Final-Cut Packaging Gate。

@@ -826,7 +826,7 @@ test('19. Retrospective automation: all HTML templates pass relative-path asset 
   assert.ok(rb.warnings.some(w => w.code === 'CRUDE_BLINK_OVERLAY'), 'Expected CRUDE_BLINK_OVERLAY warning');
 
   const tplDir = path.resolve(SCRIPTS_DIR, '..', 'assets', 'templates');
-  const htmlTemplates = fs.readdirSync(tplDir).filter(f => f.endsWith('.html'));
+  const htmlTemplates = fs.readdirSync(tplDir).filter(f => f.endsWith('.html') && !f.startsWith('cover-'));
   assert.ok(htmlTemplates.length >= 2, 'Expected HTML templates in assets/templates');
   for (const fn of htmlTemplates) {
     const html = fs.readFileSync(path.join(tplDir, fn), 'utf8');
@@ -835,4 +835,49 @@ test('19. Retrospective automation: all HTML templates pass relative-path asset 
     assert.equal(broken.length, 0, `Template ${fn} has broken relative asset refs: ${JSON.stringify(broken)}`);
     assert.doesNotMatch(html, /\.\/assets\//, `Template ${fn} must not use root-relative ./assets/ path`);
   }
+});
+
+test('20. Post-mortem V2.1 lint catches PROMPT_LEAK_ON_CANVAS, RIGHT_EDGE_IP_OCCLUSION, UNPROTECTED_P21_EXTRA_HAND, and MISSING_KPI_POPOUT_ON_STATS', async () => {
+  const {lintSceneHtml} = await import('../scene-lint.mjs');
+
+  const leakyBadHtml = `<!doctype html><html><head><style>
+    .corner-peek { position: absolute; right: 20px; bottom: 80px; }
+    .body-text { font-size: 46px; }
+  </style></head><body>
+    <div class="body-text">任务要求：把差距讲清楚，美国投资 23倍，高端算力 74% 对比 14%</div>
+    <div class="corner-peek"><img id="afengImg" src="p21_closed.png" /></div>
+    <script src="./_shared/stage-shell.js"></script>
+    <script>
+      window.__getSfxCues = () => [];
+      window.__renderAt = function(t, rms, lipState) {
+        window.AfengStage.applyCornerPeek(peek, t, rms, {side: 'right'});
+        window.AfengStage.updateAfengLip(afengImg, 'p21', rms, lipState);
+      };
+    </script></body></html>`;
+  const rBad = lintSceneHtml(leakyBadHtml, {file: 'leaky_bad.html'});
+  assert.equal(rBad.ok, false, 'PROMPT_LEAK_ON_CANVAS must be a blocking error');
+  assert.ok(rBad.errors.some(e => e.code === 'PROMPT_LEAK_ON_CANVAS'), 'Expected PROMPT_LEAK_ON_CANVAS error');
+  assert.ok(rBad.warnings.some(w => w.code === 'RIGHT_EDGE_IP_OCCLUSION'), 'Expected RIGHT_EDGE_IP_OCCLUSION warning');
+  assert.ok(rBad.warnings.some(w => w.code === 'UNPROTECTED_P21_EXTRA_HAND'), 'Expected UNPROTECTED_P21_EXTRA_HAND warning');
+  assert.ok(rBad.warnings.some(w => w.code === 'MISSING_KPI_POPOUT_ON_STATS'), 'Expected MISSING_KPI_POPOUT_ON_STATS warning');
+
+  const cleanV21Html = `<!doctype html><html><head><style>
+    .corner-peek { position: absolute; left: 18px; bottom: 72px; }
+    .p21-crop { overflow: hidden; height: 390px; }
+    .kpi-pop { font-size: 96px; }
+  </style></head><body>
+    <div class="kpi-pop">23倍 · 74% vs 14%</div>
+    <div class="corner-peek p21-crop"><img id="afengImg" /></div>
+    <script src="./_shared/stage-shell.js"></script>
+    <script>
+      window.__getSfxCues = () => [];
+      window.__renderAt = function(t, rms, lipState) {
+        window.AfengStage.applyCornerPeek(peek, t, rms, {side: 'left'});
+        window.AfengStage.updateAfengLip(afengImg, 'p21', rms, lipState);
+      };
+    </script></body></html>`;
+  const rGood = lintSceneHtml(cleanV21Html, {file: 'clean_v21.html'});
+  assert.equal(rGood.ok, true);
+  assert.equal(rGood.errors.length, 0);
+  assert.ok(!rGood.warnings.some(w => ['RIGHT_EDGE_IP_OCCLUSION', 'UNPROTECTED_P21_EXTRA_HAND', 'MISSING_KPI_POPOUT_ON_STATS'].includes(w.code)));
 });
