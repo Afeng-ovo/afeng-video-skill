@@ -29,3 +29,8 @@
 - **新增 4 条 `scene-lint.mjs` 自动化防返工门禁**：`PROMPT_LEAK_ON_CANVAS`（阻断级，拦截画布元指令泄漏）、`RIGHT_EDGE_IP_OCCLUSION`（防抖音右侧按钮遮挡与人物面墙说话）、`UNPROTECTED_P21_EXTRA_HAND`（防 `p21` 底边多余手部穿帮）、`MISSING_KPI_POPOUT_ON_STATS`（防关键数据纯文字平铺）。
 - **新增第 20 号单元测试**：完整覆盖上述 4 条 V2.1 规则的正反用例。
 - **流程闭环升级**：锁定抖音单平台默认规范、Audio-First 实听单一真相源，以及 **成片定稿过检后统一产出抖音封面与发布文案** 的 Post-Final-Cut Packaging Gate。
+
+## V2.2（全片去 PPT 化、8 位 AI 娘群像与 6 层生命感系统）
+- **新增 3 份实战规范文档**：`references/character-motion-spec.md`（6 层常驻生命感引擎）、`references/ai-girls-cast.md`（8 位 Q 版像素 AI 娘定岗与外貌特征锁定）、`references/tutorial-storyboard-spec.md`（去 PPT 化原则、12 站 4 大区词卡收集、P01 群像开场、P02 工资单对比、7 张真实截图小窗与结尾纯画面快闪）。
+- **同步升级 `SKILL.md`**：正式纳入 V2.2 四大核心铁律并指向对应参考文档。
+- **内置 16 张 Q 版像素 AI 娘透明 RGBA 素材**：打包进 `assets/ai_girls_sprites/`（DeepSeek 娘 8 张 + 其余 7 位配角娘 8 张），开箱即可接入渲染管线。
