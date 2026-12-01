@@ -811,3 +811,28 @@ test('18. V2 style lint catches STATIC_STANDING_NPC & SOFT_ROUNDED_CARD_STYLE, a
   assert.equal(rTpl.warnings.filter(w => w.code === 'STATIC_STANDING_NPC').length, 0);
   assert.equal(rTpl.warnings.filter(w => w.code === 'SOFT_ROUNDED_CARD_STYLE').length, 0);
 });
+
+
+test('19. Retrospective automation: all HTML templates pass relative-path asset check & CRUDE_BLINK_OVERLAY fires', async () => {
+  const {lintSceneHtml} = await import('../scene-lint.mjs');
+
+  const badBlinkHtml = `<!doctype html><html><head><style>
+    #blink-bar { position: absolute; background: #F6DFD0; width: 17%; height: 6%; }
+  </style></head><body>
+    <div id="blink-bar"></div>
+    <script>window.__getSfxCues = () => []; window.__renderAt = () => {};</script>
+  </body></html>`;
+  const rb = lintSceneHtml(badBlinkHtml, {file: 'bad_blink.html'});
+  assert.ok(rb.warnings.some(w => w.code === 'CRUDE_BLINK_OVERLAY'), 'Expected CRUDE_BLINK_OVERLAY warning');
+
+  const tplDir = path.resolve(SCRIPTS_DIR, '..', 'assets', 'templates');
+  const htmlTemplates = fs.readdirSync(tplDir).filter(f => f.endsWith('.html'));
+  assert.ok(htmlTemplates.length >= 2, 'Expected HTML templates in assets/templates');
+  for (const fn of htmlTemplates) {
+    const html = fs.readFileSync(path.join(tplDir, fn), 'utf8');
+    const res = lintSceneHtml(html, {file: fn, baseDir: tplDir});
+    const broken = res.errors.filter(e => e.code === 'MISSING_ASSET_REF');
+    assert.equal(broken.length, 0, `Template ${fn} has broken relative asset refs: ${JSON.stringify(broken)}`);
+    assert.doesNotMatch(html, /\.\/assets\//, `Template ${fn} must not use root-relative ./assets/ path`);
+  }
+});

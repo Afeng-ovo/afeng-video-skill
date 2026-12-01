@@ -264,6 +264,16 @@ export function lintSceneHtml(html, {file = 'scene.html', baseDir = null} = {}) 
     }
   }
 
+
+  // V2 Rule 3: Warn against crude solid-color rectangle blink bars covering anime hair/bangs
+  if (/(?:#blink-bar|\.blink-bar)[^{]*\{[^}]*background\s*:/i.test(styleBlocks)) {
+    warnings.push({
+      code: 'CRUDE_BLINK_OVERLAY',
+      file,
+      message: '检测到纯色矩形眨眼遮罩（#blink-bar），易直接糊在刘海上造成穿帮；请改用官方姿势切换或透明序列帧实现动态，勿用色块硬盖人脸。',
+    });
+  }
+
   // Verify local image asset references and sprite pose prefixes when running against disk file
   if (baseDir) {
     const absBase = path.resolve(baseDir);

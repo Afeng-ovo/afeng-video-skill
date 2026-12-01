@@ -105,16 +105,6 @@
       drop-shadow(0 -3px 0 #FFFFFF)
       drop-shadow(8px 8px 0 rgba(17,17,17,0.85));
   }
-  /* 眨眼遮罩（精准对齐眼睛区域） */
-  #blink-bar {
-    position: absolute;
-    left: 41.5%; top: 27.5%;
-    width: 17%; height: 6.5%;
-    background: #F6DFD0;
-    border-bottom: 4.5px solid #111111;
-    opacity: 0;
-    pointer-events: none;
-  }
   /* 吐槽问号气泡 */
   #pop-q {
     position: absolute;
@@ -171,7 +161,6 @@
 
     <div id="actor-wrap">
       <img id="actor-img" src="../afeng_library/p8_closed.png" alt="阿风" />
-      <div id="blink-bar"></div>
       <div id="pop-q">?</div>
     </div>
 
@@ -289,7 +278,6 @@ window.__renderAt = (t, rms, lip) => {
   }
 
   // 自动眨眼（3.12s - 3.24s）
-  $("blink-bar").style.opacity = 0;
 
   // 2.85s 弹出红色漫画问号
   const qU = dampedStep(t - 2.85);

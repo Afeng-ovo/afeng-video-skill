@@ -20,3 +20,8 @@
    - `references/greenscreen-i2v-prompts.md`（Google Flow / 可灵 / 即梦防跑偏中英文 I2V 提示词）
    - `scripts/greenscreen-to-seq.py`（一键垫绿幕 + ffmpeg 去绿幕导出透明 PNG 序列帧）
    - `assets/showcase_samples/`（参考样片 `opening_yellow_purple_demo.mp4`、`v2_full_opening_demo.mp4` 与 15 姿势速查拼图 `afeng_15_poses_sheet.png`）
+
+5. **复盘防返工自动化加固（`scene-lint.mjs` / Test 19）**
+   - 新增 `CRUDE_BLINK_OVERLAY` 规则，自动拦截用纯色矩形遮罩硬盖刘海做假眨眼的穿帮写法。
+   - 新增第 19 项单元测试，自动扫描 `assets/templates/*.html` 全部模板的相对路径资产完整性，杜绝模板放进子目录后样式/图片断链。
+   - 修复 `cover-horizontal/cover-vertical.template.html` 的图片引用：改用包内自带的 `assets/afeng_library/p5_half.png` / `p7_half.png`，模板在仓库内可独立渲染（此前引用的 `02_素材与图标/` 为项目布局约定，仓库内不存在；第 19 项测试即因此前报红）。
