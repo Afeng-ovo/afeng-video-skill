@@ -229,6 +229,41 @@ export function lintSceneHtml(html, {file = 'scene.html', baseDir = null} = {}) 
     }
   }
 
+
+  // V2 Rule 1: Warn against persistent full-height standing side-NPC eating ~30% of stage width
+  const standingActorRules = [...styleBlocks.matchAll(/(?:#actor-layer|#presenter|\.afeng-presenter-wrap|\.actor-wrap)[^{]*\{([^}]*)\}/gi)];
+  const usesAntiNpcPattern = /(?:applyCornerPeek|renderDebateSplit|visible\s*:\s*false|#peek-actor|\.pos-peek-)/i.test(clean);
+  if (!usesAntiNpcPattern) {
+    for (const ar of standingActorRules) {
+      const body = ar[1];
+      const wm = body.match(/\bwidth\s*:\s*(\d+(?:\.\d+)?)\s*px/i);
+      const hm = body.match(/\bheight\s*:\s*(\d+(?:\.\d+)?)\s*px/i);
+      if ((wm && Number(wm[1]) >= 440) || (hm && Number(hm[1]) >= 540)) {
+        warnings.push({
+          code: 'STATIC_STANDING_NPC',
+          file,
+          message: `检测到大型常驻站桩人物容器（${wm ? 'width:' + wm[1] + 'px ' : ''}${hm ? 'height:' + hm[1] + 'px' : ''}）且未见 applyCornerPeek / visible:false / renderDebateSplit，易造成“右侧常驻人机站桩”抢占主内容区；建议改为全幅 MG + 角落探头补刀或剧场分屏。`,
+        });
+        break;
+      }
+    }
+  }
+
+  // V2 Rule 2: Warn against soft large border-radius (14px-32px) on cards/panels diluting 0px Neobrutalism
+  for (const rm of styleBlocks.matchAll(/([^{}]+)\{([^}]+)\}/g)) {
+    const sel = rm[1].trim();
+    if (!/(?:card|panel|box|wall|bin|banner|stamp|win|post|note|bar|pill)/i.test(sel)) continue;
+    const br = rm[2].match(/\bborder-radius\s*:\s*(\d+(?:\.\d+)?)\s*px/i);
+    if (br && Number(br[1]) >= 14 && Number(br[1]) <= 32) {
+      warnings.push({
+        code: 'SOFT_ROUNDED_CARD_STYLE',
+        file,
+        message: `样式选择器 "${sel}" 使用了圆角 border-radius: ${br[1]}px，易稀释「一只阿风」0px 锐利新粗野主义波普锋芒；主卡片/印章/框体请保持 0px 直角。`,
+      });
+      break;
+    }
+  }
+
   // Verify local image asset references and sprite pose prefixes when running against disk file
   if (baseDir) {
     const absBase = path.resolve(baseDir);

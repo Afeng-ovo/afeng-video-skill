@@ -7,7 +7,7 @@ description: 一只阿风新一代精简实战视频工作流（单人+AI Agent 
 
 本 Skill 围绕「一只阿风」单人高频创作重构：**去官僚、保铁律；锁品牌、放创意；分段增量、确定渲染**。所有规范默认直接沿用 [阿风档案](references/afeng-profile.md)，不再走通用开场问卷。
 
-> 真实能力边界：每次开工前先跑 `node scripts/preflight.mjs` 实探本机工具与 **C/D 盘剩余空间**（C 盘低于 `15 GB` 必须设 `AFENG_TMP_DIR` / `TEMP` 至大空间盘并输出至 D 盘版本化目录；IndexTTS 离线启动时设 `HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1` / `HF_HUB_CACHE` 且勿设 `HF_HOME`）；**绝不伪造 1× 审看或审听证据**，**绝不绕过客观 QC 与 `BROKEN_IMAGE_ASSET` 门禁**，**大改视觉风格前先渲 1 帧样图给用户确认，勿直接跨多拍批量重改**，**绝不改变阿风平直“死鱼眼”或套白色矩形框**。
+> 真实能力边界：每次开工前先跑 `node scripts/preflight.mjs` 实探本机工具与 **C/D 盘剩余空间**（C 盘低于 `15 GB` 必须设 `AFENG_TMP_DIR` / `TEMP` 至大空间盘并输出至 D 盘版本化目录；IndexTTS 离线启动时设 `HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1` / `HF_HUB_CACHE` 且勿设 `HF_HOME`）；**绝不伪造 1× 审看或审听证据**，**绝不绕过客观 QC 与 `BROKEN_IMAGE_ASSET` 门禁**，**大改视觉风格前先渲 1 帧样图给用户确认，勿直接跨多拍批量重改**，**绝不改变阿风平直“死鱼眼”或套白色矩形框**；**严禁为追求轻盈把 0px 尖角波普磨成大圆角扁平 UI**；**严禁纯文本盲生阿风形象导致“少年变青年/死鱼眼消失”（凡生图或生视频必传官方立绘作参考锚点）**；**避免中后段常驻呆板站桩 NPC**（全幅高密度 MG、`applyCornerPeek` 角落探头、正脸 `p21` 趴框、全屏大字重锤、双分身互怼或情境短视频等均为可选工具箱，开篇与叙事形式按每期选题自由发挥，不锁死单一模板）。
 
 ---
 
@@ -17,7 +17,7 @@ description: 一只阿风新一代精简实战视频工作流（单人+AI Agent 
 | --- | --- | --- | --- |
 | **Gate 0/1**<br>起稿与口播定稿 | **路径 A**：发来参考视频/链接 + 新主题 → 跑 `teardown-prep.mjs` 双轨拆解并依模态（实操教程型 / 观点拆解型）+ 缺项轻量对齐生成可修改口播初稿<br>**路径 B**：直接给出口播文案 → 按 [阿风档案 §0.5](references/afeng-profile.md) 校核口语风格、前 3 秒钩子、`4–5 字/s` 语速预算（口播稿仅留真实贴图画面锚点）<br>（支持导出 `<项目短名>_口播稿.md` 至桌面修稿，收稿须防双写脑裂并过 `timeline.mjs lint` 洁净门禁） | [拆解与口播起稿](references/teardown-and-rewrite.md) | 交付 `01_原片拆解表.md` + `02_可修改口播初稿.md`；`timeline.mjs lint` 无阻断错误且用户确认定稿后运行 `timeline.mjs init` 记录 **Gate 1** |
 | **Director Gate**<br>导演分镜与首段样片 | 1. 产出 `02_导演分镜表.md`（沿用「逐拍大字焦点流」Neobrutalism：正文 `≥42px`、关键词 `72–132px`、`P01` 开场全屏大标题、真实截图 `≥920px` + 锁纵横比实测 `%` 框选，严禁密字 PPT 展板）<br>2. 含剧场段时导出 `<项目短名>_剧场对白版.md` 至桌面（**剧场角色必须第一人称直接互怼**，可大胆玩梗挑衅并标注停顿气口）<br>3. 审定后先做 **关键静帧预览拼图**（或 1 段核心剧场样片）交用户验手感再全量渲染 | [导演分镜与剧场门](references/teardown-and-rewrite.md#35-导演分镜门剧场对白版与先样片机制director-gate) | 用户确认分镜/剧场对白版后跑 `timeline.mjs approve --gate director`，再通过关键帧样图/首段样片确认 |
-| **Gate 2**<br>配音对齐与全段确认 | 1. `tts-voice.mjs` 支持 **火山引擎豆包语音合成 2.0（`--engine volc --role afeng|sunglasses|glasses`，读 `$env:VOLC_TTS_API_KEY`，`ICL_` 音色遇 mismatch 自动切 `seed-icl-2.0`）** 与本机 IndexTTS 2.0；**教学主讲锁死原声 `1.0` 原速、禁止混切高权重情绪向量**；`-16 LUFS` 归一 + RMS / 3 态音节口型 `lipState`<br>2. 复用 [assets/stage-shell/](assets/stage-shell/stage-shell.css)（含 `POSE_RIG` 逐姿势眼睛/汗滴精确锚定与镜像数学、`applyActorMotion({visible})`）与 [pose-rig.json](assets/afeng_library/pose-rig.json)<br>3. 过 `scene-lint.mjs`（含视觉心跳 `BEAT_HOLD_TOO_LONG` / `HAMMER_HOLD_TOO_LONG`、`HARDCODED_DURATION_MISMATCH` 校核）与洋红 `#FF00FF` 3 嘴型 + `--stills --subtitle-guide` 抽帧核查 | [视觉动效与渲染](references/motion-and-render.md) | 用户听过试音、看过带字幕安全区的抽帧拼图后记录 **Gate 2** |
+| **Gate 2**<br>配音对齐与全段确认 | 1. `tts-voice.mjs` 支持 **火山引擎豆包语音合成 2.0（`--engine volc --role afeng|sunglasses|glasses`，读 `$env:VOLC_TTS_API_KEY`，`ICL_` 音色遇 mismatch 自动切 `seed-icl-2.0`）** 与本机 IndexTTS 2.0；**教学主讲锁死原声 `1.0` 原速、禁止混切高权重情绪向量**；`-16 LUFS` 归一 + RMS / 3 态音节口型 `lipState`<br>2. 复用 [assets/stage-shell/](assets/stage-shell/stage-shell.css)（含 `POSE_RIG`、`sway`/`press`/`drop` 物理件、无限画布 `evalWorldCamera`/`applyWorldCamera`、去站桩 `applyCornerPeek` 与 `applyActorMotion({visible})`）与 [pose-rig.json](assets/afeng_library/pose-rig.json)<br>3. 过 `scene-lint.mjs`（含视觉心跳 `BEAT_HOLD_TOO_LONG` / `HAMMER_HOLD_TOO_LONG`、`HARDCODED_DURATION_MISMATCH` 校核）与洋红 `#FF00FF` 3 嘴型 + `--stills --subtitle-guide` 抽帧核查 | [视觉动效与渲染](references/motion-and-render.md) | 用户听过试音、看过带字幕安全区的抽帧拼图后记录 **Gate 2** |
 | **Gate 3**<br>增量渲染、字幕与打包 | `render-cdp.mjs`（单拍返修绝不重渲其余干净段）→ `qc-gate.mjs` → `--concat` → `subtitle-burn.mjs`（`Intl.Segmenter` 中文分词、不断词/不断引号/`——` 断点、`58px` 19 字宽字幕 + `.srt`）→ 故事感双封面（**A 混成 vs C 直出** 对比）→ `package-delivery.mjs` 打包 | [质检与局部返修](references/qc-and-repair.md) | `qc-gate.mjs` `通过` + `read_file` 实查字幕帧与 A/C 封面 + 最终交付包 5 件套齐备 |
 
 ---
@@ -44,6 +44,7 @@ node scripts/render-cdp.mjs --html <scene.html> --duration <秒> --audio <p01.wa
 node scripts/render-cdp.mjs --concat p01.mp4,p02.mp4 --out <final.mp4>
 node scripts/qc-gate.mjs --video <p01.mp4> --out <qc-dir> [--reading t0-t1] [--cut t1]
 node scripts/subtitle-burn.mjs --project <项目> --video <final.mp4> --out <final_sub.mp4> [--render-dir <分段目录>] [--srt-out <final.srt>]
+python3 scripts/greenscreen-to-seq.py extract --video <flow_gs.mp4> --out-dir <assets/afeng_clips/clip1> --fps 15
 node scripts/package-delivery.mjs --bundle-dir <交付包> --video <带字幕.mp4> --srt <final.srt> --cover-h <1600x1200.png> --cover-v <1080x1440.png> --copy <抖音文案.md>
 ```
 

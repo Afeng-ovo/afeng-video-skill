@@ -54,6 +54,19 @@
    - **自动静态检查**：全量渲染前跑 `node scripts/scene-lint.mjs --dir <项目/03_分段场景>`（自动拦截 `MISSING_STAGE_SHELL_SCRIPT`、`MISSING_ASSET_REF` 及 `SMALL_SCREENSHOT_BOX` / `CENTER_ACCESSORY_HOST` / `TINY_CONTENT_FONT` / `PIXEL_GUESS_HIGHLIGHT_BOX` / `MISSING_OPENING_HERO_TITLE` / `BEAT_HOLD_TOO_LONG` / `HAMMER_HOLD_TOO_LONG`）；`render-cdp.mjs` 自动溯源项目 `--root` 并强检 `BROKEN_IMAGE_ASSET`，随后用 `--stills --subtitle-guide` 拼图并以 `read_file` 实查后再全量开渲。
 4. **视觉改版低成本验证原则**：若需探索非默认画风或布局重构，先只做 **1 帧/单场景样图**交用户拍板，禁止在未看图确认前批量改写多拍 HTML 与 Skill 规范。
 
+
+## 3.6 V2 视觉升级铁律：0px 锐利波普 + 正脸开讲 + 去站桩全幅 MG + IP 锁死
+
+经多轮样片实测，以下四条作为「一只阿风」V2 默认演出规范（参考样例见 [v2-showcase.template.html](../assets/templates/v2-showcase.template.html)）：
+1. **锁死 0px 锐利新粗野主义锋芒**：所有主卡片、印章、进度条、回收箱、气泡保持 **`0px` 锐利直角 + `5–7px` 纯黑硬边 + `8–16px` 零模糊硬投影 + 高饱和实心撞色（`#FFDB58` / `#FF5C5C` / `#4ADE80` / `#111111`）**，严禁改为大圆角白胶囊或低对比细条稀释品牌冲击力。
+2. **开场形式开放不设死套路（创意优先）**：黄金开场 3–4 秒不绑定单一模板，由每期选题情绪自由选择最抓人的切入方式——既可以用正版正脸 `p21_{closed,half,open}.png` 趴框直面抛钩子，也可以用纯全屏大字重锤砸词、双分身互怼剧场、核心数据/反常识道具直入，或基于正版立绘参考生成的情境短视频开场；只守住“有钩子、不死板、不违背 IP”底线。采用漫画放射光开场（[opening-sunburst-poseswap.template.html](../assets/templates/opening-sunburst-poseswap.template.html)）时，背景配色不限于单一紫蓝，鼓励按语义重音做多色波普瞬切（如明黄 `#FFDB58` ↔ 紫蓝 `#6468EB` ↔ 警告红 `#FF5C5C` ↔ 暖白点阵 `#FFF7DC`），拉强节奏反差。
+3. **彻底去站桩（全幅高密度 MG + 角落探头补刀）**：进入核心拆解区后，不再在右侧常驻占屏 30% 的站桩 NPC，将 **100% 宽度**还给高密度因果 MG（如 6 卡爆款墙、巨型竖向 Token 液位槽 + 4 步齿轮死循环、老咒语重力坠落回收箱），用 `AfengStage.evalWorldCamera` / `applyWorldCamera` 在多区域无限画布间丝滑推拉，配合 `drop` / `press` / `sway` 物理受力；仅在砸章、反转、崩盘等 2–3 秒情绪爆点，调用 `AfengStage.applyCornerPeek` 弹出正版角色探头补刀：
+   - **宣判/砸章**：`p15`（手持法槌）
+   - **质疑/无语**：`p14`（抱臂死鱼眼）
+   - **崩盘/翻车**：`p18`（双手抱头崩溃 + 汗滴微震）
+   - **惊慌/急停**：`p7`（出汗惊愕）
+4. **IP 一致性铁律（严禁纯文本盲生人物）**：需要生成阿风的新动作或情境 B-roll 时，**必须**将 `assets/afeng_library/` 中的官方正版立绘作为视觉参考图传入，并锁定 **3.5–4 头身偏 Q 少年比例（圆短脸、厚齐刘海盖眉、水平直切无高光死鱼眼、同款平涂粗黑线）**，画中画嵌入 `0px` 直角粗黑框窗口，严禁插入画风割裂的厚涂插画或变成 7 头身微笑青年。
+
 ## 4. 确定性渲染与因果音效协议（`window.__renderAt(t, rms, lipState)` + `__getSfxCues`）
 
 所有 MG 场景 HTML **必须遵守以下契约**，否则 `render-cdp.mjs` 会拒绝渲染或缺失音效：

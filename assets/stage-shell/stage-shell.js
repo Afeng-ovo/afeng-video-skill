@@ -405,6 +405,107 @@
     rightEl.classList.toggle('is-dimmed', activeSide === 'left');
   }
 
+
+  function sway(dt, opts) {
+    const hz = (opts && opts.hz) || 1.6;
+    const decay = (opts && opts.decay) || 3.0;
+    const span = (opts && opts.span) || 1.6;
+    return (dt > 0 && dt < span) ? Math.sin(dt * 2 * Math.PI * hz) * Math.exp(-dt * decay) : 0;
+  }
+
+  function press(dt, opts) {
+    const rise = (opts && opts.rise) || 0.05;
+    const tau = (opts && opts.tau) || 0.11;
+    const span = (opts && opts.span) || 0.5;
+    return (dt > 0 && dt < span) ? Math.sin(Math.min(1, dt / rise) * Math.PI / 2) * Math.exp(-dt / tau) : 0;
+  }
+
+  function drop(t, t0, t1, height) {
+    const h = height == null ? 240 : Number(height);
+    if (t < t0) return { y: -h, squash: 0, contact: false };
+    if (t < t1) {
+      const u = (t - t0) / (t1 - t0);
+      return { y: -h * (1 - u * u), squash: -0.05 * u * u, contact: false };
+    }
+    const dt = t - t1;
+    let squash = 0;
+    if (dt < 0.05) squash = 0.10 * (dt / 0.05);
+    else if (dt < 0.15) squash = 0.10 + (-0.03 - 0.10) * ((dt - 0.05) / 0.10);
+    else if (dt < 0.30) squash = -0.03 * (1 - (dt - 0.15) / 0.15);
+    return { y: 0, squash: squash, contact: true };
+  }
+
+  function respond(t, eventTime, lag, fn) {
+    const dt = t - eventTime - (lag == null ? LAG.near : lag);
+    return typeof fn === 'function' ? fn(dt) : dampedStep(dt);
+  }
+
+  // 无限画布多区运镜（不钳位在单屏 1920x1080 内）
+  function evalWorldCamera(t, transitions) {
+    let x = 0;
+    let y = 0;
+    let scale = 1;
+    const list = Array.isArray(transitions) ? transitions : [];
+    for (let i = 0; i < list.length; i++) {
+      const tr = list[i];
+      const u = seg(t, Number(tr.start || 0), Number(tr.end || 0), tr.ease || ease.camera);
+      x += (Number(tr.dx) || 0) * u;
+      y += (Number(tr.dy) || 0) * u;
+      if (tr.dScale) scale += Number(tr.dScale) * u;
+    }
+    return { x: x, y: y, scale: scale };
+  }
+
+  function applyWorldCamera(worldEl, cam) {
+    if (!worldEl || !cam) return;
+    const s = cam.scale == null ? 1 : Number(cam.scale);
+    worldEl.style.transform = 'translate3d(' + Number(cam.x || 0).toFixed(1) + 'px,' + Number(cam.y || 0).toFixed(1) + 'px,0)' +
+      (Math.abs(s - 1) > 0.0005 ? ' scale(' + s.toFixed(4) + ')' : '');
+  }
+
+  // 去站桩「角落探头补刀」驱动（仅在反转/吐槽/砸章时间窗弹出正版立绘）
+  function applyCornerPeek(peekEl, imgEl, bubbleEl, t, rms, lipState, cues, spriteDir) {
+    if (!peekEl) return;
+    const list = Array.isArray(cues) ? cues : [];
+    let active = null;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (t >= c.start && (c.end == null || t < c.end)) {
+        active = c;
+        break;
+      }
+    }
+    if (!active) {
+      peekEl.style.opacity = '0';
+      return;
+    }
+    const enter = dampedStep(t - active.start);
+    const exit = active.end != null ? 1 - seg(t, active.end - 0.25, active.end) : 1;
+    const show = clamp01(Math.min(enter, exit));
+    peekEl.style.opacity = show.toFixed(3);
+    const side = active.side || 'right';
+    const mirror = active.mirror != null ? active.mirror : (side === 'right' ? -1 : 1);
+    if (side === 'right') {
+      peekEl.style.right = (active.edgePx == null ? 18 : active.edgePx) + 'px';
+      peekEl.style.left = 'auto';
+    } else {
+      peekEl.style.left = (active.edgePx == null ? 18 : active.edgePx) + 'px';
+      peekEl.style.right = 'auto';
+    }
+    if (imgEl && active.pose) {
+      updateAfengLip(imgEl, active.pose, rms, lipState, spriteDir);
+      imgEl.style.transform = 'scaleX(' + mirror + ')';
+    }
+    if (bubbleEl && active.text != null) {
+      bubbleEl.textContent = active.text;
+      if (active.bg) bubbleEl.style.background = active.bg;
+      if (active.color) bubbleEl.style.color = active.color;
+    }
+    const jitter = active.jitter ? Math.sin(t * 28) * Number(active.jitter) : 0;
+    const nod = -(Number(rms) || 0) * 6 + Math.sin(t * 3) * 3;
+    peekEl.style.transform = 'translate(' + jitter.toFixed(1) + 'px,' + ((1 - show) * 220 + nod).toFixed(1) + 'px)';
+  }
+
   global.AfengStage = {
     POSE_RIG: POSE_RIG,
     clamp01: clamp01,
@@ -416,6 +517,13 @@
     bump: bump,
     dampedStep: dampedStep,
     shake: shake,
+    sway: sway,
+    press: press,
+    drop: drop,
+    respond: respond,
+    evalWorldCamera: evalWorldCamera,
+    applyWorldCamera: applyWorldCamera,
+    applyCornerPeek: applyCornerPeek,
     actionEnvelope: actionEnvelope,
     mountProgressBar: mountProgressBar,
     updateAfengLip: updateAfengLip,

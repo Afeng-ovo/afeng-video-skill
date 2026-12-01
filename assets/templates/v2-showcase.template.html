@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>一只阿风 V2 升级版 · 0px 锐利波普 + 无限画布 + 去站桩全幅 MG</title>
+<link rel="stylesheet" href="../brand/neobrutalism-tokens.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #FFF7DC;
+    font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  /* 1920x1080 严格品牌舞台，0px 尖角 Neobrutalism */
+  #viewport {
+    width: 1920px;
+    height: 1080px;
+    transform: scale(0.6666667);
+    transform-origin: 0 0;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle, rgba(17,17,17,0.12) 1.6px, transparent 1.6px) 0 0 / 36px 36px,
+      linear-gradient(155deg, #FFFDF5 0%, #FFF7DC 52%, #FFF0BC 100%);
+  }
+
+  /* 左上角标志性尖角黄标 */
+  .afeng-top-tag {
+    position: absolute;
+    top: 30px;
+    left: 42px;
+    z-index: 70;
+    background: #FFDB58;
+    color: #111111;
+    border: 4px solid #111111;
+    box-shadow: 5px 5px 0 #111111;
+    padding: 8px 22px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+  /* 顶部极细硬框进度条 */
+  .afeng-top-progress {
+    position: absolute;
+    top: 46px;
+    right: 42px;
+    width: 360px;
+    height: 16px;
+    background: #FFFFFF;
+    border: 4px solid #111111;
+    box-shadow: 4px 4px 0 #111111;
+    z-index: 70;
+  }
+  .afeng-top-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #FF5C5C;
+  }
+
+  /* 震屏根 + 4 区域无限画布 (7680px 宽) */
+  #shake-root {
+    position: absolute;
+    inset: 0;
+    perspective: 1500px;
+  }
+  #world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 7680px;
+    height: 1080px;
+    transform-origin: 0 0;
+    transform-style: preserve-3d;
+  }
+  .zone {
+    position: absolute;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+  }
+  #zone-1 { left: 0px; }
+  #zone-2 { left: 1920px; }
+  #zone-3 { left: 3840px; }
+  #zone-4 { left: 5760px; }
+
+  /* ===== ZONE 1：正版正脸 p21 趴框直面观众 + 0px 尖角砸词开场 ===== */
+  #z1-front-actor {
+    position: absolute;
+    left: 50%;
+    top: 52px;
+    width: 340px;
+    height: 310px;
+    margin-left: -170px;
+    z-index: 25;
+    transform-origin: 50% 90%;
+    pointer-events: none;
+  }
+  #z1-front-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(8px 6px 0 #111111);
+  }
+  #z1-front-bubble {
+    position: absolute;
+    left: 300px;
+    top: 66px;
+    background: #FFDB58;
+    color: #111111;
+    border: 5px solid #111111;
+    box-shadow: 7px 7px 0 #111111;
+    padding: 10px 24px;
+    font-size: 32px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .z1-hero-box {
+    position: absolute;
+    left: 150px;
+    top: 310px;
+    width: 1620px;
+    height: 410px;
+    background: #FFFFFF;
+    border: 7px solid #111111;
+    box-shadow: 16px 16px 0 #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    transform-origin: center center;
+    z-index: 15;
+  }
+  .z1-kicker-tag {
+    position: absolute;
+    left: 34px;
+    top: -30px;
+    background: #111111;
+    color: #FFDB58;
+    border: 4px solid #111111;
+    box-shadow: 5px 5px 0 rgba(17,17,17,0.35);
+    padding: 6px 24px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+  .z1-line1 {
+    font-size: 94px;
+    font-weight: 900;
+    color: #111111;
+    letter-spacing: 2px;
+  }
+  .z1-line2 {
+    font-size: 98px;
+    font-weight: 900;
+    color: #111111;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .z1-prompt-chip {
+    display: inline-block;
+    background: #FFDB58;
+    border: 6px solid #111111;
+    box-shadow: 10px 10px 0 #111111;
+    padding: 4px 28px;
+    color: #111111;
+    transform: rotate(-2deg);
+  }
+  .z1-qmark {
+    position: absolute;
+    right: -46px;
+    top: -46px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #FF5C5C;
+    border: 6px solid #111111;
+    box-shadow: 8px 8px 0 #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 68px;
+    font-weight: 900;
+    color: #FFFFFF;
+    transform-origin: center center;
+  }
+  .z1-sub-row {
+    position: absolute;
+    left: 150px;
+    top: 775px;
+    width: 1620px;
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+  }
+  .z1-sub-card {
+    padding: 18px 38px;
+    font-size: 38px;
+    font-weight: 900;
+    border: 5px solid #111111;
+    box-shadow: 9px 9px 0 #111111;
+  }
+  .z1-sub-left { background: #FFFFFF; color: #111111; }
+  .z1-sub-right { background: #FF5C5C; color: #FFFFFF; }
+
+  /* ===== ZONE 2：全幅老咒语三连卡 + 重力红章「已死！」砸入回收箱 ===== */
+  .z2-header {
+    position: absolute;
+    left: 240px;
+    top: 115px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .z2-badge-blk {
+    background: #111111;
+    color: #FFDB58;
+    padding: 12px 28px;
+    font-size: 40px;
+    font-weight: 900;
+    border: 5px solid #111111;
+    box-shadow: 7px 7px 0 #111111;
+  }
+  .z2-title {
+    font-size: 58px;
+    font-weight: 900;
+    color: #111111;
+  }
+  .z2-title span {
+    background: #FFDB58;
+    padding: 2px 18px;
+    border: 4px solid #111111;
+    box-shadow: 5px 5px 0 #111111;
+  }
+  .old-card {
+    position: absolute;
+    left: 240px;
+    width: 1440px;
+    background: #FFFFFF;
+    border: 5px solid #111111;
+    box-shadow: 10px 10px 0 #111111;
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 44px;
+    font-weight: 900;
+    color: #111111;
+  }
+  .old-x {
+    width: 54px;
+    height: 54px;
+    background: #FF5C5C;
+    color: #FFFFFF;
+    border: 4px solid #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+  .old-reason {
+    margin-left: auto;
+    font-size: 28px;
+    color: #666666;
+    background: #FFF7DC;
+    border: 3px solid #111111;
+    padding: 4px 16px;
+  }
+  #old-c1 { top: 235px; }
+  #old-c2 { top: 375px; }
+  #old-c3 { top: 515px; }
+
+  .dead-stamp {
+    position: absolute;
+    left: 720px;
+    top: 290px;
+    background: #FF5C5C;
+    color: #FFFFFF;
+    border: 7px solid #111111;
+    box-shadow: 14px 14px 0 #111111;
+    padding: 22px 76px;
+    font-size: 118px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    z-index: 20;
+    opacity: 0;
+  }
+  .trash-bin {
+    position: absolute;
+    left: 420px;
+    top: 710px;
+    width: 1080px;
+    height: 170px;
+    background: repeating-linear-gradient(-45deg, #FFDB58, #FFDB58 24px, #111111 24px, #111111 48px);
+    border: 6px solid #111111;
+    box-shadow: 12px 12px 0 #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 25;
+  }
+  .trash-bin-inner {
+    background: #FFFFFF;
+    border: 5px solid #111111;
+    padding: 14px 48px;
+    font-size: 42px;
+    font-weight: 900;
+    color: #111111;
+  }
+
+  /* ===== ZONE 3：全幅 Agent 工位墙被“神级提示词”贴满 ===== */
+  .z3-wall-wrap {
+    position: absolute;
+    left: 110px;
+    top: 112px;
+    width: 1700px;
+    height: 768px;
+    background: #FFFFFF;
+    border: 6px solid #111111;
+    box-shadow: 14px 14px 0 #111111;
+    transform-origin: center bottom;
+  }
+  .z3-wall-bar {
+    height: 78px;
+    background: #111111;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    font-size: 38px;
+    font-weight: 900;
+  }
+  .z3-wall-bar .tag-y {
+    background: #FFDB58;
+    color: #111111;
+    padding: 4px 20px;
+    font-size: 28px;
+  }
+  .z3-wall-body {
+    position: relative;
+    width: 100%;
+    height: 690px;
+    background:
+      linear-gradient(rgba(17,17,17,0.06) 2px, transparent 2px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(17,17,17,0.06) 2px, transparent 2px) 0 0 / 48px 48px,
+      #FFFDF5;
+    overflow: hidden;
+  }
+  .god-note {
+    position: absolute;
+    width: 495px;
+    padding: 24px 28px;
+    border: 5px solid #111111;
+    box-shadow: 8px 8px 0 #111111;
+    font-weight: 900;
+    opacity: 0;
+  }
+  .god-note .meta {
+    font-size: 26px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .god-note .txt {
+    font-size: 38px;
+    line-height: 1.25;
+  }
+  #gn1 { left: 60px;   top: 46px;  background: #FFDB58; }
+  #gn2 { left: 600px;  top: 34px;  background: #FFFFFF; }
+  #gn3 { left: 1140px; top: 50px;  background: #FFDB58; }
+  #gn4 { left: 82px;   top: 274px; background: #FFFFFF; }
+  #gn5 { left: 615px;  top: 262px; background: #FF5C5C; color: #FFFFFF; }
+  #gn6 { left: 1125px; top: 278px; background: #FFFFFF; }
+
+  .z3-warn-banner {
+    position: absolute;
+    left: 65px;
+    top: 496px;
+    width: 1560px;
+    background: #FF5C5C;
+    color: #FFFFFF;
+    border: 6px solid #111111;
+    box-shadow: 12px 12px 0 #111111;
+    padding: 24px 36px;
+    font-size: 56px;
+    font-weight: 900;
+    text-align: center;
+    opacity: 0;
+    z-index: 15;
+  }
+  .z3-warn-banner span {
+    background: #111111;
+    color: #FFDB58;
+    padding: 2px 18px;
+    margin: 0 12px;
+  }
+
+  /* ===== ZONE 4：全幅巨型 Token 电池槽 + 无休止返工机械齿轮死循环 ===== */
+  .z4-grid {
+    position: absolute;
+    left: 72px;
+    top: 118px;
+    width: 1580px;
+    height: 760px;
+    display: flex;
+    gap: 44px;
+  }
+  .z4-tank-panel {
+    width: 470px;
+    height: 755px;
+    background: #FFFFFF;
+    border: 6px solid #111111;
+    box-shadow: 12px 12px 0 #111111;
+    padding: 26px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .z4-panel-head {
+    width: 100%;
+    background: #111111;
+    color: #FFDB58;
+    padding: 14px 20px;
+    font-size: 34px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .z4-tank-outer {
+    position: relative;
+    width: 280px;
+    height: 440px;
+    background: #EDE8D5;
+    border: 6px solid #111111;
+    box-shadow: 8px 8px 0 #111111;
+    overflow: hidden;
+  }
+  .z4-tank-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    background: #4ADE80;
+    border-top: 5px solid #111111;
+  }
+  .z4-tank-num {
+    margin-top: 22px;
+    width: 100%;
+    background: #FFDB58;
+    border: 5px solid #111111;
+    box-shadow: 6px 6px 0 #111111;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 58px;
+    font-weight: 900;
+    color: #111111;
+  }
+
+  .z4-loop-panel {
+    flex: 1;
+    height: 755px;
+    background: #FFFFFF;
+    border: 6px solid #111111;
+    box-shadow: 12px 12px 0 #111111;
+    padding: 26px 34px;
+    position: relative;
+    overflow: hidden;
+  }
+  .loop-track {
+    position: relative;
+    width: 100%;
+    height: 455px;
+    margin-top: 12px;
+  }
+  .loop-node {
+    position: absolute;
+    width: 310px;
+    padding: 18px 16px;
+    background: #FFFDF5;
+    border: 5px solid #111111;
+    box-shadow: 6px 6px 0 #111111;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  #ln1 { left: 344px; top: 8px; }
+  #ln2 { right: 20px; top: 172px; }
+  #ln3 { left: 344px; top: 336px; }
+  #ln4 { left: 20px;  top: 172px; }
+
+  .gear-center {
+    position: absolute;
+    left: 50%;
+    top: 215px;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+  }
+  .z4-crash-footer {
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    bottom: 26px;
+    display: flex;
+    gap: 24px;
+  }
+  .z4-crash-pill {
+    flex: 1;
+    background: #FF5C5C;
+    color: #FFFFFF;
+    border: 5px solid #111111;
+    box-shadow: 7px 7px 0 #111111;
+    padding: 16px 12px;
+    font-size: 36px;
+    font-weight: 900;
+    text-align: center;
+    opacity: 0;
+  }
+
+  /* ===== 鲸! 老师式「角落探头补刀」层（彻底告别站桩 NPC，仅在反转/吐槽瞬间弹出！） ===== */
+  #peek-actor {
+    position: absolute;
+    bottom: 92px;
+    right: 24px;
+    width: 360px;
+    height: 360px;
+    z-index: 60;
+    transform-origin: bottom center;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #peek-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(8px 6px 0 #111111);
+  }
+  #peek-bubble {
+    position: absolute;
+    top: -18px;
+    right: 265px;
+    background: #FFDB58;
+    border: 5px solid #111111;
+    box-shadow: 7px 7px 0 #111111;
+    padding: 10px 24px;
+    font-size: 34px;
+    font-weight: 900;
+    white-space: nowrap;
+    color: #111111;
+  }
+  #sweat-drop {
+    position: absolute;
+    top: 52px;
+    left: 95px;
+    width: 42px;
+    height: 54px;
+    opacity: 0;
+  }
+
+  /* 标志性全宽黑底字幕带 */
+  #subtitle-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 92px;
+    background: #111111;
+    border-top: 5px solid #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    z-index: 90;
+  }
+  #subtitle-bar .kw {
+    color: #FFDB58;
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div class="afeng-top-tag" id="top-tag">00 · 灵魂拷问</div>
+  <div class="afeng-top-progress">
+    <div class="afeng-top-progress-fill" id="top-prog"></div>
+  </div>
+
+  <div id="shake-root">
+    <div id="world">
+
+      <!-- ZONE 1：正版正脸 p21 趴框开讲 + 3D 俯冲砸词 -->
+      <div class="zone" id="zone-1">
+        <div id="z1-front-actor">
+          <img id="z1-front-img" src="../afeng_library/p21_closed.png" alt="正脸阿风" />
+          <div id="z1-front-bubble">(¬_¬) 先别急着抄</div>
+        </div>
+        <div class="z1-hero-box" id="z1-hero">
+          <div class="z1-kicker-tag">🔥 2026 AI 实战灵魂拷问</div>
+          <div class="z1-qmark" id="z1-qmark">?</div>
+          <div class="z1-line1">大模型都这么强了</div>
+          <div class="z1-line2">
+            <span>我们还需要</span>
+            <span class="z1-prompt-chip" id="z1-chip">提示词</span>
+            <span>吗？</span>
+          </div>
+        </div>
+        <div class="z1-sub-row">
+          <div class="z1-sub-card z1-sub-left" id="z1-sub-l">Opus 5.5 · GPT 6 · Gemini 满街跑</div>
+          <div class="z1-sub-card z1-sub-right" id="z1-sub-r">⚠️ 为何还有人两周崩盘返工？</div>
+        </div>
+      </div>
+
+      <!-- ZONE 2：全幅老咒语三连卡 + 「已死！」重力砸入回收箱 -->
+      <div class="zone" id="zone-2">
+        <div class="z2-header">
+          <div class="z2-badge-blk">反直觉实话 01</div>
+          <div class="z2-title">两年前<span>花里胡哨的老咒语</span></div>
+        </div>
+
+        <div class="old-card" id="old-c1">
+          <div class="old-x">✕</div>
+          <div>“你是 20 年经验资深架构师…”</div>
+          <div class="old-reason">角色前缀边际归零</div>
+        </div>
+        <div class="old-card" id="old-c2">
+          <div class="old-x">✕</div>
+          <div>“请深呼吸，一步一步思考…”</div>
+          <div class="old-reason">推理模型已原生内建</div>
+        </div>
+        <div class="old-card" id="old-c3">
+          <div class="old-x">✕</div>
+          <div>“请严格用 Markdown 表格输出…”</div>
+          <div class="old-reason">冗余格式稀释指令</div>
+        </div>
+
+        <div class="dead-stamp" id="dead-stamp">已死！</div>
+
+        <div class="trash-bin" id="trash-bin">
+          <div class="trash-bin-inner">📦 老咒语回收箱 · 直接淘汰</div>
+        </div>
+      </div>
+
+      <!-- ZONE 3：全幅 Agent 工位墙贴满 6 张爆款卡片 -->
+      <div class="zone" id="zone-3">
+        <div class="z3-wall-wrap" id="z3-wall">
+          <div class="z3-wall-bar">
+            <span>反直觉实话 02 · 所谓「神级提示词」</span>
+            <span class="tag-y">疯狂点赞收藏中…</span>
+          </div>
+          <div class="z3-wall-body">
+            <div class="god-note" id="gn1"><div class="meta"><span>❤️ 9999+</span><span>收藏</span></div><div class="txt">🔥 10 大神级提示词模板</div></div>
+            <div class="god-note" id="gn2"><div class="meta"><span>⭐ 10W+</span><span>必背</span></div><div class="txt">万能全局 Rules 直接抄</div></div>
+            <div class="god-note" id="gn3"><div class="meta"><span>❤️ 8.6K</span><span>封神</span></div><div class="txt">让 AI 智商翻倍的咒语</div></div>
+            <div class="god-note" id="gn4"><div class="meta"><span>⭐ 5.2W</span><span>置顶</span></div><div class="txt">架构师级对抗审查指令</div></div>
+            <div class="god-note" id="gn5"><div class="meta"><span>⚠️ 实测</span><span>警告</span></div><div class="txt">直接照搬进 Agent？</div></div>
+            <div class="god-note" id="gn6"><div class="meta"><span>❤️ 12K</span><span>转发</span></div><div class="txt">一键复制 · 永久生效</div></div>
+
+            <div class="z3-warn-banner" id="z3-warn">其实<span>也不咋地！</span>照搬进 Agent 两周就翻车</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONE 4：全幅巨型 Token 电池槽 + 无休止返工机械齿轮死循环 -->
+      <div class="zone" id="zone-4">
+        <div class="z4-grid">
+          <div class="z4-tank-panel" id="z4-tank-panel">
+            <div class="z4-panel-head">Agent Token 剩余预算</div>
+            <div class="z4-tank-outer">
+              <div class="z4-tank-bar" id="z4-tank-bar"></div>
+            </div>
+            <div class="z4-tank-num" id="z4-tank-num">100%</div>
+          </div>
+
+          <div class="z4-loop-panel" id="z4-loop-panel">
+            <div class="z4-panel-head" style="background:#FF5C5C;color:#FFFFFF;">⚠️ 无休止返工死循环</div>
+            <div class="loop-track">
+              <div class="loop-node" id="ln1">1. 改一行代码</div>
+              <div class="loop-node" id="ln2">2. 触发挑刺</div>
+              <div class="loop-node" id="ln3">3. 推翻重构</div>
+              <div class="loop-node" id="ln4">4. 再次报错</div>
+
+              <svg class="gear-center" viewBox="0 0 160 160">
+                <g id="gear-g" transform="rotate(0 80 80)">
+                  <circle cx="80" cy="80" r="46" fill="#FFDB58" stroke="#111111" stroke-width="6"/>
+                  <rect x="70" y="10" width="20" height="24" fill="#111111"/>
+                  <rect x="70" y="126" width="20" height="24" fill="#111111"/>
+                  <rect x="10" y="70" width="24" height="20" fill="#111111"/>
+                  <rect x="126" y="70" width="24" height="20" fill="#111111"/>
+                  <rect x="24" y="24" width="22" height="22" fill="#111111" transform="rotate(45 35 35)"/>
+                  <rect x="114" y="24" width="22" height="22" fill="#111111" transform="rotate(45 125 35)"/>
+                  <rect x="24" y="114" width="22" height="22" fill="#111111" transform="rotate(45 35 125)"/>
+                  <rect x="114" y="114" width="22" height="22" fill="#111111" transform="rotate(45 125 125)"/>
+                  <circle cx="80" cy="80" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="z4-crash-footer">
+              <div class="z4-crash-pill" id="cp1">🔥 耗干 Token</div>
+              <div class="z4-crash-pill" id="cp2">🔄 无休止返工</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 角落探头补刀层（仅在反转/吐槽瞬间弹出，使用 100% 正版阿风立绘） -->
+  <div id="peek-actor">
+    <img id="peek-img" src="../afeng_library/p15_closed.png" alt="阿风补刀" />
+    <div id="peek-bubble">早就凉透了！</div>
+    <svg id="sweat-drop" viewBox="0 0 80 100">
+      <path d="M40 8 C54 34 66 52 66 68 C66 84 54 94 40 94 C26 94 14 84 14 68 C14 52 26 34 40 8 Z" fill="#60A5FA" stroke="#111111" stroke-width="5"/>
+      <path d="M30 56 C27 64 28 72 34 78" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- 标志性全宽黑底字幕带 -->
+  <div id="subtitle-bar">大模型都这么强了</div>
+</div>
+
+<script>
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const lerp = (a, b, u) => a + (b - a) * u;
+const window01 = (t, s, e) => e <= s ? (t >= e ? 1 : 0) : clamp01((t - s) / (e - s));
+
+function cubicBezier(p1x, p1y, p2x, p2y) {
+  const cx = 3*p1x, bx = 3*(p2x-p1x)-cx, ax = 1-cx-bx;
+  const cy = 3*p1y, by = 3*(p2y-p1y)-cy, ay = 1-cy-by;
+  const sx = u => ((ax*u+bx)*u+cx)*u;
+  const sy = u => ((ay*u+by)*u+cy)*u;
+  const dx = u => (3*ax*u+2*bx)*u+cx;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let u = x;
+    for (let i = 0; i < 6; i++) {
+      const d = dx(u); if (Math.abs(d) < 1e-6) break;
+      u -= (sx(u) - x) / d;
+    }
+    return clamp01(sy(u));
+  };
+}
+const ease = {
+  camera: cubicBezier(0.3, 0, 0.25, 1),
+  reveal: cubicBezier(0.16, 1, 0.3, 1),
+  travel: cubicBezier(0.22, 0.72, 0.22, 1),
+  leave:  cubicBezier(0.5, 0, 0.75, 0.4),
+  process: p => p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2, 3)/2,
+};
+const LAG = { near: 3/60, mid: 5/60, far: 7/60 };
+const seg = (t, s, e, fn) => (fn || ease.process)(window01(t, s, e));
+
+function dampedStep(dt, zeta = 0.52, omega = 9.8) {
+  if (dt <= 0) return 0;
+  const wd = omega * Math.sqrt(1 - zeta*zeta);
+  return 1 - Math.exp(-zeta*omega*dt) * (Math.cos(wd*dt) + (zeta*omega/wd)*Math.sin(wd*dt));
+}
+function sway(dt, hz = 1.6, decay = 3.0, span = 1.6) {
+  return (dt > 0 && dt < span) ? Math.sin(dt * 2 * Math.PI * hz) * Math.exp(-dt * decay) : 0;
+}
+function press(dt, rise = 0.05, tau = 0.11, span = 0.5) {
+  return (dt > 0 && dt < span) ? Math.sin(Math.min(1, dt/rise)*Math.PI/2) * Math.exp(-dt/tau) : 0;
+}
+function shake(dt, hz = 12, decay = 11, span = 0.34) {
+  return (dt > 0 && dt < span) ? Math.sin(dt * 2 * Math.PI * hz) * Math.exp(-dt * decay) : 0;
+}
+function drop(t, t0, t1, height) {
+  if (t < t0) return { y: -height, squash: 0, contact: false };
+  if (t < t1) {
+    const u = (t - t0) / (t1 - t0);
+    return { y: -height * (1 - u*u), squash: -0.05 * u*u, contact: false };
+  }
+  const dt = t - t1;
+  let squash = 0;
+  if (dt < 0.05) squash = 0.10 * (dt / 0.05);
+  else if (dt < 0.15) squash = 0.10 + (-0.03 - 0.10) * ((dt - 0.05) / 0.10);
+  else if (dt < 0.30) squash = -0.03 * (1 - (dt - 0.15) / 0.15);
+  return { y: 0, squash, contact: true };
+}
+
+const SUBTITLES = [
+  [0.00, 1.55, '大模型都这么强了'],
+  [1.55, 4.00, '今天我们还需要依赖<span class="kw">提示词</span>吗？'],
+  [4.00, 6.55, '说句可能有点<span class="kw">反直觉</span>的大实话'],
+  [6.55, 9.95, '不但两年前那些花里胡哨的提示词<span class="kw">早就死了</span>'],
+  [9.95, 13.00, '连现在网上大家疯狂点赞收藏的<span class="kw">「神级提示词」</span>'],
+  [13.00, 15.10, '其实<span class="kw">也不咋地</span>'],
+  [15.10, 18.25, '如果你直接照搬进你的 <span class="kw">Agent</span> 里'],
+  [18.25, 20.95, '用不了两周，反而会把你的 <span class="kw">Token 耗干</span>'],
+  [20.95, 24.00, '把你拖进<span class="kw">无休止的返工</span>里去！'],
+];
+
+const $ = id => document.getElementById(id);
+
+window.__renderAt = function(t, rms, lipState) {
+  const dur = 22.89;
+  const mouth = lipState === 2 ? 'open' : (lipState === 1 ? 'half' : 'closed');
+  $('top-prog').style.width = (clamp01(t / dur) * 100).toFixed(2) + '%';
+
+  if (t < 4.05) $('top-tag').textContent = '00 · 灵魂拷问';
+  else if (t < 15.15) $('top-tag').textContent = '00 · 反直觉大实话';
+  else $('top-tag').textContent = '00 · 两周崩盘真相';
+
+  // 1. 无限画布 WorldCamera（4 区域丝滑接力）
+  const p12 = seg(t, 3.85, 4.65, ease.camera);
+  const p23 = seg(t, 9.85, 10.65, ease.camera);
+  const p34 = seg(t, 15.05, 15.85, ease.camera);
+  const camX = -1920 * p12 - 1920 * p23 - 1920 * p34;
+  $('world').style.transform = `translate3d(${camX.toFixed(1)}px, 0px, 0)`;
+
+  // 2. 物理震屏
+  let shX = 0, shY = 0;
+  for (const h of [
+    {t: 2.55, amp: 12}, {t: 8.60, amp: 16},
+    {t: 13.70, amp: 13}, {t: 19.60, amp: 11}, {t: 21.30, amp: 14}
+  ]) {
+    const s = shake(t - h.t);
+    if (s !== 0) { shX += s * h.amp; shY += s * h.amp * 0.65; }
+  }
+  $('shake-root').style.transform = (shX || shY) ? `translate(${shX.toFixed(1)}px, ${shY.toFixed(1)}px)` : 'none';
+
+  // ===== ZONE 1：正脸 p21 趴框直面观众 + 砸词 =====
+  const hIn = seg(t, 0.05, 0.65, ease.reveal);
+  const rotX = lerp(22, 0, hIn);
+  $('z1-hero').style.transform = `perspective(1200px) rotateX(${rotX.toFixed(1)}deg) scale(${lerp(0.92, 1, hIn).toFixed(3)})`;
+  $('z1-hero').style.opacity = hIn.toFixed(3);
+
+  // 正脸 p21 弹出 + 呼吸微动 + 说话点头 + 真实嘴型
+  const fIn = dampedStep(t - 0.15);
+  const fBreath = Math.sin(t * 2.8) * 4;
+  const fNod = -(rms || 0) * 8;
+  const fTilt = Math.sin(t * 9) * (rms || 0) * 1.6;
+  $('z1-front-actor').style.opacity = clamp01(t * 5).toFixed(3);
+  $('z1-front-actor').style.transform = `translateY(${((1 - fIn) * 110 + fBreath + fNod).toFixed(1)}px) rotate(${fTilt.toFixed(2)}deg)`;
+  const z1Src = `../afeng_library/p21_${mouth}.png`;
+  if ($('z1-front-img').getAttribute('src') !== z1Src) $('z1-front-img').setAttribute('src', z1Src);
+
+  const bubIn = dampedStep(t - 1.65);
+  $('z1-front-bubble').style.opacity = clamp01((t - 1.60) * 6).toFixed(3);
+  $('z1-front-bubble').style.transform = `scale(${(0.75 + 0.25 * bubIn).toFixed(3)})`;
+
+  const chipDrop = drop(t, 2.25, 2.55, 220);
+  if (t >= 2.25) {
+    $('z1-chip').style.transform = `translateY(${chipDrop.y.toFixed(1)}px) rotate(-2deg) scale(${(1+chipDrop.squash).toFixed(3)}, ${(1-chipDrop.squash).toFixed(3)})`;
+  }
+  const qRot = sway(t - 2.55 - LAG.near) * 18;
+  $('z1-qmark').style.transform = `rotate(${qRot.toFixed(1)}deg)`;
+
+  const subL = dampedStep(t - 1.15);
+  const subR = dampedStep(t - 2.75);
+  $('z1-sub-l').style.opacity = clamp01((t - 1.10) * 6).toFixed(3);
+  $('z1-sub-l').style.transform = `translateX(${((1 - subL) * -140).toFixed(1)}px)`;
+  $('z1-sub-r').style.opacity = clamp01((t - 2.70) * 6).toFixed(3);
+  $('z1-sub-r').style.transform = `translateX(${((1 - subR) * 140).toFixed(1)}px)`;
+
+  // ===== ZONE 2：全幅老咒语砸入回收箱 =====
+  const c1In = seg(t, 5.20, 5.65, ease.reveal);
+  const c2In = seg(t, 6.20, 6.65, ease.reveal);
+  const c3In = seg(t, 7.10, 7.55, ease.reveal);
+  const fallBin = seg(t, 8.95, 9.80, ease.leave);
+  const smashImpact = press(t - 8.60) * 20;
+
+  for (const [id, u, tilt] of [['old-c1', c1In, -4], ['old-c2', c2In, 3], ['old-c3', c3In, -2]]) {
+    const el = $(id);
+    el.style.opacity = (u * (1 - seg(t, 9.45, 9.85))).toFixed(3);
+    const dy = (1 - u) * -80 + smashImpact + fallBin * 320;
+    const rot = t >= 8.60 ? tilt * dampedStep(t - 8.60) + fallBin * tilt * 3 : 0;
+    el.style.transform = `translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+  }
+
+  const deadD = drop(t, 8.30, 8.60, 420);
+  if (t >= 8.30) {
+    $('dead-stamp').style.opacity = '1';
+    $('dead-stamp').style.transform = `translateY(${deadD.y.toFixed(1)}px) rotate(-8deg) scale(${(1+deadD.squash).toFixed(3)}, ${(1-deadD.squash).toFixed(3)})`;
+  } else {
+    $('dead-stamp').style.opacity = '0';
+  }
+  const binPress = press(t - 9.35) * 14;
+  $('trash-bin').style.transform = `translateY(${binPress.toFixed(1)}px)`;
+
+  // ===== ZONE 3：全幅神级提示词贴满工位墙 =====
+  const notes = [
+    ['gn1', 10.65, -2.5], ['gn2', 11.10, 1.8], ['gn3', 11.55, -2],
+    ['gn4', 12.00, 2.5],  ['gn5', 12.45, -3],  ['gn6', 12.90, 2],
+  ];
+  let wallShakeRot = 0;
+  for (const [id, st, ang] of notes) {
+    const d = drop(t, st, st + 0.24, 180);
+    const el = $(id);
+    if (t >= st) {
+      el.style.opacity = '1';
+      el.style.transform = `translateY(${d.y.toFixed(1)}px) rotate(${ang}deg) scale(${(1+d.squash).toFixed(3)}, ${(1-d.squash).toFixed(3)})`;
+    } else {
+      el.style.opacity = '0';
+    }
+    wallShakeRot += sway(t - (st + 0.24), 2.5, 5.5, 0.7) * 1.2;
+  }
+  $('z3-wall').style.transform = `rotate(${wallShakeRot.toFixed(2)}deg)`;
+
+  const wBan = drop(t, 13.42, 13.70, 240);
+  if (t >= 13.42) {
+    $('z3-warn').style.opacity = '1';
+    $('z3-warn').style.transform = `translateY(${wBan.y.toFixed(1)}px) rotate(-1.2deg) scale(${(1+wBan.squash).toFixed(3)}, ${(1-wBan.squash).toFixed(3)})`;
+  } else {
+    $('z3-warn').style.opacity = '0';
+  }
+
+  // ===== ZONE 4：全幅 Token 液位槽狂泻归零 + 机械返工死循环 =====
+  const drainU = seg(t, 16.50, 20.40, ease.process);
+  const pct = Math.max(0, Math.round(100 * (1 - drainU)));
+  $('z4-tank-bar').style.height = pct + '%';
+  $('z4-tank-bar').style.background = pct < 30 ? '#FF5C5C' : (pct < 65 ? '#FFDB58' : '#4ADE80');
+  $('z4-tank-num').textContent = pct + '%';
+  $('z4-tank-num').style.background = pct < 30 ? '#FF5C5C' : '#FFDB58';
+  $('z4-tank-num').style.color = pct < 30 ? '#FFFFFF' : '#111111';
+
+  const gearDt = Math.max(0, t - 16.20);
+  const gearDeg = gearDt * 115 + gearDt * gearDt * 28;
+  $('gear-g').setAttribute('transform', `rotate(${gearDeg.toFixed(1)} 80 80)`);
+
+  const activeLoop = Math.floor(gearDt * 2.6) % 4;
+  for (let i = 0; i < 4; i++) {
+    const n = $('ln' + (i + 1));
+    const isAct = t >= 16.20 && i === activeLoop;
+    n.style.background = isAct ? (i === 3 ? '#FF5C5C' : '#FFDB58') : '#FFFDF5';
+    n.style.color = (isAct && i === 3) ? '#FFFFFF' : '#111111';
+    n.style.transform = isAct ? 'scale(1.07)' : 'scale(1)';
+  }
+
+  const cp1D = drop(t, 19.35, 19.60, 140);
+  const cp2D = drop(t, 21.05, 21.30, 140);
+  for (const [id, d, s] of [['cp1', cp1D, 19.35], ['cp2', cp2D, 21.05]]) {
+    const el = $(id);
+    if (t >= s) {
+      el.style.opacity = '1';
+      el.style.transform = `translateY(${d.y.toFixed(1)}px) scale(${(1+d.squash).toFixed(3)}, ${(1-d.squash).toFixed(3)})`;
+    } else {
+      el.style.opacity = '0';
+    }
+  }
+
+  // ===== 鲸! 老师式「角落探头补刀」（仅在 3 个反转/吐槽节点短暂弹出，绝不常驻站桩！） =====
+  const peek = $('peek-actor');
+  const pImg = $('peek-img');
+  const pBub = $('peek-bubble');
+  const sw = $('sweat-drop');
+  let pShow = 0, pose = 'p15', side = 'right', mirror = -1;
+
+  if (t >= 7.80 && t < 9.95) {
+    // Zone 2 砸章补刀：正版法槌少年 p15
+    pShow = Math.min(dampedStep(t - 7.80), 1 - seg(t, 9.65, 9.95));
+    pose = 'p15'; side = 'right'; mirror = -1;
+    pBub.textContent = '早就凉透了！(¬_¬)';
+    pBub.style.background = '#FF5C5C'; pBub.style.color = '#FFFFFF';
+    sw.style.opacity = '0';
+  } else if (t >= 13.30 && t < 15.10) {
+    // Zone 3 砸横幅补刀：正版抱臂无语少年 p14
+    pShow = Math.min(dampedStep(t - 13.30), 1 - seg(t, 14.85, 15.10));
+    pose = 'p14'; side = 'left'; mirror = 1;
+    pBub.textContent = '真神级？(ー_ー)';
+    pBub.style.background = '#FFDB58'; pBub.style.color = '#111111';
+    sw.style.opacity = '0';
+  } else if (t >= 17.80) {
+    // Zone 4 崩盘补刀：正版抱头崩溃少年 p18（气泡在头顶，零遮挡左侧卡片）
+    pShow = dampedStep(t - 17.80);
+    pose = 'p18'; side = 'right'; mirror = 1;
+    pBub.textContent = '两周必翻车！(O_O;)';
+    pBub.style.background = '#FF5C5C'; pBub.style.color = '#FFFFFF';
+    sw.style.opacity = '1';
+    sw.style.transform = `translateY(${(Math.sin(t * 9) * 5).toFixed(1)}px)`;
+  }
+
+  if (pShow > 0.01) {
+    peek.style.opacity = clamp01(pShow).toFixed(3);
+    if (side === 'right') {
+      peek.style.right = '14px'; peek.style.left = 'auto';
+      if (pose === 'p18') {
+        pBub.style.right = '12px'; pBub.style.left = 'auto'; pBub.style.top = '-76px';
+      } else {
+        pBub.style.right = '290px'; pBub.style.left = 'auto'; pBub.style.top = '-18px';
+      }
+    } else {
+      peek.style.left = '22px'; peek.style.right = 'auto';
+      pBub.style.left = '290px'; pBub.style.right = 'auto'; pBub.style.top = '-18px';
+    }
+    const pSrc = `../afeng_library/${pose}_${mouth}.png`;
+    if (pImg.getAttribute('src') !== pSrc) pImg.setAttribute('src', pSrc);
+    pImg.style.transform = `scaleX(${mirror})`;
+    const jitter = (pose === 'p18' ? Math.sin(t * 28) * 3 : 0);
+    const nod = -(rms || 0) * 6 + Math.sin(t * 3) * 3;
+    peek.style.transform = `translate(${jitter.toFixed(1)}px, ${((1 - clamp01(pShow)) * 220 + nod).toFixed(1)}px)`;
+  } else {
+    peek.style.opacity = '0';
+  }
+
+  // 字幕
+  let subHtml = '';
+  for (const [s, e, html] of SUBTITLES) {
+    if (t >= s && t < e) { subHtml = html; break; }
+  }
+  $('subtitle-bar').innerHTML = subHtml;
+};
+
+window.__getSfxCues = () => [
+  { t: 0.15, file: 'pop_card.wav',   gain: 0.55 },
+  { t: 2.55, file: 'slam_warn.wav',  gain: 0.78 },
+  { t: 3.90, file: 'whoosh_cam.wav', gain: 0.65 },
+  { t: 5.25, file: 'pop_card.wav',   gain: 0.50 },
+  { t: 6.25, file: 'pop_card.wav',   gain: 0.50 },
+  { t: 7.15, file: 'pop_card.wav',   gain: 0.50 },
+  { t: 8.60, file: 'slam_warn.wav',  gain: 0.85 },
+  { t: 9.90, file: 'whoosh_cam.wav', gain: 0.65 },
+  { t: 10.90, file: 'click_ui.wav',  gain: 0.50 },
+  { t: 11.35, file: 'click_ui.wav',  gain: 0.50 },
+  { t: 11.80, file: 'click_ui.wav',  gain: 0.50 },
+  { t: 12.25, file: 'click_ui.wav',  gain: 0.50 },
+  { t: 13.70, file: 'slam_warn.wav', gain: 0.80 },
+  { t: 15.10, file: 'whoosh_cam.wav',gain: 0.65 },
+  { t: 19.60, file: 'slam_warn.wav', gain: 0.75 },
+  { t: 21.30, file: 'slam_warn.wav', gain: 0.85 },
+];
+</script>
+</body>
+</html>

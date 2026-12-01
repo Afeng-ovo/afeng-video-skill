@@ -23,3 +23,6 @@ dist/
 node_modules/
 __pycache__/
 *.pyc
+
+# 展示样片是刻意保留的参考素材，随仓库同步
+!assets/showcase_samples/*.mp4
