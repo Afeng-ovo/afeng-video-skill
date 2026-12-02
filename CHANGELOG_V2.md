@@ -43,3 +43,21 @@
 
 ## V2.4.1（PC 端封面比例永久锁定 4:3）
 - 在 `SKILL.md`（V2.4 第 6 条）与 `references/qc-and-repair.md`（§5.2 规格一致性门禁）中永久锁定：**以后所有 PC 端封面一律输出 `4:3`（`1600×1200`，不再出 16:9），手机端保持 `3:4`（`1080×1440`）**。
+
+## V2.4.2（P0 止血 + 动效语法 + 角色硬锁 + 逐缝交接 + 三层音效）
+
+> 本次为纯规则文档与检查表升级：**不动 Gate 0/1/2 主体结构、不动嘴型/音效/字幕三个自动化探针脚本、不搬入任何 Remotion/外部代码**；全部像素与时间口径统一为 **1080p 等效像素 + 秒数**。
+
+## 新增与修订（P0 × 8 + P1-1 + P1-3 + 验收边界）
+
+- **P0-1 清除骗检测写法**（`references/motion-and-render.md` §3.5）：删除 `evalCamera` 每 `5–6s` 交替 `1.00↔1.11` 推拉防 4s 静止告警的旧写法；长口播真实内容推进频率收紧至每 **`2–3s`**；限定 Ken Burns（`1.00→1.06`）仅用于 `≤3.0s` 的真实截图/B-roll 小窗，严禁用于主舞台兜底。
+- **P0-2 动作节奏审计**（`references/qc-and-repair.md` §5.2.1、`SKILL.md` V2.4.2 §1）：新增第 5 项人工审计硬门禁——定格/无实质变化 `>3.0s`、慢漂移兜底、单次移动 `>1.4s`、纯滚动 `>2.0s` 判 **STOP 阻断**；长停顿 `2.0s–3.0s`、无阅读停顿连续运动 `>3.0s` 判 **WARN 警告**。
+- **P0-3 可读性审计**（`references/qc-and-repair.md` §5.2.1、`references/motion-and-render.md` §3 模式 C）：新增第 6 项人工审计硬门禁——单帧 `≥8` 文本框且 `<45%` 文字面积达 **1080p 等效 `≥24px`** 并持续 `>3.0s` 判 **STOP 阻断**；切图前必问“观众这几秒需不需要读这些字”。
+- **P0-4 自查三问 + UNKNOWN 诚实原则**（`references/qc-and-repair.md` §5.1 / §5.2.1 / §5.3）：Gate 2 与每拍开渲前必答静音可懂性、名词数字可见可读、对象交接链三问；凡未实测项一律标 `UNKNOWN`，严禁猜通过。
+- **P0-5 动效语法 6 条硬规则**（`references/motion-and-render.md` §3.1、`references/character-motion-spec.md` §1 & §5.1）：固化禁线性缓动、复合入场（2–3 属性）、错峰 `0.10s–0.20s`、2× 快退场、分层落定（UI 容器/大字/词卡无过冲 `settle`，角色表演与 KPI 数字保留弹簧过冲）、快动停稳节拍（HIT → Hold `0.85s–1.65s` → Build）。
+- **P0-6 角色一致性硬锁协议**（`references/ai-girls-cast.md`、`references/motion-and-render.md` §3.6）：固化「主锚图必传 + 结构化身份卡 + 提示词全文重复 `≥3` 个独特视觉标识符 + 单帧同框 `≤4–5` 位 + 防走样 STOP 排查表」。
+- **P0-7 真实素材优先与语义分段**（`references/tutorial-storyboard-spec.md` §1.5、`SKILL.md` Director Gate）：按口播语义切拍（禁机械切行）、每拍先写可见视觉任务、真素材优先（禁画假 UI）、演绎深度拉齐且呈现手法轮换。
+- **P0-8 面向执行者的写作准则**：通篇以阈值表、决策表、STOP 阻断条替代冗长散文。
+- **P1-1 逐缝交接表与接缝 `±0.5s` 抽帧**（`references/tutorial-storyboard-spec.md` §2.5、`references/qc-and-repair.md` §5.1）：同章禁淡入淡出/PPT 擦除，分镜必填逐缝交接表，Gate 2 核查接缝前后 `±0.5s`。
+- **P1-3 三层音效 + 提前落点 + 全片限量**（`references/motion-and-render.md` §4、`references/qc-and-repair.md` §5.2）：明确音乐床/转场冲击/触感细节三层；入场音效比视觉落点提前 `0.01s–0.02s`（快切重击 `0.07s–0.10s`）；`ding_ok` 与聚集/滚动类高辨识 SFX 全片各限 `1–2` 处。
+- **钩子与封面验收边界**（`SKILL.md` Gate 0/1 & V2.1 §5、`references/qc-and-repair.md` §2.5）：`afeng-video` 仅保留口播钩子 3 行验收与封面标题 3 行验收，完整创作方法论归 `afeng-growth`。

@@ -1,10 +1,10 @@
 {
   "skill_name": "afeng-video",
-  "version": "2.4.1",
-  "generated_at_utc": "2026-12-02T00:50:20Z",
-  "supersedes": "afeng-video-skill-v2.4.zip",
-  "summary": "在 Gemini V2.4.1 基础上合入 Muse 第一层自动化探针脚本（mouth-probe / sfx-check / subtitle-diff）与清单字段补强（sha256 / version / changes）；PC 端封面永久锁定 4:3（1600x1200），手机端 3:4（1080x1440）。",
-  "changes": "合入 v2.4 最终规则清单（Gate 0/1/2、跳过即担责、五项否决、美术/代码红线、举一反三、协作方四条铁律）；新增 3 个自动化探针脚本 + 4 项测试；package-delivery 清单补 sha256/version/changes；新增 3 张 AI 娘姿态图、重画 GPT/Claude 两张；PC 封面锁定 4:3。",
+  "version": "2.4.2",
+  "generated_at_utc": "2026-12-02T08:30:38Z",
+  "supersedes": "afeng-video-skill-v2.4.1.zip",
+  "summary": "在 v2.4.1 基础上并入 P0 全部 8 项 + P1-1 逐缝交接表 + P1-3 三层音效：删除骗检测写法、动作节奏与可读性人工审计、自查三问 + UNKNOWN、动效语法 6 条硬规则、角色一致性硬锁、真实素材优先与语义分段；口播钩子与封面标题 3 行验收（完整方法论归 afeng-growth）；全部口径统一为 1080p 等效像素 + 秒数。",
+  "changes": "并入 FredTalk / claude-remotion-skill / character-lock / 程风与质检类规则文本（P0 x8 + P1-1 + P1-3）；删除 motion-and-render.md §3.5 骗检测写法；新增 qc-and-repair.md §5.2.1 动作节奏与可读性审计、§5.3 自查三问；新增 motion-and-render.md §3.1 动效语法 M1-M6 与 §4 三层音效；新增 ai-girls-cast.md 角色锚定协议；新增 tutorial-storyboard-spec.md §1.5 语义分段与 §2.5 逐缝交接表；SKILL.md §7 补 P0-8 写作准则行；CHANGELOG_V2.md 追加 V2.4.2 节。",
   "total_files": 125,
   "files": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "path": "CHANGELOG_V2.md",
-      "size_bytes": 5760,
-      "sha256": "b2d73019820de0c0100023682e4fbc2f2d61bbac1306fcd3a745cbd2128d7e85"
+      "size_bytes": 9374,
+      "sha256": "3a1e6bee3665fb02eec47e7dd26948be82bd51b9d49dbdba3d935f4da16bcec4"
     },
     {
       "path": "MANIFEST.json",
@@ -29,8 +29,8 @@
     },
     {
       "path": "SKILL.md",
-      "size_bytes": 17468,
-      "sha256": "e09f4cad936f87da4c72733914cb1ed9123203ed692cac933827641c22ba0912"
+      "size_bytes": 21697,
+      "sha256": "ac0e467d0e6b4e02e75efcf69420a70609f0eb813c9dd3a7d516c88267771a9c"
     },
     {
       "path": "assets/afeng_greenscreen/p14_greenscreen_16x9.png",
@@ -514,13 +514,13 @@
     },
     {
       "path": "references/ai-girls-cast.md",
-      "size_bytes": 2687,
-      "sha256": "1b630ec728b485aeedfeecc1c2af5de0176e569b07d6a023783bd4e9052d8110"
+      "size_bytes": 4803,
+      "sha256": "57b011126fe24a9b9f75f68346466bd82070be70cfacc064003fc186fffc6935"
     },
     {
       "path": "references/character-motion-spec.md",
-      "size_bytes": 2346,
-      "sha256": "8725cf6b651478ee90089ca553786b939fbb5516ad04a6aefb93269976f19f4f"
+      "size_bytes": 3463,
+      "sha256": "a9f70056f36f765fdecd25ecf3b53f2b835aacb62cba63b15d3ae1c3a497e559"
     },
     {
       "path": "references/greenscreen-i2v-prompts.md",
@@ -529,13 +529,13 @@
     },
     {
       "path": "references/motion-and-render.md",
-      "size_bytes": 16260,
-      "sha256": "247622a4ee71012dc77495ca4acb492380d1d0788a67c255f7067ade2da948dd"
+      "size_bytes": 20437,
+      "sha256": "1a8c9c84da70137ef2672ff332c072363bbdabc9ad5e806ba25dc31f144041b7"
     },
     {
       "path": "references/qc-and-repair.md",
-      "size_bytes": 10892,
-      "sha256": "3a0cfea75b0651947446c8883d4b866f8cdccf201236c4d353f10551ca5d182f"
+      "size_bytes": 14541,
+      "sha256": "ecf89ca6b092e2a28018099cda444b24075c8786c8fb059ac4c46922cf0a4fa3"
     },
     {
       "path": "references/teardown-and-rewrite.md",
@@ -544,8 +544,8 @@
     },
     {
       "path": "references/tutorial-storyboard-spec.md",
-      "size_bytes": 2930,
-      "sha256": "0d05c1f300ab606c95b97d49f63c1a053bec956a7ff0de7b700cd24f1457359b"
+      "size_bytes": 5387,
+      "sha256": "97cc59bb0b52c2f9014d5ba032eed06f2043271e4828ef3387347c76417d5fcb"
     },
     {
       "path": "scripts/asset-fetch.mjs",
