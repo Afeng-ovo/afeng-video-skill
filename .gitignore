@@ -26,3 +26,6 @@ __pycache__/
 
 # 展示样片是刻意保留的参考素材，随仓库同步
 !assets/showcase_samples/*.mp4
+
+# 本地任务工作目录（配音 WAV、过程文件）永不进 skill 仓库
+projects/

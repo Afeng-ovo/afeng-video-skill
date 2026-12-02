@@ -881,3 +881,165 @@ test('20. Post-mortem V2.1 lint catches PROMPT_LEAK_ON_CANVAS, RIGHT_EDGE_IP_OCC
   assert.equal(rGood.errors.length, 0);
   assert.ok(!rGood.warnings.some(w => ['RIGHT_EDGE_IP_OCCLUSION', 'UNPROTECTED_P21_EXTRA_HAND', 'MISSING_KPI_POPOUT_ON_STATS'].includes(w.code)));
 });
+
+
+// ---- v2.3 复盘第一层门禁：mouth-probe / sfx-check / subtitle-diff / manifest ----
+const FINAL_CUT = '/home/hatch/workspace/browser_downloads/sess-39031026/browser-download-20261202T002223.463233409Z-8-AI___12_AI_________10____________.mp4';
+const SCRIPT_V8 = '/home/hatch/workspace/your_files/9个AI概念扫盲_口播初稿.md';
+
+test('21. mouth-probe.mjs: 精修版开场嘴在动且大致跟语音（人工抽查一致），静止片判 MOUTH_FROZEN', async (t) => {
+  const {runMouthProbe} = await import('../mouth-probe.mjs');
+  const tmp = makeTempDir('afeng-mouth-');
+  try {
+    if (!fs.existsSync(FINAL_CUT)) { t.skip('精修版成片夹具不在本机，跳过实测断言'); return; }
+    const rep = await runMouthProbe({video: FINAL_CUT, out: path.join(tmp, 'final')});
+    assert.equal(rep.ok, true, `精修版嘴型探针应通过：${JSON.stringify(rep.reasons)}`);
+    assert.equal(rep.frameCount, 20);
+    assert.equal(rep.openCount, 11, `开帧数应为 11/20（人工抽查 11 个 1 秒采样 6 帧张嘴，同一开合率）：${rep.openCount}`);
+    assert.ok(rep.lumRange > 1, `亮度极差应明显大于 0（实测 8.34）：${rep.lumRange}`);
+    assert.ok(rep.correlation >= 0.3 && rep.correlation < 0.6, `与音频包络相关系数应为中度跟随（实测 0.422）：${rep.correlation}`);
+    assert.equal(rep.fixedRhythm.fixed, false, '嘴部序列不应有固定节律');
+    assert.ok(fs.existsSync(rep.contactSheet));
+    assert.equal(fs.readFileSync(rep.contactSheet).readUInt32BE(0), 0x89504e47, 'mouth-contact-sheet.png 应为 PNG');
+
+    // 反向对照：10 秒纯色静止片 + 静音 → MOUTH_FROZEN
+    const frozenMp4 = path.join(tmp, 'frozen.mp4');
+    runFfmpeg([
+      '-y', '-hide_banner', '-v', 'error',
+      '-f', 'lavfi', '-i', 'color=c=0xFFFDF5:s=320x180:r=10:d=10',
+      '-f', 'lavfi', '-i', 'anullsrc=r=16000:cl=mono:d=10',
+      '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+      frozenMp4,
+    ]);
+    const frozen = await runMouthProbe({video: frozenMp4, out: path.join(tmp, 'frozen')});
+    assert.equal(frozen.ok, false);
+    assert.ok(frozen.reasons.some(r => r.code === 'MOUTH_FROZEN'), `静止片应判 MOUTH_FROZEN：${JSON.stringify(frozen.reasons)}`);
+  } finally {
+    fs.rmSync(tmp, {recursive: true, force: true});
+  }
+});
+
+test('22. sfx-check.mjs: 精修版 18 处气口全无可闻音效（人工抽查一致）；beep 对照正反皆准', async (t) => {
+  const {runSfxCheck} = await import('../sfx-check.mjs');
+  const tmp = makeTempDir('afeng-sfx-');
+  try {
+    if (!fs.existsSync(FINAL_CUT)) { t.skip('精修版成片夹具不在本机，跳过实测断言'); return; }
+    const rep = await runSfxCheck({video: FINAL_CUT, mode: 'gaps', out: path.join(tmp, 'final')});
+    assert.equal(rep.ok, false);
+    assert.ok(rep.gapCount >= 13, `应至少检测到 13 处段间气口：${rep.gapCount}`);
+    assert.equal(rep.audibleGapCount, 0, '没有任何气口内含可闻音效');
+    assert.ok(rep.reasons.some(r => r.code === 'SFX_MISSING_AT_TRANSITIONS'));
+    assert.ok(Math.max(...rep.gaps.map(g => g.peakDb)) < -40, '气口内最高峰值应 < -40 dBFS');
+
+    // 正向对照：10 秒片，t=5.0 处 0.3 秒 880Hz 蜂鸣
+    const beepWav = path.join(tmp, 'beep.wav');
+    const beepMp4 = path.join(tmp, 'beep.mp4');
+    const pointsPath = path.join(tmp, 'points.json');
+    runFfmpeg(['-y', '-hide_banner', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=880:duration=0.3:sample_rate=16000', '-af', 'adelay=4850:all=1,apad=whole_dur=10', '-c:a', 'pcm_s16le', beepWav]);
+    runFfmpeg(['-y', '-hide_banner', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=0xFFFDF5:s=320x180:r=10:d=10', '-i', beepWav, '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', beepMp4]);
+
+    fs.writeFileSync(pointsPath, JSON.stringify([{t: 5.0, label: '蜂鸣'}]), 'utf8');
+    const hit = await runSfxCheck({video: beepMp4, mode: 'points', points: pointsPath, out: path.join(tmp, 'hit')});
+    assert.equal(hit.ok, true, `蜂鸣点应通过：${JSON.stringify(hit.points)}`);
+    assert.ok(hit.points[0].peakDb > -40);
+
+    fs.writeFileSync(pointsPath, JSON.stringify([{t: 2.0, label: '静音处'}]), 'utf8');
+    const miss = await runSfxCheck({video: beepMp4, mode: 'points', points: pointsPath, out: path.join(tmp, 'miss')});
+    assert.equal(miss.ok, false);
+    assert.ok(miss.points[0].reasons.some(r => r.code === 'SFX_TOO_QUIET'));
+  } finally {
+    fs.rmSync(tmp, {recursive: true, force: true});
+  }
+});
+
+test('23. subtitle-diff.mjs: 好字幕通过，自编台词判 INVENTED_LINE，提前出字判 EARLY_SUBTITLE', async (t) => {
+  const {runSubtitleDiff} = await import('../subtitle-diff.mjs');
+  const tmp = makeTempDir('afeng-subdiff-');
+  try {
+    if (!fs.existsSync(SCRIPT_V8)) { t.skip('v8 口播稿夹具不在本机，跳过'); return; }
+    const goodSrt = path.join(tmp, 'good.srt');
+    const badSrt = path.join(tmp, 'bad.srt');
+    const earlySrt = path.join(tmp, 'early.srt');
+    const wordsPath = path.join(tmp, 'words.json');
+    const goodText = [
+      '1\n00:00:00,000 --> 00:00:04,500\n不是吧，刷个抖音满屏都是 Token、MCP、Agent、Skill\n',
+      '2\n00:00:04,500 --> 00:00:09,000\n这些 AI 术语听得你直犯迷糊，总觉得不写代码根本摸不着门？\n',
+      '3\n00:00:09,000 --> 00:00:14,000\n今天不带你硬啃枯燥词典，咱们直接把 AI 当成一位大厨\n',
+    ].join('\n');
+    fs.writeFileSync(goodSrt, goodText, 'utf8');
+    fs.writeFileSync(badSrt, goodText + '\n4\n00:01:00,000 --> 00:01:04,000\n像 GLM 快手便宜、DeepSeek 性价比高、GPT 和 Claude 擅长啃硬菜\n', 'utf8');
+    fs.writeFileSync(earlySrt, goodText.replace('00:00:04,500 --> 00:00:09,000', '00:00:00,000 --> 00:00:04,500'), 'utf8');
+    // 合成词级时间戳夹具：按字 0.12 秒推进，与好字幕对齐（测试里注明这是合成夹具）。
+    const words = [];
+    let start = 0;
+    for (const [text, cueStart] of [
+      ['不是吧，刷个抖音满屏都是 Token、MCP、Agent、Skill', 0],
+      ['这些 AI 术语听得你直犯迷糊，总觉得不写代码根本摸不着门？', 4.5],
+      ['今天不带你硬啃枯燥词典，咱们直接把 AI 当成一位大厨', 9.0],
+    ]) {
+      start = cueStart;
+      for (const ch of text) {
+        if ('，。、？！ '.includes(ch)) continue;
+        words.push({word: ch, start: Math.round(start * 1000) / 1000, end: Math.round((start + 0.12) * 1000) / 1000});
+        start += 0.12;
+      }
+    }
+    fs.writeFileSync(wordsPath, JSON.stringify(words), 'utf8');
+
+    const good = await runSubtitleDiff({srt: goodSrt, script: SCRIPT_V8, words: wordsPath, out: path.join(tmp, 'good')});
+    assert.equal(good.ok, true, `好字幕应通过：${JSON.stringify(good.cues)}`);
+    assert.equal(good.cueCount, 3);
+
+    const bad = await runSubtitleDiff({srt: badSrt, script: SCRIPT_V8, out: path.join(tmp, 'bad')});
+    assert.equal(bad.ok, false);
+    assert.ok(bad.cues[3].reasons.some(r => r.code === 'INVENTED_LINE'), '校准版自编台词必须判 INVENTED_LINE');
+
+    const early = await runSubtitleDiff({srt: earlySrt, script: SCRIPT_V8, words: wordsPath, out: path.join(tmp, 'early')});
+    assert.equal(early.ok, false);
+    assert.ok(early.cues[1].reasons.some(r => r.code === 'EARLY_SUBTITLE'), '提前 4.5 秒出字必须判 EARLY_SUBTITLE');
+  } finally {
+    fs.rmSync(tmp, {recursive: true, force: true});
+  }
+});
+
+test('24. package-delivery.mjs 清单带版本号、sha256 与变更摘要（复盘根因 H）', async () => {
+  const {packageDelivery} = await import('../package-delivery.mjs');
+  const tmp = makeTempDir('afeng-pkg-manifest-');
+  try {
+    const vid = path.join(tmp, 'final_sub.mp4');
+    const srt = path.join(tmp, 'final.srt');
+    const covH = path.join(tmp, 'cover_h.png');
+    const covV = path.join(tmp, 'cover_v.png');
+    const copy = path.join(tmp, 'douyin.md');
+    const bundle = path.join(tmp, 'bundle');
+    runFfmpeg([
+      '-y', '-hide_banner', '-v', 'error',
+      '-f', 'lavfi', '-i', 'color=c=0xFFFDF5:s=320x180:r=10:d=1',
+      '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo:d=1',
+      '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+      vid,
+    ]);
+    fs.writeFileSync(srt, '1\n00:00:00,000 --> 00:00:00,800\n零基础上手测试\n', 'utf8');
+    fs.writeFileSync(covH, makeRgbaPng(1600, 1200, () => [255, 219, 88, 255]));
+    fs.writeFileSync(covV, makeRgbaPng(1080, 1440, () => [255, 219, 88, 255]));
+    fs.writeFileSync(copy, '# 标题\n零基础实战干货\n#AI工具 #零基础 #一只阿风\n', 'utf8');
+
+    const res = await packageDelivery({bundleDir: bundle, video: vid, srt, coverH: covH, coverV: covV, copy, version: 'v2.3-test', changes: '修好四只眼；补 MCP 插头连线'});
+    assert.equal(res.version, 'v2.3-test');
+    assert.equal(res.changes, '修好四只眼；补 MCP 插头连线');
+    assert.match(res.files.video.sha256, /^[0-9a-f]{64}$/);
+    assert.match(res.files.srt.sha256, /^[0-9a-f]{64}$/);
+    assert.match(res.files.coverHorizontal.sha256, /^[0-9a-f]{64}$/);
+    const manifest = JSON.parse(fs.readFileSync(res.manifestPath, 'utf8'));
+    assert.equal(manifest.version, 'v2.3-test');
+    assert.equal(manifest.files.video.sha256, res.files.video.sha256);
+
+    // 不传版本时保持向后兼容（字段为 null，不报错）
+    const legacy = await packageDelivery({bundleDir: path.join(tmp, 'bundle2'), video: vid, srt, coverH: covH, coverV: covV, copy});
+    assert.equal(legacy.version, null);
+    assert.equal(legacy.changes, null);
+    assert.match(legacy.files.video.sha256, /^[0-9a-f]{64}$/);
+  } finally {
+    fs.rmSync(tmp, {recursive: true, force: true});
+  }
+});

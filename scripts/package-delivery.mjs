@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: MIT
 // afeng-video 抖音优先一站式交付打包验收器（package-delivery.mjs）：
 // 收拢带字幕 MP4 + .srt + 横版 1600x1200 + 竖版 1080x1440 + 发布文案（含 #话题），校验尺寸/合规词/盘符余量后输出 delivery-manifest.json。
+// 清单（v2.3 复盘补强，根因 H）：每次交付必须带唯一版本号、每文件 sha256 与本次变更摘要，
+// 汇报只准引用清单里的实际文件名 —— v2.3 之前回报里的文件名在 zip 里不存在、两个“V2.1”撞车，都是无清单的后果。
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -43,10 +46,11 @@ async function copyIfDistinct(src, destDir) {
     await fsp.copyFile(absSrc, absDst);
   }
   const st = await fsp.stat(absDst);
-  return {file: absDst, name: path.basename(absDst), bytes: st.size};
+  const sha256 = crypto.createHash('sha256').update(await fsp.readFile(absDst)).digest('hex');
+  return {file: absDst, name: path.basename(absDst), bytes: st.size, sha256};
 }
 
-export async function packageDelivery({bundleDir, video, srt, coverH, coverV, copy}) {
+export async function packageDelivery({bundleDir, video, srt, coverH, coverV, copy, version, changes}) {
   if (!bundleDir || !video || !srt || !coverH || !coverV || !copy) {
     throw makeError('ARGUMENT', '缺少必填参数：--bundle-dir / --video / --srt / --cover-h / --cover-v / --copy');
   }
@@ -109,6 +113,8 @@ export async function packageDelivery({bundleDir, video, srt, coverH, coverV, co
 
   const manifest = {
     ok: true,
+    version: version ?? null,
+    changes: Array.isArray(changes) ? changes.join('; ') : (changes ?? null),
     packagedAt: new Date().toISOString(),
     bundleDir: absBundle,
     diskFreeGb: freeGb,
@@ -142,6 +148,8 @@ function parseCli(argv) {
       case '--cover-h': opts.coverH = val; break;
       case '--cover-v': opts.coverV = val; break;
       case '--copy': opts.copy = val; break;
+      case '--version': opts.version = val; break;
+      case '--changes': opts.changes = val; break;
       default: throw makeError('ARGUMENT', `不支持的选项：${tok}`);
     }
   }
@@ -151,7 +159,7 @@ function parseCli(argv) {
 async function main() {
   const opts = parseCli(process.argv.slice(2));
   if (opts.help || !opts.bundleDir) {
-    console.log('用法: node scripts/package-delivery.mjs --bundle-dir <目录> --video <带字幕.mp4> --srt <sub.srt> --cover-h <1600x1200.png> --cover-v <1080x1440.png> --copy <文案.md>');
+    console.log('用法: node scripts/package-delivery.mjs --bundle-dir <目录> --video <带字幕.mp4> --srt <sub.srt> --cover-h <1600x1200.png> --cover-v <1080x1440.png> --copy <文案.md> [--version <版本号> --changes <变更摘要>]');
     return;
   }
   const res = await packageDelivery(opts);
