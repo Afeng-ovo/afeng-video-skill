@@ -1,16 +1,16 @@
 {
   "skill_name": "afeng-video",
-  "version": "2.4.3",
-  "generated_at_utc": "2026-12-05T07:42:44Z",
-  "supersedes": "afeng-video-skill-v2.4.2",
-  "summary": "V2.4.3：取消新丑风默认锁定，升级 paper-desk-editorial 为暖纸拼贴手账风，融合 video-shotcraft 镜头配方与 lemo-opuscar 模块化 STYLE.md 体系并单仓内置 motion-studio（15 个纯文本文件）。",
-  "changes": "移除 scene-lint.mjs SOFT_ROUNDED_CARD_STYLE 限制并更新第 18 项单测；解耦 SKILL.md、README.md、afeng-profile.md、motion-and-render.md、timeline.mjs、timeline.template.json、teardown-report.template.md；新增 9 组确定性物理/样条/发牌原语、12 张镜头配方卡 shot-recipes.md、模块化 STYLE.md（含 paper-desk-editorial 与 sketchnote-handdrawn）及暖纸拼贴样板 HTML；单仓打包 bundled-skills/motion-studio/（15 文件）；重算全仓 sha256。",
-  "total_files": 140,
+  "version": "2.4.4",
+  "generated_at_utc": "2026-12-05T07:51:51Z",
+  "supersedes": "afeng-video-skill-v2.4.3",
+  "summary": "V2.4.4：四引擎协同路由——完整接入 video-shotcraft（124 镜头配方卡）与 lemo-opuscar（99 纯代码风格库），大盘浅克隆挂载 + 全量轻量路由索引。",
+  "changes": "新增 scripts/external-engines.mjs（setup/update/status/build-index/search）、assets/external-engines-index.json（223 条全量检索索引）、scripts/tests/external-engines.test.mjs；更新 .gitignore 排除本机路径文件 .external-engines.local.json；更新 SKILL.md、README.md、CHANGELOG_V2.md 为四引擎协同工作流并重算全仓 sha256。",
+  "total_files": 143,
   "files": [
     {
       "path": ".gitignore",
-      "size_bytes": 532,
-      "sha256": "c412d89a243e32a54d3dfc971ce4df9581c599228949e286f4ceeb601a07d09f"
+      "size_bytes": 562,
+      "sha256": "6f21223ddac044c5d24670e75a3f91112706d945aa4fa885592636895d1db843"
     },
     {
       "path": "assets/afeng_greenscreen/p1_greenscreen_16x9.png",
@@ -373,6 +373,11 @@
       "sha256": "2a284bd64cebf53cdf26af2349c041fa57c6d85f79d4eda788ed673f556da9a6"
     },
     {
+      "path": "assets/external-engines-index.json",
+      "size_bytes": 144451,
+      "sha256": "d8f7751f2cf6e5b63c93a69862c83173830fd977630b89888e1055285aa06770"
+    },
+    {
       "path": "assets/motion/motion-kit.cjs",
       "size_bytes": 7044,
       "sha256": "34e7ee22f8b38bc80b129411b0abb6ec7221f14c8d1ce490d75a1c59f1ee2591"
@@ -564,8 +569,8 @@
     },
     {
       "path": "CHANGELOG_V2.md",
-      "size_bytes": 11467,
-      "sha256": "00e0d4501865faabb133b7be991f976dcb2d89a417b664a39be0244ae149e3d8"
+      "size_bytes": 12625,
+      "sha256": "abcb0c4a7f071cdf38161283162ee38a7751c7593876d177a5bd971dc89c5a16"
     },
     {
       "path": "MANIFEST.json",
@@ -574,8 +579,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 3252,
-      "sha256": "843ee698d33d88da407efe3978c5ffa06a48669c57cf2c0e460d787f3c25529b"
+      "size_bytes": 3904,
+      "sha256": "e4d215cdf9f300a149899a3e1587f9ca71b8007ece1ee0926b939b41f0f1a84b"
     },
     {
       "path": "references/afeng-profile.md",
@@ -626,6 +631,11 @@
       "path": "scripts/build_pose_sprites.py",
       "size_bytes": 9855,
       "sha256": "3a9058031cddf2571510d782a02858d743bdce088872e78c65da2ba7ddba405f"
+    },
+    {
+      "path": "scripts/external-engines.mjs",
+      "size_bytes": 14230,
+      "sha256": "512ae3f208444a2fe17a17622d6274d7e48d6317c17ed73520d127312eff38e2"
     },
     {
       "path": "scripts/greenscreen-to-seq.py",
@@ -693,6 +703,11 @@
       "sha256": "781c657888cef744d7858d9a071222e9c71a74d6ad81d6784840b5929740af33"
     },
     {
+      "path": "scripts/tests/external-engines.test.mjs",
+      "size_bytes": 2437,
+      "sha256": "a2ae486bcb870723a9ef090e2c219dd95ac898854992f7730715762ed309db3a"
+    },
+    {
       "path": "scripts/timeline.mjs",
       "size_bytes": 21380,
       "sha256": "ab4ef78a18d9ad202f26c4b3fdbcb5bccecdf389fae41e5dec44d57dbc9b7d5c"
@@ -704,8 +719,8 @@
     },
     {
       "path": "SKILL.md",
-      "size_bytes": 22040,
-      "sha256": "98ba9e590e34d331b72976eff7df2cee85d682d28fb03d1d0072d9ecf7b26e2a"
+      "size_bytes": 24255,
+      "sha256": "29fcc8df665f73449d55e515384800e12ce1f54deab9c560189a5a7852017efe"
     }
   ]
 }

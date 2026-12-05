@@ -46,7 +46,23 @@ node scripts/qc-gate.mjs --video <p01.mp4> --out <qc-dir> [--reading t0-t1] [--c
 node scripts/subtitle-burn.mjs --project <项目> --video <final.mp4> --out <final_sub.mp4> [--render-dir <分段目录>] [--srt-out <final.srt>]
 python3 scripts/greenscreen-to-seq.py extract --video <flow_gs.mp4> --out-dir <assets/afeng_clips/clip1> --fps 15
 node scripts/package-delivery.mjs --bundle-dir <交付包> --video <带字幕.mp4> --srt <final.srt> --cover-h <1600x1200.png> --cover-v <1080x1440.png> --copy <抖音文案.md>
+node scripts/external-engines.mjs setup [--dir D:\AI\external-skills]
+node scripts/external-engines.mjs status
+node scripts/external-engines.mjs search --query "<关键词>" [--engine all|shotcraft|opuscar] [--limit 8]
 ```
+
+---
+
+## 四引擎协同路由（做视频按需直调全量 124 卡 + 99 风格）
+
+| 引擎 | 职责边界 | 本机 / 仓库入口 |
+| --- | --- | --- |
+| **1. `afeng-video`（总导演与配音字幕 QC 底座）** | 口播拆解、豆包 TTS 2.0、词级对齐、Edge CDP 渲染与拼接、抖音安全区字幕压制、4:3/3:4 封面与 5 件套打包 | 本 Skill 根目录 [scripts/](scripts/) |
+| **2. `motion-studio`（主力暖纸拼贴 & 即梦双轨）** | 日常口播 `paper-desk-editorial` 暖纸拼贴手账、51 套即梦目录、12 组确定性 JS 原语与自主配戏 CLI | [bundled-skills/motion-studio/](bundled-skills/motion-studio/SKILL.md) |
+| **3. `video-shotcraft`（124 张电影感产品特效镜头卡）** | 2.5D 运镜、产品组件装配/拆解、Remotion 特效模板、强鼓点卡拍与剪映草稿导出 | `node scripts/external-engines.mjs search --engine shotcraft`（原仓 `D:\AI\external-skills\video-shotcraft`） |
+| **4. `lemo-opuscar`（99 套纯代码影片风格库）** | 浮世绘/版画/手绘笔记本/像素 RPG/CRT 终端等 99 套全风格 Canvas/WebGL/SVG 纯代码视觉体系 | `node scripts/external-engines.mjs search --engine opuscar`（原仓 `D:\AI\external-skills\lemo-opuscar`） |
+
+> **视频制作协同工作流**：① 需要特殊产品动效或纯代码画风时，先跑 `node scripts/external-engines.mjs search --query "<场景词>"` 从轻量索引 [external-engines-index.json](assets/external-engines-index.json) 定位配方卡或 `STYLE.md`；② `read_file` 返回的 `localAbsolutePath`（及同目录 `demo/` 源码）复刻或调用其视觉/镜头逻辑（新机器若未安装原仓，先跑一次 `node scripts/external-engines.mjs setup` 一键拉取到 D 盘）；③ 渲染产物（HTML/MP4）统一回流走 `afeng-video` 的 `tts-voice.mjs` → `render-cdp.mjs` → `subtitle-burn.mjs` → `qc-gate.mjs` → `package-delivery.mjs` 出片，保证音画同步与抖音规格 100% 一致。
 
 ---
 

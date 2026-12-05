@@ -5,6 +5,7 @@ Thumbs.db
 *.tmp
 tmp/
 .cache/
+.external-engines.local.json
 
 # 密钥与环境变量（严禁提交任何 API Key）
 .env

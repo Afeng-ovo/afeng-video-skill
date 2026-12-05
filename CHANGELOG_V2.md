@@ -68,3 +68,8 @@
 - **新增并升级专属风格 `paper-desk-editorial`（暖纸拼贴手账·品牌点睛）**：融合暖奶油 `48px` 网格底（`#FBF6EE`）、圆角 `22px` 粗墨边偏置阴影拼贴白卡、杏/粉/青多色斜贴胶囊、左下角极简声波胶囊（`voiceWaveBars`）与高对比深炭色高亮字幕条，默认品牌主色 `#E0763E` 一变量可换。
 - **吸收 `video-shotcraft` 与 `lemo-opuscar` 架构精华（零 Remotion/二进制膨胀）**：在 `motion-archetypes.js` 新增 9 组纯确定性物理/样条/发牌原语（`velocityAt`、`lagged`、`dampedSettle`、`handheld`、`docParkAndDeal`、`mulberry`、`monotone`、`track`、`envelope`）；沉淀 12 张高频镜头配方卡（`references/shot-recipes.md`）与 11 段式模块化 `STYLE.md` 风格系统（含 `paper-desk-editorial` 与 `sketchnote-handdrawn`）。
 - **单仓打包联动 Skill `bundled-skills/motion-studio/`**：完整内置 `motion-studio` 15 个纯文本代码/文档/风格/样板文件（含 `showcase-preview.html` 与 `paper-desk-editorial-demo.html`），支持新机器 clone 后一键同步双 Skill，不提交大体积 MP4/WAV 产物。
+
+## V2.4.4（四引擎协同路由：完整接入 `video-shotcraft` 124 镜头卡 & `lemo-opuscar` 99 纯代码风格库）
+- **大盘浅克隆管理脚本（`scripts/external-engines.mjs`）**：提供 `setup` / `update` / `status` / `build-index` / `search` 命令，将完整上游原仓按 `--depth 1` 挂载到大空间盘（Windows 默认 `D:\AI\external-skills\`）而不撑爆 C 盘或主 Skill 仓库；本机路径写 `.external-engines.local.json`（已加 `.gitignore`）。
+- **全量轻量路由索引（`assets/external-engines-index.json`）**：随仓跟踪全部 **124 张 `video-shotcraft` 镜头配方卡 + 99 套 `lemo-opuscar` 纯代码 `STYLE.md`** 元数据（约百 KB 纯文本），支持中英文检索直达本机源码/Demo 绝对路径。
+- **四引擎路由闭环（`SKILL.md`、`README.md`、`scripts/tests/external-engines.test.mjs`）**：确立 `afeng-video` 总控（配音/字幕/QC/封面）+ `motion-studio`（日常暖纸拼贴与即梦双轨）+ `video-shotcraft`（特效与 Remotion）+ `lemo-opuscar`（99 套纯代码风格库）的分工协同流，并配套单元测试与 `MANIFEST.json` 同步升级。
