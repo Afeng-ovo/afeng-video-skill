@@ -1,0 +1,2211 @@
+{
+  "meta": {
+    "source": "https://jimeng.jianying.com/ai-tool/motion-studio",
+    "capturedAt": "2026-12-05",
+    "totalEffects": 51,
+    "categories": [
+      "品牌营销",
+      "知识讲解",
+      "视觉特效",
+      "动态图表",
+      "叙事动画",
+      "其他"
+    ],
+    "aspectRatios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationRangeSec": [
+      5,
+      360
+    ],
+    "models": [
+      "标准",
+      "专业"
+    ]
+  },
+  "visualDNAs": [
+    {
+      "id": "paper-desk-editorial",
+      "name": "暖纸拼贴手账·品牌点睛",
+      "layoutMode": "full-canvas-no-avatar",
+      "aspectRatio": "16:9 (compatible 4:3)",
+      "palette": {
+        "bg": "#FBF6EE",
+        "grid": "rgba(218, 203, 184, 0.42)",
+        "surface": "#FFFFFF",
+        "ink": "#1E1D1B",
+        "muted": "#6E6963",
+        "skeleton": "#EAE2D6",
+        "border": "#1E1D1B",
+        "accent": "#E0763E",
+        "accentSoft": "rgba(224, 118, 62, 0.20)",
+        "peach": "#F6B88A",
+        "pink": "#F29EB0",
+        "teal": "#2E7A7F",
+        "slate": "#44464A",
+        "stickyNote": "#F4DF8F",
+        "subtitleBg": "rgba(44, 41, 39, 0.94)",
+        "subtitleHighlight": "#F6B88A"
+      },
+      "brandThemes": {
+        "default": "#E0763E",
+        "claude": "#E0763E",
+        "gemini": "#2563EB",
+        "gpt": "#10A37F",
+        "deepseek": "#3B5BFF"
+      },
+      "borderRadius": "22px",
+      "borderWidth": "2.5px",
+      "shadow": "6px 7px 0 rgba(30,29,27,0.88)",
+      "notes": "100%全幅暖奶油网格纸台（无大头像，仅左下极简声波胶囊）+ 圆角粗墨边偏置阴影拼贴白卡 + 杏橙/粉/青绿多色微倾贴纸标签 + 像素微装饰 + 手绘圈选与黄便签 + 深色高对比高亮字幕条"
+    },
+    {
+      "id": "swiss-editorial-modern",
+      "name": "现代瑞士动态排版",
+      "palette": {
+        "bg": "#FAFAFA",
+        "ink": "#111827",
+        "primary": "#2563EB",
+        "accent": "#EF4444",
+        "ok": "#10B981",
+        "surface": "#FFFFFF"
+      },
+      "borderRadius": "8px",
+      "borderWidth": "1.5px",
+      "shadow": "0 18px 44px rgba(15,23,42,0.08)",
+      "notes": "高对比几何字体 + 精准网格留白 + 建筑感柔和阴影，适合快节奏观点、拆解与品牌发布"
+    },
+    {
+      "id": "warm-minimal-story",
+      "name": "温暖极简叙事",
+      "palette": {
+        "bg": "#FBF9F5",
+        "ink": "#1C1917",
+        "primary": "#D97706",
+        "accent": "#0D9488",
+        "ok": "#16A34A",
+        "surface": "#FFFFFF"
+      },
+      "borderRadius": "14px",
+      "borderWidth": "1px",
+      "shadow": "0 14px 36px rgba(28,25,23,0.07)",
+      "notes": "温润米白纸感 + 克制暖色点缀 + 柔和卡片层次，适合故事叙述、科普与人物日常"
+    },
+    {
+      "id": "clean-tech-glass",
+      "name": "极简液态科技玻璃",
+      "palette": {
+        "bg": "#F1F5F9",
+        "ink": "#0F172A",
+        "primary": "#38BDF8",
+        "accent": "#818CF8",
+        "ok": "#10B981",
+        "surface": "rgba(255,255,255,0.68)"
+      },
+      "borderRadius": "20px",
+      "borderWidth": "1.5px",
+      "shadow": "0 20px 50px rgba(15,23,42,0.12)",
+      "notes": "半透明毛玻璃 + 柔和高光折边 + 冷蓝紫光晕，适合 AI 工具演示与软件发布"
+    },
+    {
+      "id": "editorial-riso-zine",
+      "name": "复古孔版与杂志拼贴",
+      "palette": {
+        "bg": "#F6F1E7",
+        "ink": "#18181B",
+        "primary": "#2563EB",
+        "accent": "#F97316",
+        "ok": "#FACC15",
+        "cyan": "#06B6D4"
+      },
+      "borderRadius": "2px",
+      "borderWidth": "2px",
+      "shadow": "4px 4px 0 rgba(24,24,27,0.22)",
+      "notes": "暖白纸张颗粒 + CMYK/Riso 错位叠印 + 撕纸锯齿边缘，适合文化叙事与深度观点"
+    },
+    {
+      "id": "pixel-arcade-explainer",
+      "name": "2.5D 像素科普与游戏 HUD",
+      "palette": {
+        "bg": "#1A1C2C",
+        "ink": "#F4F4F4",
+        "primary": "#FFCD75",
+        "accent": "#B13E53",
+        "ok": "#38B764",
+        "blue": "#41A6F6"
+      },
+      "borderRadius": "0px",
+      "borderWidth": "4px",
+      "shadow": "6px 6px 0 #090A14",
+      "notes": "复古像素面板 + RPG 饱腹/进度条 + 马赛克转场，适合机制科普与规则拆解"
+    },
+    {
+      "id": "cyber-terminal-hud",
+      "name": "暗黑终端与科幻 HUD",
+      "palette": {
+        "bg": "#0B0F14",
+        "ink": "#E2E8F0",
+        "primary": "#22FF88",
+        "accent": "#38BDF8",
+        "ok": "#22FF88",
+        "warn": "#FB7185"
+      },
+      "borderRadius": "4px",
+      "borderWidth": "1.5px",
+      "shadow": "0 0 24px rgba(56,189,248,0.22)",
+      "notes": "深黑高对比 + 终端字符解扰 + 细线雷达瞄准框，适合底层技术、代码与科幻题材"
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "A01",
+      "name": "机械翻牌告示",
+      "englishName": "Split-Flap Departure Board",
+      "summary": "清脆逐格翻页的机场/站台机械牌，适合章节标题、状态反转与金句公布",
+      "primitives": [
+        "splitFlap",
+        "compoundEnter",
+        "fastExit"
+      ],
+      "defaultTextures": [
+        "ms-split-flap-card",
+        "ms-editorial-card"
+      ],
+      "sfxCues": [
+        "click_ui",
+        "slam_warn"
+      ],
+      "hitDurSec": 0.55,
+      "holdDurSec": 1.25,
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "cyber-terminal-hud"
+      ],
+      "intents": [
+        "hook",
+        "quote",
+        "cta",
+        "contrast"
+      ],
+      "energy": "high"
+    },
+    {
+      "id": "A02",
+      "name": "纸上关键词与字卡聚散",
+      "englishName": "Notebook Highlighter & Word Cards",
+      "summary": "横线纸逐字打字、荧光笔刷涂重点、关键词抽出成独立彩卡聚散切换",
+      "primitives": [
+        "typewriterReveal",
+        "highlighterSweep",
+        "scatterGather",
+        "staggerWindows"
+      ],
+      "defaultTextures": [
+        "ms-notebook-bg",
+        "ms-highlighter",
+        "ms-word-chip"
+      ],
+      "sfxCues": [
+        "type_tick",
+        "pop_card"
+      ],
+      "hitDurSec": 0.5,
+      "holdDurSec": 1.3,
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "intents": [
+        "concept",
+        "quote",
+        "hook",
+        "cta"
+      ],
+      "energy": "mid"
+    },
+    {
+      "id": "A03",
+      "name": "弹性与挤压动态排版",
+      "englishName": "Kinetic Squeeze & Elastic Type",
+      "summary": "两侧色块/道具挤压大字形变回弹，或拖带确定性渐变残影沿曲线穿梭",
+      "primitives": [
+        "elasticType",
+        "squeezeCollide",
+        "trailGhosts"
+      ],
+      "defaultTextures": [
+        "ms-editorial-card"
+      ],
+      "sfxCues": [
+        "whoosh_cam",
+        "slam_warn",
+        "pop_card"
+      ],
+      "hitDurSec": 0.45,
+      "holdDurSec": 1.15,
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "clean-tech-glass",
+        "cyber-terminal-hud"
+      ],
+      "intents": [
+        "hook",
+        "quote",
+        "contrast",
+        "cta"
+      ],
+      "energy": "high"
+    },
+    {
+      "id": "A04",
+      "name": "包豪斯与折页动态海报",
+      "englishName": "Bauhaus Beat & Fold Poster",
+      "summary": "几何色块随节拍脉冲组合，配合折页翻面切镜与利落大字公告",
+      "primitives": [
+        "foldTransition",
+        "beatPulse",
+        "compoundEnter"
+      ],
+      "defaultTextures": [
+        "ms-editorial-card"
+      ],
+      "sfxCues": [
+        "whoosh_cam",
+        "pop_card"
+      ],
+      "hitDurSec": 0.5,
+      "holdDurSec": 1.2,
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine"
+      ],
+      "intents": [
+        "hook",
+        "concept",
+        "showcase",
+        "cta"
+      ],
+      "energy": "high"
+    },
+    {
+      "id": "A05",
+      "name": "液态玻璃与卡片产品秀",
+      "englishName": "Liquid Glass & Card Deck UI Demo",
+      "summary": "半透明玻璃面板 + 光标轨迹点击输入 + 多卡片扇形聚散与视口推近滚动",
+      "primitives": [
+        "cursorPath",
+        "cardDeck",
+        "scrollViewport",
+        "staggerWindows"
+      ],
+      "defaultTextures": [
+        "ms-liquid-glass",
+        "ms-liquid-glass-dark"
+      ],
+      "sfxCues": [
+        "click_ui",
+        "pop_card",
+        "whoosh_cam"
+      ],
+      "hitDurSec": 0.55,
+      "holdDurSec": 1.35,
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "clean-tech-glass",
+        "swiss-editorial-modern"
+      ],
+      "intents": [
+        "demo",
+        "showcase",
+        "concept",
+        "cta"
+      ],
+      "energy": "mid"
+    },
+    {
+      "id": "A06",
+      "name": "符号演化与一笔描绘",
+      "englishName": "Stroke Evolution & Wire-to-Solid",
+      "summary": "SVG 微光路径一笔画勾勒轮廓，并从手绘草线→网格→矢量→实色分阶演化落版",
+      "primitives": [
+        "strokeDraw",
+        "stageMorph",
+        "compoundEnter"
+      ],
+      "defaultTextures": [
+        "ms-clean-card",
+        "ms-liquid-glass"
+      ],
+      "sfxCues": [
+        "whoosh_cam",
+        "ding_ok"
+      ],
+      "hitDurSec": 0.6,
+      "holdDurSec": 1.25,
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "swiss-editorial-modern",
+        "clean-tech-glass",
+        "editorial-riso-zine",
+        "cyber-terminal-hud",
+        "warm-minimal-story"
+      ],
+      "intents": [
+        "hook",
+        "concept",
+        "showcase",
+        "story"
+      ],
+      "energy": "mid"
+    },
+    {
+      "id": "A07",
+      "name": "Riso 复古套印与孔版印刷",
+      "englishName": "Riso Halftone & Multi-Pass Ink",
+      "summary": "纸纹底上青/洋红/黄多色墨层错位滑入精准稳停，自带网点印刷复古质感",
+      "primitives": [
+        "risoOffset",
+        "compoundEnter",
+        "fastExit"
+      ],
+      "defaultTextures": [
+        "ms-riso-paper",
+        "ms-riso-halftone",
+        "ms-riso-ink-c",
+        "ms-riso-ink-m",
+        "ms-riso-ink-y"
+      ],
+      "sfxCues": [
+        "pop_card",
+        "slam_warn"
+      ],
+      "hitDurSec": 0.5,
+      "holdDurSec": 1.35,
+      "compatibleDNAs": [
+        "editorial-riso-zine",
+        "swiss-editorial-modern"
+      ],
+      "intents": [
+        "concept",
+        "contrast",
+        "quote",
+        "showcase"
+      ],
+      "energy": "mid"
+    },
+    {
+      "id": "A08",
+      "name": "撕纸杂志与 Y2K 波普拼贴",
+      "englishName": "Torn Collage & Pop Sticker Stack",
+      "summary": "锯齿撕纸照片、手账贴纸与胶片 12fps 离散颗粒逐张叠放，营造手工杂志叙事感",
+      "primitives": [
+        "collageStack",
+        "filmGrainSeed",
+        "staggerWindows"
+      ],
+      "defaultTextures": [
+        "ms-torn-card",
+        "ms-film-leak",
+        "ms-clean-card"
+      ],
+      "sfxCues": [
+        "pop_card",
+        "click_ui"
+      ],
+      "hitDurSec": 0.45,
+      "holdDurSec": 1.25,
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "editorial-riso-zine",
+        "swiss-editorial-modern",
+        "warm-minimal-story"
+      ],
+      "intents": [
+        "story",
+        "showcase",
+        "hook",
+        "quote"
+      ],
+      "energy": "mid"
+    },
+    {
+      "id": "A09",
+      "name": "图解科普与极简信息动效",
+      "englishName": "Explainer Flow & KPI Bar Reveal",
+      "summary": "因果流程节点逐步连线点亮、柱状对比展开与弹簧 KPI 数值滚动破表",
+      "primitives": [
+        "kpiRoll",
+        "pipelineFlow",
+        "barReveal",
+        "staggerWindows"
+      ],
+      "defaultTextures": [
+        "ms-clean-card",
+        "ms-liquid-glass"
+      ],
+      "sfxCues": [
+        "pop_card",
+        "click_ui",
+        "ding_ok"
+      ],
+      "hitDurSec": 0.55,
+      "holdDurSec": 1.4,
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "swiss-editorial-modern",
+        "clean-tech-glass",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "intents": [
+        "data",
+        "concept",
+        "contrast",
+        "demo"
+      ],
+      "energy": "low"
+    },
+    {
+      "id": "A10",
+      "name": "2.5D 像素讲解与物品栏 HUD",
+      "englishName": "Pixel Explainer & RPG Inventory",
+      "summary": "马赛克方块转场切镜 + 分格 RPG 饱腹/经验进度条与像素物品栏光标点选",
+      "primitives": [
+        "mosaicWipe",
+        "rpgMeter",
+        "cursorPath"
+      ],
+      "defaultTextures": [
+        "ms-pixel-panel",
+        "ms-pixel-meter"
+      ],
+      "sfxCues": [
+        "click_ui",
+        "pop_card"
+      ],
+      "hitDurSec": 0.5,
+      "holdDurSec": 1.3,
+      "compatibleDNAs": [
+        "pixel-arcade-explainer",
+        "swiss-editorial-modern"
+      ],
+      "intents": [
+        "concept",
+        "demo",
+        "story",
+        "data"
+      ],
+      "energy": "mid"
+    },
+    {
+      "id": "A11",
+      "name": "ASCII 字符终端与科幻 HUD",
+      "englishName": "ASCII Scramble & Sci-Fi Reticle",
+      "summary": "确定性字符矩阵解扰显影、终端逐行刷新或雷达扫描瞄准框锁定关键数据",
+      "primitives": [
+        "asciiScramble",
+        "hudSweep",
+        "typewriterReveal"
+      ],
+      "defaultTextures": [
+        "ms-terminal-crt",
+        "ms-hud-frame"
+      ],
+      "sfxCues": [
+        "type_tick",
+        "whoosh_cam"
+      ],
+      "hitDurSec": 0.55,
+      "holdDurSec": 1.25,
+      "compatibleDNAs": [
+        "cyber-terminal-hud",
+        "clean-tech-glass"
+      ],
+      "intents": [
+        "concept",
+        "data",
+        "hook",
+        "story"
+      ],
+      "energy": "high"
+    },
+    {
+      "id": "A12",
+      "name": "3D 翻面轮播与视差图廊",
+      "englishName": "3D Flip Showcase & Track Gallery",
+      "summary": "黑胶唱片/产品卡逐一放大 3D 翻面对比，或镜头沿深色横向长廊与球面坐标串联多图",
+      "primitives": [
+        "flipShowcase",
+        "galleryTrack",
+        "spherePoints"
+      ],
+      "defaultTextures": [
+        "ms-editorial-card",
+        "ms-liquid-glass-dark"
+      ],
+      "sfxCues": [
+        "whoosh_cam",
+        "pop_card"
+      ],
+      "hitDurSec": 0.55,
+      "holdDurSec": 1.3,
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "clean-tech-glass",
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "cyber-terminal-hud"
+      ],
+      "intents": [
+        "showcase",
+        "contrast",
+        "story"
+      ],
+      "energy": "mid"
+    }
+  ],
+  "effects": [
+    {
+      "id": 1,
+      "code": "#01",
+      "name": "几何动效",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 212,
+      "creditsStandard": 48,
+      "track": "code-native",
+      "archetypeId": "A04",
+      "intents": [
+        "hook",
+        "showcase",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "让咖啡杯、太阳、纸飞机等日常元素，在几何图形的组合与变幻中灵动起来。简洁的造型搭配鲜明的色彩，适合制作品牌片头、产品介绍和社交短片。描述你想呈现的主题，补充需要展示的物件和文字，也可以指定喜欢的配色与节奏。",
+      "originalPrompt": "帮我做一个几何图形的动效视频，主体包括「咖啡杯、太阳、海上日落、纸飞机、定位点和爱心」，最终出现品牌文案是「DREAMINA」。",
+      "promptTemplate": "帮我做一个几何图形的动效视频，主体包括「{{主体物件列表}}」，配色为「{{主辅配色}}」，最终出现品牌文案是「{{品牌文案}}」。"
+    },
+    {
+      "id": 2,
+      "code": "#02",
+      "name": "像素冒险",
+      "categories": [
+        "视觉特效",
+        "叙事动画"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 210,
+      "creditsStandard": 85,
+      "track": "hybrid",
+      "archetypeId": "A10",
+      "intents": [
+        "hook",
+        "story"
+      ],
+      "requiredAssets": [
+        "character",
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "pixel-arcade-explainer",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "让复古像素主角穿过森林、城堡与关卡，在金币、宝箱和小怪物之间展开冒险。适合游戏片头、角色登场和趣味故事短片。描述主角要去哪里、会遇到什么，想加入的道具、对白和标题也可以写进去，搭配喜欢的像素配色。",
+      "originalPrompt": "帮我做一个像素冒险游戏动效视频，主角是「红帽蓝衣冒险者」，包含「金币、软泥怪、神秘宝箱和晶体」。标题「DREAMINA MOTION」，标题小字「像素冒险」，对白「欢迎来到像素世界！」。",
+      "promptTemplate": "帮我做一个像素冒险游戏动效视频，主角是「{{主角描述}}」，包含「{{道具与怪物列表}}」。标题「{{主标题}}」，标题小字「{{副标题}}」，对白「{{角色台词}}」。"
+    },
+    {
+      "id": 3,
+      "code": "#03",
+      "name": "Logo 多场景展示",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 24,
+      "creditsPro": 297,
+      "creditsStandard": 57,
+      "track": "hybrid",
+      "archetypeId": "A06",
+      "intents": [
+        "showcase",
+        "cta"
+      ],
+      "requiredAssets": [
+        "logo"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "clean-tech-glass",
+        "swiss-editorial-modern",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "从一个 Logo 出发，展示品牌配色，以及标志用在屏幕、印刷品或实物上的效果，适合品牌发布和视觉提案。上传 Logo，可以指定品牌色和想展示的载体，例如手机界面、卡片或服饰。",
+      "originalPrompt": "用「我上传的 Logo」做一条品牌展示动画。先让锚点依次出现，勾出轮廓，再填色显出完整标志。用「深蓝、亮蓝和白色」展开一排品牌色卡。跟着「轻快电子乐」的节奏切换画面，依次展示 Logo 在「手机界面、品牌卡片和服饰吊牌」上的效果，最后回到完整 Logo。",
+      "promptTemplate": "用「{{Logo素材}}」做一条品牌展示动画。先让锚点依次出现，勾出轮廓，再填色显出完整标志。用「{{品牌色卡}}」展开一排品牌色卡。跟着「{{音乐风格}}」的节奏切换画面，依次展示 Logo 在「{{展示载体列表}}」上的效果，最后回到完整 Logo。"
+    },
+    {
+      "id": 4,
+      "code": "#04",
+      "name": "液态玻璃产品演示片",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 259,
+      "creditsStandard": 60,
+      "track": "code-native",
+      "archetypeId": "A05",
+      "intents": [
+        "demo",
+        "showcase",
+        "hook"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "ui_screen"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "clean-tech-glass"
+      ],
+      "usageNote": "用半透明的液态玻璃界面，把产品怎么操作、操作后能得到什么演示出来，适合新品发布和功能介绍。可以上传截图或录屏，也可以写下产品名、想演示的操作和预期结果，用示意界面来呈现。",
+      "originalPrompt": "为「Verbframe」做一条浅色液态玻璃风格的产品演示，展示「输入一句话，生成标题动效」这个功能。开场闪现成品标题「DROP」，再切到输入框，打出「Bounce a red dot into the O in DROP.」，点击「Generate」。依次展示三格分镜：「Fall（红点落下）、Bounce（反弹一次）、Form the O（变成标题中的字母 O）」。每格用英文标出动作，再按分镜顺序播放完整动效。让音效跟上打字、点击和成品里的动作。结尾显示产品名和标语「One sentence. Set it in motion.」。",
+      "promptTemplate": "为「{{产品名}}」做一条浅色液态玻璃风格的产品演示，展示「{{核心功能}}」这个功能。开场闪现成品「{{开场成果}}」，再切到输入框，打出「{{输入指令}}」，点击「{{触发按钮}}」。依次展示三格分镜：「{{分镜步骤1}}、{{分镜步骤2}}、{{分镜步骤3}}」。让音效跟上打字、点击和成品动作。结尾显示产品名和标语「{{结尾标语}}」。"
+    },
+    {
+      "id": 5,
+      "code": "#05",
+      "name": "3D 原理演示动画",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 100,
+      "creditsPro": 288,
+      "creditsStandard": 88,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "concept",
+        "demo"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "clean-tech-glass",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "设备结构、部件连接和运转流程在 3D 场景中逐步展开，把抽象原理变成直观画面，适合能源科普、技术介绍和产品流程讲解。说说你想讲解什么，以及希望观众理解的几个要点，也可以补充标题和重点部件。",
+      "originalPrompt": "帮我做一个「Dreamina太阳能电站」科普视频，标题为「Inside a solar farm」，讲解「阳光经光伏电池、组件、逆变器和变压器接入电网、供城市用电的过程」。",
+      "promptTemplate": "帮我做一个「{{原理主题}}」3D 科普视频，标题为「{{主标题}}」，讲解「{{核心部件与运转链路}}」的过程。"
+    },
+    {
+      "id": 6,
+      "code": "#06",
+      "name": "像素动画讲解",
+      "categories": [
+        "知识讲解",
+        "叙事动画"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 132,
+      "creditsStandard": 80,
+      "track": "hybrid",
+      "archetypeId": "A10",
+      "intents": [
+        "concept",
+        "contrast",
+        "data"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "character"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "pixel-arcade-explainer",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "用带旁白的像素动画讲清一个知识点、一条规则或一组操作步骤。写下想讲的主题和要点，可以用特写放大细节、用箭头指明动作，或用游戏里的进度条展示变化。（博物同款）",
+      "originalPrompt": "用 2.5D 像素动画讲清「为什么说仰蝽是灭蚊高手」。开场用像素光标点选主角，演示「池塘里的普小仰蝽捕食孑孓，吃得越多，饱腹值越高」，让进度条随动作逐渐填满。用马赛克转场切到对比画面，用物品栏对比「大仰蝽属从若虫到成虫各阶段的每日捕食量」。让光标逐项点选，数量随之更新。最后让主角登上展示台，亮出「灭蚊高手」。用普通话旁白讲解，像素字幕和动作同步。",
+      "promptTemplate": "用 2.5D 像素动画讲清「{{科普主题}}」。开场用像素光标点选主角，演示「{{动态演示过程}}」，让进度条随动作逐渐填满。用马赛克转场切到对比画面，用物品栏对比「{{对比维度与数据}}」。最后让主角登上展示台，亮出「{{结论标签}}」。"
+    },
+    {
+      "id": 7,
+      "code": "#07",
+      "name": "立体故事纸书",
+      "categories": [
+        "叙事动画",
+        "其他"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 174,
+      "creditsStandard": 40,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "story",
+        "hook"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "editorial-riso-zine"
+      ],
+      "usageNote": "把童话、寓言或品牌故事做成一本会动的立体纸书。写下书名和每一页的情节，也可以指定封面、纸景和字幕。翻页时，上一幕折回书里，下一幕从纸面立起来。",
+      "originalPrompt": "做一本名叫「龟兔赛跑」的立体故事纸书。从合上的「墨绿色布面」封面开始，翻开三个跨页。第一页演出「兔子和乌龟从起点出发，兔子一蹦就跑在前头」，起点旁的纸牌写「跑！」。第二页演出「兔子在树下睡着，乌龟一步一步走了过去」。第三页演出「兔子醒来追赶，乌龟先过终点」，终点旁的纸牌写「到啦！」。每次翻页，让上一幕纸景折回书里，下一幕随书页立起。书名固定在左上角，每页用两句中文旁白讲故事，左下角随旁白逐句淡入字幕。",
+      "promptTemplate": "做一本名叫「{{书名}}」的立体故事纸书。从合上的「{{封面材质}}」封面开始，翻开三个跨页：第一页演出「{{第一幕情节}}」；第二页演出「{{第二幕情节}}」；第三页演出「{{第三幕情节}}」。每次翻页让上一幕折回书里，下一幕从纸面立起。"
+    },
+    {
+      "id": 8,
+      "code": "#08",
+      "name": "卡片动效产品秀",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 229,
+      "creditsStandard": 60,
+      "track": "code-native",
+      "archetypeId": "A05",
+      "intents": [
+        "demo",
+        "showcase",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "ui_screen"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "clean-tech-glass",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "用卡片聚散、界面缩放和流畅转场，展示产品的核心功能与使用流程，让观众看懂产品能做什么、怎么用。适合 App、网站和软件工具的产品介绍与功能推广。写下产品名称、功能亮点和结尾标语，也可上传界面图片或视频，或粘贴产品官网、功能介绍页或素材链接。",
+      "originalPrompt": "帮我做一条以旅行规划为演示场景的产品宣传片，品牌名为「Dreamina Motion Studio」。通过卡片聚散、界面缩放和流畅转场，依次呈现灵感收集、智能搜索、日程关联和路线规划。结尾展示品牌名、标语「Turn your ideas into journeys.」和按钮文案「Start planning」。",
+      "promptTemplate": "帮我做一条以「{{使用场景}}」为演示场景的产品宣传片，品牌名为「{{品牌名}}」。通过卡片聚散、界面缩放和流畅转场，依次呈现「{{功能亮点列表}}」。结尾展示品牌名、标语「{{结尾标语}}」和按钮文案「{{CTA按钮}}」。"
+    },
+    {
+      "id": 9,
+      "code": "#09",
+      "name": "极简品牌叙事",
+      "categories": [
+        "品牌营销",
+        "叙事动画"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 224,
+      "creditsStandard": 66,
+      "track": "code-native",
+      "archetypeId": "A09",
+      "intents": [
+        "story",
+        "quote",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "swiss-editorial-modern",
+        "clean-tech-glass",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "usageNote": "简洁的文字、图标与统一配色，把品牌想说的话串成温暖、清晰的小故事，适合社区服务、生活方式品牌和公益主题宣传。写下品牌名和想让人记住的一句话，也可以补充开场、片尾文案与品牌色。",
+      "originalPrompt": "帮我做一个品牌名为「NEIGHBOR」的「邻里社区」品牌宣传视频，讲述邻居问候的温暖日常，内容包含：「问好、归属、关心、美好、共享、相遇、日常、互助」八个主题，标语为「每一声问好，都让我们更近一点」，最后结尾「好邻居，从问好开始」。",
+      "promptTemplate": "帮我做一个品牌名为「{{品牌名}}」的「{{主题定位}}」极简叙事视频，内容包含「{{关键词序列}}」，标语为「{{核心标语}}」，最后结尾「{{收口文案}}」。"
+    },
+    {
+      "id": 10,
+      "code": "#10",
+      "name": "发光粒子",
+      "categories": [
+        "知识讲解",
+        "视觉特效",
+        "其他"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 35,
+      "creditsPro": 264,
+      "creditsStandard": 66,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "hook",
+        "story"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "市集、街景和自然景观化作点点微光，在发光粒子构成的空间里展开梦幻故事。适合城市活动、文旅宣传和氛围片头。说说你想呈现的地方，补充主角、标志性物件与标题，也可以选择暖光夜景或冷色星光等气氛。",
+      "originalPrompt": "帮我做一个「梦幻夜间市集」片头，画面中「主角是一位戴帽子的推车人，市集呈环形，包含灯笼、摊位、遮阳棚和中文招牌」。标题分两行显示「Dreamina」和「Motion Studio」。",
+      "promptTemplate": "帮我做一个「{{发光粒子场景}}」片头，画面中「{{主角与标志性物件}}」，氛围选择「{{光影气氛}}」。标题分两行显示「{{主标题}}」和「{{副标题}}」。"
+    },
+    {
+      "id": 11,
+      "code": "#11",
+      "name": "极简风格品牌展示网页",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 20,
+      "creditsPro": 219,
+      "creditsStandard": 56,
+      "track": "hybrid",
+      "archetypeId": "A05",
+      "intents": [
+        "showcase",
+        "demo"
+      ],
+      "requiredAssets": [
+        "photo",
+        "ui_screen"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "clean-tech-glass",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "全幅商品图片、大字号标题与留白，组成极简网站风格的品牌展示视频。画面随着页面滚动，依次呈现商品特写与使用场景。适合新品介绍、品牌展示和社交短片。上传商品照片，补充品牌名称和想展示的文字。",
+      "originalPrompt": "用我上传的商品照片，为「THIRSTY CROW」制作一条极简网站风格的品牌展示视频，商品是「罐装气泡水」。主标题使用「THIRSTY CROW」，宣传短句为「清爽，即刻开启」。搭配大字号标题和留白，以「蓝、白」为主色，让画面随着页面滚动，依次展示「罐身全貌、包装插画、冰块与气泡、手持饮用场景」，突出「清爽、明快、轻松」的品牌感觉。",
+      "promptTemplate": "用我上传的商品照片，为「{{品牌名}}」制作一条极简网站风格的品牌展示视频，商品是「{{商品名称}}」。主标题「{{主标题}}」，宣传短句「{{宣传短句}}」。以「{{主色}}」为主色，随页面滚动依次展示「{{展示镜头列表}}」。"
+    },
+    {
+      "id": 12,
+      "code": "#12",
+      "name": "图解科普",
+      "categories": [
+        "知识讲解"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 20,
+      "creditsPro": 243,
+      "creditsStandard": 40,
+      "track": "code-native",
+      "archetypeId": "A09",
+      "intents": [
+        "concept",
+        "demo",
+        "data"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "swiss-editorial-modern",
+        "clean-tech-glass",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "usageNote": "从数码科技到生活常识，用动态示意图、步骤拆解和文字标注，让复杂原理与过程更容易看懂。适合产品机制展示、操作流程演示和知识科普。描述你想呈现的主题和重点，也可以补充目标受众、展示顺序和画面文字。",
+      "originalPrompt": "帮我制作一条关于手机如何保存照片的英文图解科普视频，以标题「How does your phone save a photo?」开场。用动态图示和英文上屏文字，依次呈现拍摄、压缩、存储和读取四个过程。",
+      "promptTemplate": "帮我制作一条关于「{{科普主题}}」的图解科普视频，以标题「{{开场标题}}」开场。用动态图示和上屏文字，依次呈现「{{流程步骤列表}}」几个过程。"
+    },
+    {
+      "id": 13,
+      "code": "#13",
+      "name": "杂志风品牌网站展示",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 25,
+      "creditsPro": 273,
+      "creditsStandard": 89,
+      "track": "hybrid",
+      "archetypeId": "A05",
+      "intents": [
+        "showcase",
+        "story"
+      ],
+      "requiredAssets": [
+        "photo",
+        "multi_img"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "editorial-riso-zine",
+        "clean-tech-glass"
+      ],
+      "usageNote": "产品照片、杂志式排版与线描图形，组成品牌网站风格的动态画面。从完整商品到包装细节与使用场景，逐步展现品牌质感。适合新品介绍、品牌展示和社交短片。上传产品图片，补充品牌信息和想强调的细节。",
+      "originalPrompt": "用我上传的商品图片，为「soap nude cushion」制作一条杂志风品牌网站展示视频，重点呈现「浅蓝色圆角包装、表面水珠与手持细节」。开场让完整商品居中展示，再用双幅线描描绘「包装轮廓与标志性细节」，穿插「手持产品、浴后人物与水感画面」。使用「浅蓝、白色」配色，标题写「After shower.」，营造「清透、洁净、柔和」的氛围。",
+      "promptTemplate": "用我上传的商品图片，为「{{品牌名}}」制作一条杂志风品牌网站展示视频，重点呈现「{{细节亮点}}」。开场完整商品居中展示，再用线描描绘「{{线描元素}}」，穿插「{{场景画面}}」。使用「{{配色}}」配色，标题写「{{主标题}}」。"
+    },
+    {
+      "id": 14,
+      "code": "#14",
+      "name": "三维产品展示",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 248,
+      "creditsStandard": 66,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "showcase",
+        "concept"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "photo"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "clean-tech-glass",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "通过产品全貌、细节特写和流畅运镜，展现产品的造型与设计亮点。适合新品发布、产品介绍和品牌展示。写下产品名称、外观特点、想突出的细节与品牌标语。",
+      "originalPrompt": "帮我为「即梦 REEL 01」制作一条三维产品展示片。产品是「复古 35 毫米双盘胶片放映机」，外观重点是「双盘胶片与精密机械结构」。通过产品全貌和细节特写，重点展示「片门与压片板、输片齿轮与胶片、灯室与聚光镜」，整体氛围为「复古、精密、有机械感」。片头展示产品名称，主标语是「把光放进胶片」，结尾展示「即梦 · 放映开始」。",
+      "promptTemplate": "帮我为「{{产品名称}}」制作一条三维产品展示片。外观重点是「{{外观结构}}」。通过产品全貌和细节特写，重点展示「{{特写细节列表}}」，整体氛围为「{{风格氛围}}」。主标语是「{{主标语}}」，结尾展示「{{结尾落版}}」。"
+    },
+    {
+      "id": 15,
+      "code": "#15",
+      "name": "超现实剪贴画",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 250,
+      "creditsStandard": 70,
+      "track": "hybrid",
+      "archetypeId": "A08",
+      "intents": [
+        "hook",
+        "story",
+        "quote"
+      ],
+      "requiredAssets": [
+        "multi_img",
+        "photo"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "editorial-riso-zine",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "报纸、花朵、人物与星空可以打破日常比例，在撕纸与层叠剪贴中组成意想不到的画面，适合艺术表达、个人介绍和概念宣传。上传想使用的图片，写下你的想法和想展示的短句，也可以补充配色或品牌署名。",
+      "originalPrompt": "用我上传的「报纸，星空，鲜花，蝴蝶，人物」等的素材做一个剪贴画效果视频，内容是「脑洞大开」，视频右下角和最后结尾的品牌名为「DREAMINA」。",
+      "promptTemplate": "用我上传的「{{拼贴素材清单}}」等素材做一个超现实撕纸剪贴画效果视频，内容主题是「{{核心概念或短句}}」，视频角标和结尾品牌名为「{{品牌署名}}」。"
+    },
+    {
+      "id": 16,
+      "code": "#16",
+      "name": "3D 影像球品牌秀",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 318,
+      "creditsStandard": 51,
+      "track": "hybrid",
+      "archetypeId": "A12",
+      "intents": [
+        "showcase",
+        "hook"
+      ],
+      "requiredAssets": [
+        "multi_img"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "clean-tech-glass",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "让多张图片组成旋转的 3D 影像球，随镜头推进展开为杂志风格的图文画面，突出品牌或作品的视觉风格，传达品牌形象与创意理念。适合品牌形象展示、新品系列介绍和作品集短片。写下品牌名称和想展示的文案，也可上传产品图、品牌视觉或作品图片，或粘贴品牌官网、作品集页面或素材链接。",
+      "originalPrompt": "帮我用所附图片，为「DREAMINA」制作一条 3D 影像球宣传片。让图片组成的球体飞入、旋转，镜头推进到单张图片，再切换为简约的杂志风格图文画面，展示文案「Code your imagination.」和「Ideas, in motion.」。搭配轻快的钢琴音乐，画面随音乐节奏切换，结尾展示品牌标志和「Code your imagination.」。",
+      "promptTemplate": "用所附图片，为「{{品牌名}}」制作一条 3D 影像球宣传片。让图片组成的球体飞入、旋转，镜头推进到单张图片，再切换为简约杂志图文画面，展示文案「{{核心文案}}」，结尾展示品牌标志与标语「{{结尾标语}}」。"
+    },
+    {
+      "id": 17,
+      "code": "#17",
+      "name": "复古胶片拼贴",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "4:3",
+      "defaultDurationSec": 25,
+      "creditsPro": 293,
+      "creditsStandard": 82,
+      "track": "hybrid",
+      "archetypeId": "A08",
+      "intents": [
+        "showcase",
+        "story",
+        "quote"
+      ],
+      "requiredAssets": [
+        "multi_img",
+        "photo"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "editorial-riso-zine",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "将产品图片、像素拼贴与动态文字组合起来，搭配胶片颗粒和蓝紫色漏光，呈现复古数字影像的质感。适合新品发布、品牌展示和创意宣传。上传想使用的图片，写下品牌名称与宣传短句，也可以补充喜欢的配色和音乐氛围。",
+      "originalPrompt": "用我上传的图片，为「DREAMINA」制作一条复古像素拼贴风格的品牌宣传片，展示主题是「创意设计与未来感物件」，重点呈现「物件轮廓、金属质感与局部细节」。展示英文文案「Code your imagination.」和「Ideas, in motion.」，搭配动态文字、胶片颗粒与「蓝紫色」漏光。配乐使用「富有节奏的器乐」，整体氛围为「复古、实验、富有想象力」，结尾完整展示品牌名和主宣传语。",
+      "promptTemplate": "用我上传的图片，为「{{品牌名}}」制作一条复古胶片拼贴宣传片，主题是「{{展示主题}}」，重点呈现「{{细节重点}}」。展示文案「{{核心文案}}」，搭配动态文字、胶片颗粒与「{{漏光色}}」漏光。"
+    },
+    {
+      "id": 18,
+      "code": "#18",
+      "name": "纸上关键词",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 20,
+      "creditsPro": 174,
+      "creditsStandard": 62,
+      "track": "code-native",
+      "archetypeId": "A02",
+      "intents": [
+        "concept",
+        "quote",
+        "hook",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "usageNote": "让文字在横线纸上逐字出现，用彩色标记、关键词特写和字卡聚散突出重点，最后以大标题收尾。适合文章摘要、观点表达和活动开场。提供想呈现的文字、需要强调的关键词和片尾标题，也可以补充一句短标语。",
+      "originalPrompt": "帮我制作一条关于写作与协作的纸上关键词动效视频。用英文短文呈现日常记录、写作练习与交流共创，让文字在横线纸上逐字出现，突出「Medium」「day」「workshops」「meetups」「demos」「sessions」六个关键词。让关键词变成彩色字卡聚散切换，结尾组合展示「Medium」「Day」和「2026」。",
+      "promptTemplate": "帮我制作一条关于「{{核心主题}}」的纸上关键词动效视频。让正文字句在横线纸上逐字出现，高亮突出「{{关键词列表}}」几个关键词，并变成彩色字卡聚散切换，结尾组合展示「{{片尾大标题}}」。"
+    },
+    {
+      "id": 19,
+      "code": "#19",
+      "name": "拼豆艺术",
+      "categories": [
+        "知识讲解",
+        "视觉特效",
+        "其他"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 217,
+      "creditsStandard": 42,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "story",
+        "concept",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "photo"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "pixel-arcade-explainer"
+      ],
+      "usageNote": "把画作、海报、插画、纹样、品牌 Logo 或商品图做成会动的立体拼豆画，适合艺术展示、品牌片头和商品宣传。上传参考图，指定想让哪一处动起来，也可以写下自己的旁白。",
+      "originalPrompt": "把葛饰北斋的《神奈川冲浪里》做成拼豆动画。先贴近豆板，拍出深蓝、浅蓝和米白色拼豆的中空纹理。让海浪逐排隆起、浪尖向前翻卷，白色拼豆像浪花一样散开，再落回画面。最后拉高镜头，俯视整幅拼豆画。配上中文旁白：「葛饰北斋的《神奈川冲浪里》，把海留在浪头将落未落的一瞬。小舟浮在浪谷，透过白浪望去，富士山静得像一粒雪。」",
+      "promptTemplate": "把「{{参考画作或主体}}」做成立体拼豆动画。先贴近豆板展现中空纹理，让「{{动态局部}}」产生立体起伏与散开效果，最后拉高镜头俯视完整拼豆画，搭配旁白：「{{旁白文案}}」。"
+    },
+    {
+      "id": 20,
+      "code": "#20",
+      "name": "创作工具演示",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 300,
+      "creditsStandard": 60,
+      "track": "code-native",
+      "archetypeId": "A05",
+      "intents": [
+        "demo",
+        "concept",
+        "showcase",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "ui_screen",
+        "logo"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "clean-tech-glass",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "让品牌圆点、提示词输入和作品展示串起一段轻快的功能演示，用简洁界面呈现创作工具能做什么。适合网站介绍、产品发布和功能讲解。写下品牌名称、功能亮点和结尾标语，也可以提供官网链接、Logo 与界面素材。",
+      "originalPrompt": "帮我做一条「即梦 AI」的网站介绍动效视频，官网参考「https://jimeng.jianying.com/」。使用「中文」介绍核心功能「图片生成、视频生成、智能画布」。以品牌色圆点开场，依次演示「输入提示词、展示生成作品、在画布中编辑」，突出「从灵感输入到作品完成」的创作过程。整体感觉「简洁、轻快」，结尾展示品牌 Logo、标语「即刻造梦」和官网网址。",
+      "promptTemplate": "帮我做一条「{{产品名}}」的创作工具演示视频，使用「{{语言}}」介绍核心功能「{{核心功能列表}}」。以品牌色圆点开场，依次演示「{{交互演示链路}}」，结尾展示品牌 Logo、标语「{{结尾标语}}」和网址「{{官网地址}}」。"
+    },
+    {
+      "id": 21,
+      "code": "#21",
+      "name": "黑胶唱片",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 92,
+      "creditsStandard": 30,
+      "track": "code-native",
+      "archetypeId": "A12",
+      "intents": [
+        "showcase",
+        "contrast"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "photo"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "让商品轮流放大、翻面，最后同框，搭配鲜明配色和复古字体。示例中的迷你黑胶唱片可以换成任意商品，适合新品宣传、系列商品展示和歌单分享。上传商品图或描述想展示的商品，再写下标题和商品名，也可以指定配色与配乐。",
+      "originalPrompt": "帮我做一条标题为「FLIP THE Mood.」的商品轮播动效。把示例里的三张迷你黑胶唱片换成「我的商品」，按我提供的图片或文字描述呈现，并展示每件商品的名称。如果没有提供商品，就用三张唱片分别展示曲目「PINKY UP」「stupid song」和「Midnight Sun」。使用「酸黄、紫色和薄荷绿」配色，让每件物品依次放大、翻面，最后同框展示。搭配「轻快电子乐」和翻面音效，整体氛围「复古、活泼」。",
+      "promptTemplate": "帮我做一条标题为「{{主标题}}」的轮播翻面动效，依次展示「{{物品或概念列表}}」并标注名称。使用「{{高饱和配色}}」配色，让每个对象依次放大、翻面对比，最后同框展示，搭配翻面音效。"
+    },
+    {
+      "id": 22,
+      "code": "#22",
+      "name": "动态排版",
+      "categories": [
+        "品牌营销",
+        "动态图表"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 119,
+      "creditsStandard": 25,
+      "track": "code-native",
+      "archetypeId": "A04",
+      "intents": [
+        "hook",
+        "quote",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "用醒目的大字、鲜明色块和翻页转场，把活动信息变成有节奏的动态海报。适合演出宣传、艺术活动和展览预告。写下活动名称、节目、时间和地点，也可以描述喜欢的配色与氛围。",
+      "originalPrompt": "帮我做一条名为「SIGNAL SHIFT」的「电子艺术活动」片头，使用「近黑、荧光柠绿和米白」配色。让两行大字与色块随「电子音乐」切换，搭配折页转场和「声波」图形，呈现「鲜明、利落、有节奏感」的氛围。结尾再次展示活动名称和活动时间「21:00–02:00」。",
+      "promptTemplate": "帮我做一条名为「{{主标题}}」的动态排版海报视频，使用「{{撞色配色}}」配色。让大字与色块随节拍切换，搭配折页转场和「{{辅助图形}}」图形，结尾展示核心信息「{{收口时间或文案}}」。"
+    },
+    {
+      "id": 23,
+      "code": "#23",
+      "name": "等轴微缩场景动画",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 20,
+      "creditsPro": 282,
+      "creditsStandard": 53,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "concept",
+        "story",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "clean-tech-glass"
+      ],
+      "usageNote": "像搭建玩具模型一样，让营地、街区或小店一点点组装成形。精巧的 3D 等轴微缩场景搭配环绕镜头，适合地点介绍、文旅宣传和创意片头。描述你想搭建的地方，补充建筑、道具与标题，也可以选择白天或夜晚的氛围。",
+      "originalPrompt": "帮我做一个「环形观星营地」的等轴城市动效视频，包含「白色小车、三座望远镜、三座帐篷、木栈道、树木和休闲椅」，结尾展示英文标题「Let’s Stargaze Together」。",
+      "promptTemplate": "帮我做一个「{{微缩场景主题}}」的 3D 等轴微缩搭建动画，逐一拼装「{{建筑与道具清单}}」，氛围为「{{昼夜光影}}」，结尾展示标题「{{结尾标题}}」。"
+    },
+    {
+      "id": 24,
+      "code": "#24",
+      "name": "复古杂志拼贴产品宣传片",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 35,
+      "creditsPro": 348,
+      "creditsStandard": 100,
+      "track": "hybrid",
+      "archetypeId": "A08",
+      "intents": [
+        "showcase",
+        "story"
+      ],
+      "requiredAssets": [
+        "photo",
+        "multi_img"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "产品图片、动态文字与撕纸拼贴组成一本会动的复古杂志，搭配纸张纹理和胶片光影，呈现鲜明的品牌风格。适合新品发布、联名推广和社交媒体宣传。上传产品图片或视频，写下品牌名称和想展示的文案。",
+      "originalPrompt": "用我上传的图片，为「lumi coffee」制作一条复古杂志拼贴风格的品牌宣传短片，展示「咖啡饮品、品牌包装与周边」。重点突出「咖啡纹理、包装设计和日常饮用氛围」，按照「产品亮相、细节特写、生活场景」的顺序展开。结合撕纸拼贴、动态文字和胶片光影，营造「复古、松弛、有生活感」的氛围。展示英文文案「Slow moments. A fresh start.」，结尾落在品牌名与宣传语上。",
+      "promptTemplate": "用我上传的图片，为「{{品牌名}}」制作一条复古杂志拼贴宣传短片，展示「{{产品内容}}」，按「产品亮相、细节特写、生活场景」顺序展开，展示文案「{{核心文案}}」，结尾落在品牌名与宣传语上。"
+    },
+    {
+      "id": 25,
+      "code": "#25",
+      "name": "复古套印卡片",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 233,
+      "creditsStandard": 60,
+      "track": "code-native",
+      "archetypeId": "A07",
+      "intents": [
+        "concept",
+        "contrast",
+        "showcase",
+        "quote"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "editorial-riso-zine",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "纸张颗粒、彩色网点与错位套印，让品牌文字和功能卡片呈现复古印刷质感。适合产品介绍、品牌宣传和功能发布。写下品牌名称、一句话介绍、三个亮点和结尾标语，也可以补充官网地址。",
+      "originalPrompt": "帮我为「即梦 AI」制作一条复古套印卡片风格的产品介绍片，用「一站式 AI 创作平台」介绍产品，按顺序展示三个亮点「图片生成、视频生成、智能画布」。使用「暖白」纸底和「蓝、橙、黄」三色套印，让功能卡片逐一展开，保留纸张颗粒、网点和错位套印的质感。结尾展示品牌名、标语「从灵感到作品」和官网「https://jimeng.jianying.com/」。",
+      "promptTemplate": "为「{{品牌名}}」制作复古套印卡片介绍片，用「{{一句话定位}}」引入，按顺序展示三个亮点「{{亮点1}}、{{亮点2}}、{{亮点3}}」。使用「{{纸底色}}」纸底和「{{三色套印}}」错位套印，保留纸张颗粒与网点质感，结尾展示标语「{{结尾标语}}」。"
+    },
+    {
+      "id": 26,
+      "code": "#26",
+      "name": "簇绒文字拼贴",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 130,
+      "creditsStandard": 49,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "hook",
+        "quote",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "editorial-riso-zine"
+      ],
+      "usageNote": "让一句话像毛线一样逐针织在布面上，四周点缀彩色毛毯拼贴，镜头从细节慢慢拉远，展开完整画面。柔软的质感与轻快节奏，适合品牌短句、祝福寄语和创意片头。写下想呈现的文字，也可以指定分行方式和配色。",
+      "originalPrompt": "帮我做一条簇绒毛毯动画，把文案「即梦 / 改变 / 世界」按斜杠分行，用「深紫色」毛线逐针织在「米白色」布面上，四周点缀「彩色几何形状」的毛毯拼贴。镜头从针头特写逐渐拉远，最后展示完整画面，配打绒声和「轻快器乐」，整体感觉「柔软、温暖、有活力」。",
+      "promptTemplate": "做一条簇绒毛毯动画，把文案「{{分行短句}}」用「{{毛线颜色}}」毛线逐针织在「{{底布颜色}}」布面上，四周点缀「{{毛毯拼贴元素}}」。镜头从针头特写逐渐拉远展露全貌。"
+    },
+    {
+      "id": 27,
+      "code": "#27",
+      "name": "光谱 Logo 展示",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 239,
+      "creditsStandard": 49,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "hook",
+        "showcase",
+        "cta"
+      ],
+      "requiredAssets": [
+        "logo"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "clean-tech-glass"
+      ],
+      "usageNote": "白光穿过玻璃棱镜，化作渐变光束，再汇聚成品牌标志，出现在橱窗、包装和霓虹招牌等场景中。适合品牌发布、Logo 展示和时尚科技宣传。上传品牌标志或描述想使用的符号，写下品牌名称与短句，也可以补充喜欢的配色。",
+      "originalPrompt": "帮我为「lumen Studio」制作一条光谱折射风格的品牌宣传片，标志造型是「带圆孔的圆角渐变三角形」。让白光穿过玻璃棱镜，化作「蓝、白、橙」渐变光束，再汇聚成标志，依次出现在「橱窗、包装、App 图标和霓虹招牌」上。角标写「lumen AI」，字幕用「The Spectrum Kit, Crafted For Brands.」，结尾用分屏大字展示品牌名，搭配「轻快电子舞曲」。",
+      "promptTemplate": "为「{{品牌名}}」制作光谱折射品牌片，标志造型为「{{标志描述}}」。白光穿过棱镜化作「{{光束渐变色}}」光束汇聚成标志，依次出现在「{{载体场景}}」上，字幕「{{标语}}」，结尾分屏大字落版。"
+    },
+    {
+      "id": 28,
+      "code": "#28",
+      "name": "机械翻牌",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 20,
+      "creditsPro": 95,
+      "creditsStandard": 56,
+      "track": "code-native",
+      "archetypeId": "A01",
+      "intents": [
+        "hook",
+        "quote",
+        "contrast",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "文字和图标随着清脆的翻牌声逐格切换，组成醒目的大字与公告，带来复古机械告示牌的节奏感。适合夜市宣传、活动预告和店铺开业。写下活动名称、宣传语和时间，也可以补充想出现的图标与配色。",
+      "originalPrompt": "帮我做一条「橙黑」配色的机械翻牌「夜市」广告，依次展示开场文字「HELLO!」、活动主题「NEXT STOP 夜市」和主要公告「NIGHT MARKET OPEN TONIGHT」，搭配「摊位与火焰」图标。结尾展示宣传语「GOOD FOOD GOOD MOOD」和时间「TONIGHT / 18:00」。每次翻牌后稍作停顿，让文字看得清楚，保留清脆的机械翻牌声。",
+      "promptTemplate": "帮我做一条「{{配色}}」配色的机械翻牌动效，依次翻出「{{翻牌文案1}}」、「{{翻牌文案2}}」和「{{翻牌文案3}}」，搭配「{{辅助图标}}」图标。每次翻牌后停顿读字，保留清脆翻牌声。"
+    },
+    {
+      "id": 29,
+      "code": "#29",
+      "name": "横向灵感图册",
+      "categories": [
+        "品牌营销",
+        "知识讲解"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 205,
+      "creditsStandard": 58,
+      "track": "hybrid",
+      "archetypeId": "A12",
+      "intents": [
+        "showcase",
+        "story",
+        "concept"
+      ],
+      "requiredAssets": [
+        "multi_img"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "cyber-terminal-hud",
+        "clean-tech-glass"
+      ],
+      "usageNote": "镜头沿着深色背景横向移动，串起悬浮的作品画框与章节文字，像参观一场流动的线上展览。适合作品集展示、艺术展览导览和品牌灵感专题。上传想展示的作品，写下各章节的主题、标题和短句。",
+      "originalPrompt": "用我上传的图片制作一条主题为「我的视觉灵感集」的横向图册导览视频，依次展示「超现实、余光、动势、别处、物质、拼贴」六个章节。使用「深色」背景，让镜头横向移动，用悬浮画框、细线和流动光点串联作品与章节标题。最后用黑白环境衬托彩色作品，搭配「电子音乐」，营造「神秘、沉浸的线上展览」氛围。",
+      "promptTemplate": "用我上传的图片制作主题为「{{图册主题}}」的横向图册导览视频，依次展示「{{章节标题列表}}」。使用「{{深浅背景}}」背景，镜头横向平移串联悬浮画框、细线与章节标题。"
+    },
+    {
+      "id": 30,
+      "code": "#30",
+      "name": "一笔描绘",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 179,
+      "creditsStandard": 38,
+      "track": "code-native",
+      "archetypeId": "A06",
+      "intents": [
+        "hook",
+        "concept",
+        "story"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "editorial-riso-zine",
+        "clean-tech-glass",
+        "swiss-editorial-modern",
+        "warm-minimal-story"
+      ],
+      "usageNote": "从一个符号到一枝花，再到品牌的名字，微光线条像一支不停笔的画笔，轻轻勾出想表达的故事。细腻的线条与留白，适合品牌片头、标志展示和文艺活动开场。写下你的品牌名与想画出的元素。",
+      "originalPrompt": "帮我为「DREAMINA」制作一个品牌片头。在米白背景上，让微光金线依次绘出编程符号和画笔，再生长为高挑的枝叶与鲜花。结尾以大写「DREAMINA」为主标题，在下方展示副标题「MOTION STUDIO」。",
+      "promptTemplate": "为「{{品牌名}}」制作一笔描绘片头。在「{{底色}}」背景上，让微光线条依次绘出「{{连续线条元素}}」，结尾以「{{主标题}}」为主标题、下方展示「{{副标题}}」。"
+    },
+    {
+      "id": 31,
+      "code": "#31",
+      "name": "弹性字体",
+      "categories": [
+        "视觉特效",
+        "其他"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 188,
+      "creditsStandard": 62,
+      "track": "code-native",
+      "archetypeId": "A03",
+      "intents": [
+        "hook",
+        "quote",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "饱满的大字铺满画面，随音乐弹性伸缩，在节拍中切换城市名、活动标题或一句口号。醒目又有趣，适合城市宣传、活动预热和品牌开场。写下想展示的文字，也可以描述结尾想变成的场景。",
+      "originalPrompt": "帮我做一个文字满幅排版的动效视频，文字包含「BALI」「PHUKET」「SANYA」，最后画面「从文字变为落日海边冲浪」配合极简电子节拍，字宽变化随脉冲推进的音乐。",
+      "promptTemplate": "做一个文字满幅弹性的动态排版视频，文字依次切换「{{核心词组}}」，字宽随脉冲节拍弹性伸缩，最后收束到「{{结尾画面或标语}}」。"
+    },
+    {
+      "id": 32,
+      "code": "#32",
+      "name": "科技激光玻璃",
+      "categories": [
+        "品牌营销"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 231,
+      "creditsStandard": 68,
+      "track": "hybrid",
+      "archetypeId": "A05",
+      "intents": [
+        "hook",
+        "demo",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "logo",
+        "ui_screen"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "clean-tech-glass"
+      ],
+      "usageNote": "让品牌名、功能亮点和模拟对话浮现在通透的玻璃面板上，蓝紫光晕流动其间，带来轻盈的未来感。适合科技产品片头、功能发布和产品介绍。说说你的品牌与想强调的亮点，补充一句标语。",
+      "originalPrompt": "帮我做一个产品片头，品牌名叫「DREAMINA」，标语是「思考，自有光」，重点介绍「记录／整理／表达」这三项功能。展示生成品牌片头的模拟对话，头像和片尾使用官方彩色Logo，片尾标语为「Inspiration, Creation. | 灵感，创造」。",
+      "promptTemplate": "做一个科技激光玻璃产品片头，品牌名「{{品牌名}}」，标语「{{主标语}}」，展示「{{三项核心功能}}」浮现在流动蓝紫光晕玻璃面板与模拟对话中，片尾落版「{{结尾标语}}」。"
+    },
+    {
+      "id": 33,
+      "code": "#33",
+      "name": "80年代复古未来主义",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 296,
+      "creditsStandard": 57,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "hook",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "霓虹落日、跑车与城市夜色，把你带回 80 年代想象中的未来。金属字效与复古氛围，适合电子音乐 MV、潮流品牌片头和复古活动宣传。说说你想呈现的场景，写上主副标题，也可以加上年份、喜欢的配色和昼夜氛围。",
+      "originalPrompt": "帮我做一个加州落日飞车动效视频，标题「DREAMINA MOTION」、年份「SUMMER 1988」、副标题「Midnight」。",
+      "promptTemplate": "做一个 80 年代复古未来主义合成波视频，场景为「{{复古霓虹场景}}」，金属字标题「{{主标题}}」、年份「{{年份}}」、副标题「{{副标题}}」。"
+    },
+    {
+      "id": 34,
+      "code": "#34",
+      "name": "科幻 HUD",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "9:16",
+      "defaultDurationSec": 10,
+      "creditsPro": 209,
+      "creditsStandard": 45,
+      "track": "code-native",
+      "archetypeId": "A11",
+      "intents": [
+        "data",
+        "concept",
+        "hook"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "全息星球、定位框和闪动的数据，在屏幕上组成仿佛来自未来的科幻界面。适合太空故事、游戏片头和科技主题宣传。说说你的主角或探索目标，补充想出现的文字与关键数据。",
+      "originalPrompt": "帮我做一个星际主题的科幻 HUD 视频，以全息星球为主体，融入「一小时等于七年」、TARS，以及向墨菲发送「STAY」信号等元素。",
+      "promptTemplate": "帮我做一个「{{主题}}」科幻 HUD 界面视频，以「{{核心全息主体}}」为中心，在定位框与扫描线中闪动呈现「{{关键数据与信号文字}}」。"
+    },
+    {
+      "id": 35,
+      "code": "#35",
+      "name": "极简信息动效",
+      "categories": [
+        "知识讲解",
+        "动态图表"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "9:16",
+      "defaultDurationSec": 30,
+      "creditsPro": 223,
+      "creditsStandard": 40,
+      "track": "code-native",
+      "archetypeId": "A09",
+      "intents": [
+        "data",
+        "contrast",
+        "concept"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "clean-tech-glass",
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "usageNote": "让消费分类、数字和流程步骤在简洁版式中逐一展开，清楚呈现信息的重点与联系。适合制作消费回顾、数据对比和项目汇报短片。补充你想展示的内容与数据，说说希望突出什么。",
+      "originalPrompt": "用以下消费数据制作一支名为「SPENDING MAP」的消费回顾视频，展示「groceries、transportation、dining」三项支出分类及金额，并呈现总计：\n日期：2026-10-28\n币种：USD\nGroceries：$86.40\nTransportation：$32.50\nDining：$24.80\n总计：$143.70\n总结：Small stops. One clear picture.",
+      "promptTemplate": "用以下数据制作名为「{{标题}}」的极简信息图表视频，逐一展开「{{分类指标与数值列表}}」并汇总总计「{{总计数值}}」，最后一句总结：「{{总结金句}}」。"
+    },
+    {
+      "id": 36,
+      "code": "#36",
+      "name": "ASCII 字符艺术动画",
+      "categories": [
+        "视觉特效",
+        "叙事动画"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 60,
+      "creditsPro": 224,
+      "creditsStandard": 41,
+      "track": "code-native",
+      "archetypeId": "A11",
+      "intents": [
+        "story",
+        "concept",
+        "hook"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "字符拼成街道、建筑和主角，光影在点阵之间亮起，像走进复古终端里的科幻故事。适合故事短片、游戏片头和创意开场。描述你的人物、场景和情节，也可以指定黑底绿字、蓝色冷光等配色。",
+      "originalPrompt": "帮我做一个终端风格的故事短片，标题叫「THE LAST NIGHT」：雨夜停电，低电量小机器人用最后的能量修好电路，让整条街恢复灯光，住户向它道谢。",
+      "promptTemplate": "做一个「{{终端配色}}」终端 ASCII 字符艺术动效，标题叫「{{标题}}」：用点阵字符与终端打字动画演出「{{场景与动作情节}}」。"
+    },
+    {
+      "id": 37,
+      "code": "#37",
+      "name": "五色孔版印刷",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 222,
+      "creditsStandard": 71,
+      "track": "hybrid",
+      "archetypeId": "A07",
+      "intents": [
+        "hook",
+        "contrast",
+        "quote"
+      ],
+      "requiredAssets": [
+        "text_only",
+        "multi_img"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "editorial-riso-zine",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "绿、珊瑚红、淡紫、黄、蓝五种色彩交替登场，搭配网点纹理与短句，呈现复古的孔版印刷质感。适合创意短片、艺术表达和品牌宣传。写下想呈现的主题与文案，也可上传图片或视频；未上传时也可使用模板默认素材。",
+      "originalPrompt": "帮我做一条关于「运动与视觉感知」的五色孔版印刷风格短片，依次展示眼睛、轮子、自行车、直升机和风扇。画面依次使用绿、珊瑚红、淡紫、黄、蓝五种配色，搭配网点纹理，贯穿短句「Each look, the wheel just turned—」。",
+      "promptTemplate": "做一条关于「{{主题}}」的五色孔版印刷短片，依次切换「{{视觉意象列表}}」，轮换高饱和网点撞色，贯穿核心短句「{{贯穿短句}}」。"
+    },
+    {
+      "id": 38,
+      "code": "#38",
+      "name": "古诗动画",
+      "categories": [
+        "知识讲解",
+        "其他"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 250,
+      "creditsStandard": 54,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "story",
+        "quote",
+        "concept"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "editorial-riso-zine"
+      ],
+      "usageNote": "让诗里的山水、四季与人物慢慢走进画面，用流动的景物与光影展开悠远意境。适合诗词赏析、国风片头和文化短片。选一首喜欢的古诗，写出诗名或诗句，说说你想突出的景物与情绪，也可以补充时节和画面风格。",
+      "originalPrompt": "我要一个描述「枫桥夜泊」诗歌意境的视频，镜头停稳后，「寺院从下到上逐层亮起，桥和船也亮起暖灯，灯光倒映在水面上」。",
+      "promptTemplate": "我要一个描述「{{古诗名或诗句}}」意境的国风动画视频，呈现「{{核心景物与光影变化}}」，整体时节与情绪为「{{情绪基调}}」。"
+    },
+    {
+      "id": 39,
+      "code": "#39",
+      "name": "缓动切换",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 201,
+      "creditsStandard": 39,
+      "track": "code-native",
+      "archetypeId": "A04",
+      "intents": [
+        "hook",
+        "quote",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "clean-tech-glass",
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "文字与圆环、线条等几何图形平滑地加速、减速，在快慢变化中切出舒服的节奏。适合展示动态图形作品、制作品牌片头或创意开场。想好主标题和副标题，说说喜欢的图形与氛围。",
+      "originalPrompt": "帮我做一个动态图形作品集视频，主标题为「DREAMINA」，副标题为「motion studio」，以文字和几何图形为主体，不添加人物、摄影或产品界面。",
+      "promptTemplate": "做一个纯几何图形与字体的缓动切换开场视频，主标题为「{{主标题}}」，副标题为「{{副标题}}」，图形以「{{几何元素}}」为主，快慢缓急切出节奏感。"
+    },
+    {
+      "id": 40,
+      "code": "#40",
+      "name": "霓虹空间字效",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 157,
+      "creditsStandard": 51,
+      "track": "code-native",
+      "archetypeId": "A11",
+      "intents": [
+        "hook",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "霓虹线框在空间里穿梭，大字随电子节拍切换，让关键词和品牌名以鲜明的节奏登场，适合音乐开场、潮流发布和活动预告。写下想突出的文字，也可以说说出现顺序、喜欢的配色和音乐氛围。",
+      "originalPrompt": "帮我做一个动效视频，内容包括「ON THE BEAT」，「MOTION STUDIO」署名是「DREAMINA」。配乐电子乐结合画面卡点。",
+      "promptTemplate": "做一个霓虹线框空间穿梭字效视频，大字随节拍依次卡点切出「{{关键词序列}}」，署名「{{署名}}」。"
+    },
+    {
+      "id": 41,
+      "code": "#41",
+      "name": "气泡轮播",
+      "categories": [
+        "其他"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 132,
+      "creditsStandard": 41,
+      "track": "hybrid",
+      "archetypeId": "A12",
+      "intents": [
+        "showcase",
+        "story"
+      ],
+      "requiredAssets": [
+        "multi_img",
+        "photo"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "clean-tech-glass"
+      ],
+      "usageNote": "把旅行中的风景、朋友的笑脸和生活瞬间装进透明气泡。照片随着气泡漂浮、交叠，像回忆在眼前轻轻流动，适合旅行回顾和亲友相册。上传想展示的照片，补充希望保留的内容或展示顺序。",
+      "originalPrompt": "用我上传的照片做一个生活照片展示视频，全部照片都要用到，保留原有的人物、内容和色彩，不添加标题或文字。",
+      "promptTemplate": "用我上传的照片做一个透明气泡漂浮轮播展示视频，按「{{展示顺序}}」顺序流畅交叠，保留原有色彩与内容。"
+    },
+    {
+      "id": 42,
+      "code": "#42",
+      "name": "包豪斯节拍",
+      "categories": [
+        "视觉特效",
+        "其他"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 15,
+      "creditsPro": 253,
+      "creditsStandard": 46,
+      "track": "code-native",
+      "archetypeId": "A04",
+      "intents": [
+        "hook",
+        "quote",
+        "cta"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "圆形、三角形和鲜明色块与大字随节拍组合、旋转，呈现简洁有力的包豪斯动态海报。适合展览预告、演出宣传和品牌发布。写下活动名称、日期与宣传语，也可以搭配喜欢的主色和轻快或舒缓的节奏。",
+      "originalPrompt": "帮我做一个包豪斯风格的宣传视频，活动名是「DREAMINA MOTION」，日期「coming soon」、色彩使用「钴蓝/朱红/黄/黑」。",
+      "promptTemplate": "做一个包豪斯几何节拍动态海报视频，标题「{{主标题}}」，副信息「{{时间或副标题}}」，色彩使用「{{三原色黑配色}}」。"
+    },
+    {
+      "id": 43,
+      "code": "#43",
+      "name": "文字挤压",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 10,
+      "creditsPro": 251,
+      "creditsStandard": 39,
+      "track": "code-native",
+      "archetypeId": "A03",
+      "intents": [
+        "hook",
+        "contrast",
+        "quote"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern"
+      ],
+      "usageNote": "让运动口号、活动标语或品牌短句，与哑铃、几何图形等元素挤一挤、弹一弹。大字在互动中拉伸变形，搭配俏皮节拍，让宣传更有力量与趣味。写下你的文字和想搭配的物件。",
+      "originalPrompt": "帮我做一个文字是「STRENGTH TRAINING」几何和文字挤压互动的动效视频，文字两边使用「哑铃图形」。配合俏皮的音乐，视觉与音乐卡点。",
+      "promptTemplate": "做一个文字「{{核心大字}}」与两侧「{{撞击物件图形}}」挤压互动的动效，碰撞时文字拉伸压扁再弹性回正，配合节拍卡点。"
+    },
+    {
+      "id": 44,
+      "code": "#44",
+      "name": "照片日记",
+      "categories": [
+        "其他"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "9:16",
+      "defaultDurationSec": 30,
+      "creditsPro": 163,
+      "creditsStandard": 41,
+      "track": "hybrid",
+      "archetypeId": "A08",
+      "intents": [
+        "story",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "multi_img",
+        "photo"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "usageNote": "一杯咖啡、街头散步或旅行途中的小片段，都能用照片写成一篇会动的日记。简洁卡片与窗口式排版串起日常，适合生活分享、旅行回顾和成长记录。上传你的照片，为这一天取个名字，也可以说说喜欢的背景颜色。",
+      "originalPrompt": "用我上传的照片制作一条名为「MY DAILY VLOG」的照片日记视频，背景使用粉色和粉棕色。",
+      "promptTemplate": "用我上传的照片制作名为「{{日记标题}}」的照片日记视频，用简洁窗口式卡片串起日常片段，背景使用「{{背景色调}}」。"
+    },
+    {
+      "id": 45,
+      "code": "#45",
+      "name": "迷幻万花筒",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 25,
+      "creditsPro": 196,
+      "creditsStandard": 83,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "hook",
+        "showcase"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "cyber-terminal-hud"
+      ],
+      "usageNote": "绚丽光环、对称图形和不断变化的空间，带着镜头一路穿梭。迷幻万花筒般的色彩与变形，适合音乐节、派对和品牌活动开场。写下活动或品牌文案，描述想要的热烈、梦幻等气氛，也可以补充喜欢的颜色和视觉元素。",
+      "originalPrompt": "帮我的品牌活动做一个五种不同视觉穿梭动效的开场视频，左上角logo以及结尾的品牌名为「DREAMINA」。",
+      "promptTemplate": "做一条包含多种万花筒对称穿梭动效的开场视频，配色与气氛为「{{氛围色彩}}」，左上角与结尾展示品牌名「{{品牌名}}」。"
+    },
+    {
+      "id": 46,
+      "code": "#46",
+      "name": "Y2K 动漫波普拼贴",
+      "categories": [
+        "视觉特效",
+        "其他"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 30,
+      "creditsPro": 194,
+      "creditsStandard": 86,
+      "track": "hybrid",
+      "archetypeId": "A08",
+      "intents": [
+        "hook",
+        "quote",
+        "story"
+      ],
+      "requiredAssets": [
+        "character",
+        "photo"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine"
+      ],
+      "usageNote": "动漫角色与醒目的大字、缤纷图形一起踩着音乐节拍登场。复古又活泼的 Y2K 拼贴，适合角色介绍、穿搭展示和个性音乐短片。上传你的角色图，写下想表达的话，也可以选择喜欢的配色和逐词出现的节奏。",
+      "originalPrompt": "用我上传的角色图复刻这个动效MV。其中的文字动效内容为「Today I’m still finding my own colors. The world spins like a kaleidoscope. This is me.」，单词一个一个出现并结合音乐卡点。",
+      "promptTemplate": "用我上传的「{{角色立绘}}」做 Y2K 动漫波普拼贴动效，大字与贴纸图形随节拍逐词弹出「{{逐词台词}}」。"
+    },
+    {
+      "id": 47,
+      "code": "#47",
+      "name": "立体马赛克",
+      "categories": [
+        "视觉特效",
+        "叙事动画"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "1:1",
+      "defaultDurationSec": 20,
+      "creditsPro": 159,
+      "creditsStandard": 37,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "story",
+        "concept"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "pixel-arcade-explainer"
+      ],
+      "usageNote": "动物、树林与河流被瓷砖般的立体色块重新拼起，光影随着昼夜变化流动，带来童趣又有质感的马赛克世界，适合自然故事、艺术片头和趣味短片。描述你想出现的主角、环境与动作，也可以补充时间变化、配色和情绪。",
+      "originalPrompt": "帮我做一个「鹿和森林」的马赛克动效视频。画面是「一只小鹿在森林的河边快乐玩耍，从白天到黄昏到夜晚」。",
+      "promptTemplate": "做一个立体瓷砖马赛克风格的故事动效，主角与场景是「{{主角与环境动作}}」，光影随「{{时间推移}}」变化流动。"
+    },
+    {
+      "id": 48,
+      "code": "#48",
+      "name": "符号演化宣传片",
+      "categories": [
+        "品牌营销",
+        "视觉特效"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 20,
+      "creditsPro": 318,
+      "creditsStandard": 57,
+      "track": "hybrid",
+      "archetypeId": "A06",
+      "intents": [
+        "showcase",
+        "demo",
+        "concept",
+        "cta"
+      ],
+      "requiredAssets": [
+        "logo",
+        "multi_img"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "paper-desk-editorial",
+        "editorial-riso-zine",
+        "clean-tech-glass"
+      ],
+      "usageNote": "Logo 演化宣传片：光标驱动整片节奏，图形从手绘乱线出发，在 Mac 风格窗口里经过构造网格、矢量、实色几个阶段，演化成超级符号，再落到 T 恤、橱窗、包袋等场景里。画面是纯白底配细线圆和抠图物件的杂志排版，标题用 Garamond 衬线体，配带旋律的轻快放克，跟着鼓点卡点。适合品牌 Logo 发布、VI 展示和时尚品牌短片。",
+      "originalPrompt": "以符号演化杂志风格，将品牌名「品牌名」、符号「符号」和文案「文案」做成一条英文 1080p 横屏宣传片：光标点击按钮后物件散开，手绘乱线画出符号，在 Mac 风格窗口里依次演化为构造网格、矢量、实色和品牌色版本，再拖入 T 恤、橱窗、包袋等场景，最后以符号和品牌名落版，配带旋律的轻快放克，画面跟着鼓点切换。缺少素材时使用包内默认素材。",
+      "promptTemplate": "以符号演化杂志风格，将品牌名「{{品牌名}}」、符号「{{核心符号}}」和文案「{{核心文案}}」做 1080p 宣传片：光标点击散开，手绘乱线在窗口内依次演化为网格、矢量、实色与品牌色版本，再落入「{{应用载体}}」并落版。"
+    },
+    {
+      "id": 49,
+      "code": "#49",
+      "name": "渐变拖影动态字体",
+      "categories": [
+        "视觉特效",
+        "其他"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "16:9",
+      "defaultDurationSec": 25,
+      "creditsPro": 141,
+      "creditsStandard": 58,
+      "track": "hybrid",
+      "archetypeId": "A03",
+      "intents": [
+        "hook",
+        "showcase",
+        "cta"
+      ],
+      "requiredAssets": [
+        "multi_img",
+        "text_only"
+      ],
+      "energy": "high",
+      "compatibleDNAs": [
+        "cyber-terminal-hud",
+        "clean-tech-glass"
+      ],
+      "usageNote": "拖着渐变尾迹的字母沿曲线穿梭，与图片快闪交替，让设计作品、品牌视觉和个人创作更有节奏地登场，适合制作作品集短片、品牌宣传或创作者介绍。上传想展示的图片，写下标题或品牌名，也可以补充片尾文字和喜欢的节奏。",
+      "originalPrompt": "用我上传的图片，为「DREAMINA」制作一条作品集宣传短片。让带有渐变拖影的字母沿曲线穿梭，与图片快闪交替，结尾展示「DREAMINA DESIGN」。",
+      "promptTemplate": "用我上传的图片，为「{{品牌名}}」制作渐变拖影动态字体短片。让带渐变尾迹的大字沿曲线穿梭，与「{{快闪画面}}」交替切出，结尾展示「{{片尾落版}}」。"
+    },
+    {
+      "id": 50,
+      "code": "#50",
+      "name": "萌宠贴纸日记",
+      "categories": [
+        "其他"
+      ],
+      "requiresAsset": true,
+      "defaultAspect": "9:16",
+      "defaultDurationSec": 10,
+      "creditsPro": 241,
+      "creditsStandard": 86,
+      "track": "hybrid",
+      "archetypeId": "A08",
+      "intents": [
+        "story",
+        "quote"
+      ],
+      "requiredAssets": [
+        "photo",
+        "multi_img"
+      ],
+      "energy": "mid",
+      "compatibleDNAs": [
+        "swiss-editorial-modern",
+        "editorial-riso-zine",
+        "warm-minimal-story"
+      ],
+      "usageNote": "宠物卖萌、发呆和玩耍的瞬间，配上可爱贴纸、表情与趣味字幕，就成了一本轻松的萌宠日记，适合分享日常、回顾生日或记录成长。上传宠物照片，写几句想夸它或吐槽它的话，也可以加上标题、安排照片顺序。",
+      "originalPrompt": "用小狗的照片做一个视频，标题叫「汪汪日记」，文案包括「今日份快乐」「？？？」「发量担当」和「震惊！！这发量合理吗？！」「绝绝子」。",
+      "promptTemplate": "用我上传的「{{主角照片}}」做一个贴纸手账日记视频，标题叫「{{标题}}」，穿插趣味弹幕贴纸文案「{{吐槽贴纸列表}}」。"
+    },
+    {
+      "id": 51,
+      "code": "#51",
+      "name": "纹理拓印",
+      "categories": [
+        "视觉特效"
+      ],
+      "requiresAsset": false,
+      "defaultAspect": "1:1",
+      "defaultDurationSec": 15,
+      "creditsPro": 181,
+      "creditsStandard": 32,
+      "track": "ai-gen",
+      "archetypeId": null,
+      "intents": [
+        "hook",
+        "showcase",
+        "story"
+      ],
+      "requiredAssets": [
+        "text_only"
+      ],
+      "energy": "low",
+      "compatibleDNAs": [
+        "editorial-riso-zine"
+      ],
+      "usageNote": "看色彩在水面晕开，交织成花叶或抽象纹样，再轻轻揭纸，留下一张水拓海报。流动的色纹与手工质感，适合植物主题、艺术展讯和节庆宣传。描述你想拓出的图案，写上标题、日期或署名，也可以搭配喜欢的主色与点缀色。",
+      "originalPrompt": "我想做一支春日梦境主题的水拓艺术短片，标题写「SPRING IN DREAMINA」，日期写「2027.04.09」，署名写「Motion Studio」。颜色「以墨色青绿为主，搭配珊瑚橙、奶黄，少量粉色点缀」。拉花的形状是「花苞和两片叶子」，最后揭纸得到一张完整的水拓海报。",
+      "promptTemplate": "做一支「{{主题}}」水拓纹理拓印短片，颜色「{{主色与点缀色}}」，水面拉花呈「{{图案形状}}」，最后揭纸定格为带标题「{{标题}}」和署名「{{署名}}」的海报。"
+    }
+  ]
+}

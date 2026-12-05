@@ -1,36 +1,21 @@
 {
   "skill_name": "afeng-video",
-  "version": "2.4.2",
-  "generated_at_utc": "2026-12-02T08:30:38Z",
-  "supersedes": "afeng-video-skill-v2.4.1.zip",
-  "summary": "在 v2.4.1 基础上并入 P0 全部 8 项 + P1-1 逐缝交接表 + P1-3 三层音效：删除骗检测写法、动作节奏与可读性人工审计、自查三问 + UNKNOWN、动效语法 6 条硬规则、角色一致性硬锁、真实素材优先与语义分段；口播钩子与封面标题 3 行验收（完整方法论归 afeng-growth）；全部口径统一为 1080p 等效像素 + 秒数。",
-  "changes": "并入 FredTalk / claude-remotion-skill / character-lock / 程风与质检类规则文本（P0 x8 + P1-1 + P1-3）；删除 motion-and-render.md §3.5 骗检测写法；新增 qc-and-repair.md §5.2.1 动作节奏与可读性审计、§5.3 自查三问；新增 motion-and-render.md §3.1 动效语法 M1-M6 与 §4 三层音效；新增 ai-girls-cast.md 角色锚定协议；新增 tutorial-storyboard-spec.md §1.5 语义分段与 §2.5 逐缝交接表；SKILL.md §7 补 P0-8 写作准则行；CHANGELOG_V2.md 追加 V2.4.2 节。",
-  "total_files": 125,
+  "version": "2.4.3",
+  "generated_at_utc": "2026-12-05T07:42:44Z",
+  "supersedes": "afeng-video-skill-v2.4.2",
+  "summary": "V2.4.3：取消新丑风默认锁定，升级 paper-desk-editorial 为暖纸拼贴手账风，融合 video-shotcraft 镜头配方与 lemo-opuscar 模块化 STYLE.md 体系并单仓内置 motion-studio（15 个纯文本文件）。",
+  "changes": "移除 scene-lint.mjs SOFT_ROUNDED_CARD_STYLE 限制并更新第 18 项单测；解耦 SKILL.md、README.md、afeng-profile.md、motion-and-render.md、timeline.mjs、timeline.template.json、teardown-report.template.md；新增 9 组确定性物理/样条/发牌原语、12 张镜头配方卡 shot-recipes.md、模块化 STYLE.md（含 paper-desk-editorial 与 sketchnote-handdrawn）及暖纸拼贴样板 HTML；单仓打包 bundled-skills/motion-studio/（15 文件）；重算全仓 sha256。",
+  "total_files": 140,
   "files": [
     {
       "path": ".gitignore",
-      "size_bytes": 410,
-      "sha256": "03b711fdb2ad4d651634ba7ee50e540628f258f6673ce741f2799afe0897427a"
+      "size_bytes": 532,
+      "sha256": "c412d89a243e32a54d3dfc971ce4df9581c599228949e286f4ceeb601a07d09f"
     },
     {
-      "path": "CHANGELOG_V2.md",
-      "size_bytes": 9374,
-      "sha256": "3a1e6bee3665fb02eec47e7dd26948be82bd51b9d49dbdba3d935f4da16bcec4"
-    },
-    {
-      "path": "MANIFEST.json",
-      "size_bytes": 21787,
-      "sha256": "e24c57f43f8bae5cb2231d7fdb53a73b6889118d66ee3c407fe05102093733fe"
-    },
-    {
-      "path": "README.md",
-      "size_bytes": 2279,
-      "sha256": "aab1210922b95e43f720a1933b2a2e6435af2e68992dedd961564f1f87bef0f6"
-    },
-    {
-      "path": "SKILL.md",
-      "size_bytes": 21697,
-      "sha256": "ac0e467d0e6b4e02e75efcf69420a70609f0eb813c9dd3a7d516c88267771a9c"
+      "path": "assets/afeng_greenscreen/p1_greenscreen_16x9.png",
+      "size_bytes": 241439,
+      "sha256": "a8fac006a1d00107e3eb2cdd0ef901dec5f243b53aba80e96304320462e2cdd9"
     },
     {
       "path": "assets/afeng_greenscreen/p14_greenscreen_16x9.png",
@@ -41,11 +26,6 @@
       "path": "assets/afeng_greenscreen/p18_greenscreen_16x9.png",
       "size_bytes": 244506,
       "sha256": "3d582f0aa60ace4b4934f15e0e0ffdc2e9e4d779ad413bd84da6d5f188f8d4d9"
-    },
-    {
-      "path": "assets/afeng_greenscreen/p1_greenscreen_16x9.png",
-      "size_bytes": 241439,
-      "sha256": "a8fac006a1d00107e3eb2cdd0ef901dec5f243b53aba80e96304320462e2cdd9"
     },
     {
       "path": "assets/afeng_greenscreen/p21_greenscreen_16x9.png",
@@ -61,6 +41,21 @@
       "path": "assets/afeng_library/ip-turnaround-01.jpg",
       "size_bytes": 84423,
       "sha256": "e14470ec11d10cec1d4cf2bcff227628f1eb31a13e6155695106754e71c7c8a8"
+    },
+    {
+      "path": "assets/afeng_library/p1_closed.png",
+      "size_bytes": 346114,
+      "sha256": "6fed44ec5c03813917753cc8af28a2fcc18f16fef0bfa2aaaf2fad36f1a94e05"
+    },
+    {
+      "path": "assets/afeng_library/p1_half.png",
+      "size_bytes": 336912,
+      "sha256": "880b92cea306c50bbda275eede1ac21f41a141ddbd73c919693e4ebcf6aaa9dd"
+    },
+    {
+      "path": "assets/afeng_library/p1_open.png",
+      "size_bytes": 336912,
+      "sha256": "880b92cea306c50bbda275eede1ac21f41a141ddbd73c919693e4ebcf6aaa9dd"
     },
     {
       "path": "assets/afeng_library/p10_closed.png",
@@ -138,19 +133,19 @@
       "sha256": "acf3eb1ecba5fa226a03ac239accacd90b6485797b83a55f7160accc7df92ad6"
     },
     {
-      "path": "assets/afeng_library/p1_closed.png",
-      "size_bytes": 346114,
-      "sha256": "6fed44ec5c03813917753cc8af28a2fcc18f16fef0bfa2aaaf2fad36f1a94e05"
+      "path": "assets/afeng_library/p2_closed.png",
+      "size_bytes": 345975,
+      "sha256": "b684d7b52c4358386af3fe0bc3bc4cc9da7d569349c1af3eec3c4076f626d318"
     },
     {
-      "path": "assets/afeng_library/p1_half.png",
-      "size_bytes": 336912,
-      "sha256": "880b92cea306c50bbda275eede1ac21f41a141ddbd73c919693e4ebcf6aaa9dd"
+      "path": "assets/afeng_library/p2_half.png",
+      "size_bytes": 359430,
+      "sha256": "ae9d15f0a4da02a495510ff3a8c358149450a7d8b5ef818ae1ec1ca208310931"
     },
     {
-      "path": "assets/afeng_library/p1_open.png",
-      "size_bytes": 336912,
-      "sha256": "880b92cea306c50bbda275eede1ac21f41a141ddbd73c919693e4ebcf6aaa9dd"
+      "path": "assets/afeng_library/p2_open.png",
+      "size_bytes": 353629,
+      "sha256": "23bada5e21c4ba1f21879a14d37b2d13a24406e04f02c5099c3819695c84ac93"
     },
     {
       "path": "assets/afeng_library/p21_closed.png",
@@ -166,21 +161,6 @@
       "path": "assets/afeng_library/p21_open.png",
       "size_bytes": 764457,
       "sha256": "943ddb204743cfa7f52ac47427e2368bedfb443a4cb30a7b9bd0ade398e458f3"
-    },
-    {
-      "path": "assets/afeng_library/p2_closed.png",
-      "size_bytes": 345975,
-      "sha256": "b684d7b52c4358386af3fe0bc3bc4cc9da7d569349c1af3eec3c4076f626d318"
-    },
-    {
-      "path": "assets/afeng_library/p2_half.png",
-      "size_bytes": 359430,
-      "sha256": "ae9d15f0a4da02a495510ff3a8c358149450a7d8b5ef818ae1ec1ca208310931"
-    },
-    {
-      "path": "assets/afeng_library/p2_open.png",
-      "size_bytes": 353629,
-      "sha256": "23bada5e21c4ba1f21879a14d37b2d13a24406e04f02c5099c3819695c84ac93"
     },
     {
       "path": "assets/afeng_library/p3_closed.png",
@@ -394,13 +374,13 @@
     },
     {
       "path": "assets/motion/motion-kit.cjs",
-      "size_bytes": 6927,
-      "sha256": "1ca282cf393162585944dd13a49e553a1986eb3f9d3fae0474824df62ffe1fd8"
+      "size_bytes": 7044,
+      "sha256": "34e7ee22f8b38bc80b129411b0abb6ec7221f14c8d1ce490d75a1c59f1ee2591"
     },
     {
       "path": "assets/motion/timing.cjs",
-      "size_bytes": 8336,
-      "sha256": "f3a779610115759808fa61f66430b297c62b118e5035ba10048c0a208f1927e1"
+      "size_bytes": 8500,
+      "sha256": "187431455bf1d2e280e12384ce7df6d8ae5c7760bceb695c1f8c6168c63cb8f2"
     },
     {
       "path": "assets/sfx/click_ui.wav",
@@ -459,8 +439,8 @@
     },
     {
       "path": "assets/stage-shell/stage-shell.js",
-      "size_bytes": 24489,
-      "sha256": "dbdab16f71679c0b8ac356716885ac8c8f028a818e7a154e143b6a0dc93550b7"
+      "size_bytes": 25030,
+      "sha256": "43695e19bb67aabf65d3e45469a5884506c10468595115d21bb455cc3e73b458"
     },
     {
       "path": "assets/templates/cover-horizontal.template.html",
@@ -489,53 +469,143 @@
     },
     {
       "path": "assets/templates/opening-sunburst-poseswap.template.html",
-      "size_bytes": 10183,
-      "sha256": "d063e61f0eecbe3a1723a787507dac03be9d457a7ba81c82722b98f8c0aa38e8"
+      "size_bytes": 10485,
+      "sha256": "4f68b166a5bc995f31955383ae6e5bbcb45ce75498f5fa8acd6d521b7d74c1c5"
     },
     {
       "path": "assets/templates/teardown-report.template.md",
-      "size_bytes": 3070,
-      "sha256": "a96bfff0020e6dd81a6d7b266fd6e0f0b4a8d1a10567b0ff3eb20f69fe7d761b"
+      "size_bytes": 3066,
+      "sha256": "aad9150ad17f474b634d8cbdf125685c2d0899be0370ef3af60dc2a446d5e55b"
     },
     {
       "path": "assets/templates/timeline.template.json",
-      "size_bytes": 1439,
-      "sha256": "579ea02762e8ca4a3d0d1a5b7451367292cf029adf7ccc2f77c609da8546d738"
+      "size_bytes": 1435,
+      "sha256": "c1f494329d92afda1169c3917c90265e3eaf2db902a4eac45c2398668e6b1185"
     },
     {
       "path": "assets/templates/v2-showcase.template.html",
-      "size_bytes": 33624,
-      "sha256": "f8ebf70366beeebd95d8fa5f8b0f88341ab349a8ecfd19aeedd0c03fbab9ff33"
+      "size_bytes": 34658,
+      "sha256": "697dc59ebbc87e18c68e7ea0242f7000f00254ef717c1a90a5c57adf0ee057ec"
+    },
+    {
+      "path": "bundled-skills/motion-studio/assets/catalog-51.json",
+      "size_bytes": 91906,
+      "sha256": "624d9f41f35b44fb6e7c66fe4974568788b9d9afaa150cce4ae9a6627250c9a6"
+    },
+    {
+      "path": "bundled-skills/motion-studio/assets/motion-archetypes.js",
+      "size_bytes": 36419,
+      "sha256": "92ca8a225f42ecccc588e7966b784b30a6bf1d57703885d792de3a608c85fdb9"
+    },
+    {
+      "path": "bundled-skills/motion-studio/assets/visual-textures.css",
+      "size_bytes": 12899,
+      "sha256": "119cc87414059a8173a46c94255198156988290a2f287b856e2388630a946f56"
+    },
+    {
+      "path": "bundled-skills/motion-studio/examples/paper-desk-editorial-demo.html",
+      "size_bytes": 39642,
+      "sha256": "a3db02c58123fbcb30be61f61c356b49cbfd295369e44de19f3d3131692a9d21"
+    },
+    {
+      "path": "bundled-skills/motion-studio/examples/showcase-preview.html",
+      "size_bytes": 28125,
+      "sha256": "906f86b4427ad5c61c7a96a77a3843f503b4a361582c5edb23e35fae4f4b1d1b"
+    },
+    {
+      "path": "bundled-skills/motion-studio/references/archetypes-12.md",
+      "size_bytes": 11989,
+      "sha256": "7c19a008feeb78cd6eb1a374d0f1c0a00bfb03a5c06a00b66ad1f3792e57102b"
+    },
+    {
+      "path": "bundled-skills/motion-studio/references/catalog-all-51.md",
+      "size_bytes": 68522,
+      "sha256": "089f7a6866674fb98f0615f88e4b31e88e8fd695d991a78bc8fa987b145611ac"
+    },
+    {
+      "path": "bundled-skills/motion-studio/references/shot-recipes.md",
+      "size_bytes": 11955,
+      "sha256": "976608121b7abc877cbf99541d92c9a8ebffc888ee1143ad857793ae40c5ea6a"
+    },
+    {
+      "path": "bundled-skills/motion-studio/references/textures-and-prompts.md",
+      "size_bytes": 5634,
+      "sha256": "09122e2008c0c2e0003ce99d9385cdc8e82fe3136415bb6d9fb9aa59ed287960"
+    },
+    {
+      "path": "bundled-skills/motion-studio/scripts/motion-archetypes.test.mjs",
+      "size_bytes": 12119,
+      "sha256": "5cc6fbdc3409001c199d845373aa99698c73ec3f6b3e05381e56dd956b260991"
+    },
+    {
+      "path": "bundled-skills/motion-studio/scripts/recommend-motion.mjs",
+      "size_bytes": 17094,
+      "sha256": "e2164382ff98195d1f1fb3807be12564269466ca9249b614701a0beb1bdac7dc"
+    },
+    {
+      "path": "bundled-skills/motion-studio/SKILL.md",
+      "size_bytes": 7998,
+      "sha256": "b7acd18957857433303a491a57d02d8cc285d77c8f9889a6462cc82d6bee8514"
+    },
+    {
+      "path": "bundled-skills/motion-studio/styles/_template/STYLE.md",
+      "size_bytes": 4262,
+      "sha256": "5c6e1c66e8714591d8cdfa203191134cdd5fa016d8f046e06b1c728dc119d7c6"
+    },
+    {
+      "path": "bundled-skills/motion-studio/styles/paper-desk-editorial/STYLE.md",
+      "size_bytes": 10201,
+      "sha256": "8134e719b850187348917e7d601e8e4469b714cacff8137825be7676bda9ea15"
+    },
+    {
+      "path": "bundled-skills/motion-studio/styles/sketchnote-handdrawn/STYLE.md",
+      "size_bytes": 5470,
+      "sha256": "bb159b87ff4597a76a11a28eb35cda0bae4cc3d5370134c70de56de5fe6d90e4"
+    },
+    {
+      "path": "CHANGELOG_V2.md",
+      "size_bytes": 11467,
+      "sha256": "00e0d4501865faabb133b7be991f976dcb2d89a417b664a39be0244ae149e3d8"
+    },
+    {
+      "path": "MANIFEST.json",
+      "size_bytes": 21787,
+      "sha256": "e24c57f43f8bae5cb2231d7fdb53a73b6889118d66ee3c407fe05102093733fe"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3252,
+      "sha256": "843ee698d33d88da407efe3978c5ffa06a48669c57cf2c0e460d787f3c25529b"
     },
     {
       "path": "references/afeng-profile.md",
-      "size_bytes": 13455,
-      "sha256": "33bde30a163c4c0d168f88ed48946144d79f4889143ffcf370db56b4668925c0"
+      "size_bytes": 14315,
+      "sha256": "44ef5db513f3d177c5f9fde3ea41232a82dc70cd6a9c1c0889aaaf86ff7eb0a2"
     },
     {
       "path": "references/ai-girls-cast.md",
-      "size_bytes": 4803,
-      "sha256": "57b011126fe24a9b9f75f68346466bd82070be70cfacc064003fc186fffc6935"
+      "size_bytes": 4842,
+      "sha256": "224e27653aef89a25f46f2c4cd75d02044197d732c3564f9939c06b1b6b13fdc"
     },
     {
       "path": "references/character-motion-spec.md",
-      "size_bytes": 3463,
-      "sha256": "a9f70056f36f765fdecd25ecf3b53f2b835aacb62cba63b15d3ae1c3a497e559"
+      "size_bytes": 3496,
+      "sha256": "ca257c65f4a23bc62153f4ba939e5e48082a75014240405db5d08535556ec025"
     },
     {
       "path": "references/greenscreen-i2v-prompts.md",
-      "size_bytes": 4568,
-      "sha256": "6544179716e921f1e07c826fc48ae71f6f9df55440b5a0d54daa2cc27356e4c6"
+      "size_bytes": 4612,
+      "sha256": "e29ed39d3925adbc0fddd9a68af41aebf1f3f987a67488f41926127e716f1937"
     },
     {
       "path": "references/motion-and-render.md",
-      "size_bytes": 20437,
-      "sha256": "1a8c9c84da70137ef2672ff332c072363bbdabc9ad5e806ba25dc31f144041b7"
+      "size_bytes": 20816,
+      "sha256": "15171c6c616f475929e951eb3ad8f64d4309e5d32aa418292ec0cf3fade99e9c"
     },
     {
       "path": "references/qc-and-repair.md",
-      "size_bytes": 14541,
-      "sha256": "ecf89ca6b092e2a28018099cda444b24075c8786c8fb059ac4c46922cf0a4fa3"
+      "size_bytes": 14674,
+      "sha256": "6249291bd9cf79ead4b693cd3992ac1ac01b9b278ab749a20549e631abb0539d"
     },
     {
       "path": "references/teardown-and-rewrite.md",
@@ -544,8 +614,8 @@
     },
     {
       "path": "references/tutorial-storyboard-spec.md",
-      "size_bytes": 5387,
-      "sha256": "97cc59bb0b52c2f9014d5ba032eed06f2043271e4828ef3387347c76417d5fcb"
+      "size_bytes": 5429,
+      "sha256": "d193165df820fd7ff5deabe7e287964f76e08243d92ca21cf88f36802748c361"
     },
     {
       "path": "scripts/asset-fetch.mjs",
@@ -559,18 +629,18 @@
     },
     {
       "path": "scripts/greenscreen-to-seq.py",
-      "size_bytes": 2764,
-      "sha256": "d9019ea4e79263656a468565e0ccc7ebf8c9cb4f729d17cd66cd6740867ce42c"
+      "size_bytes": 2828,
+      "sha256": "513d6133353171a1c5800f4368e7cd85610bdc85af5bb8279705e1ef0b46d2bf"
     },
     {
       "path": "scripts/mouth-probe.mjs",
-      "size_bytes": 15737,
-      "sha256": "7d8e88ce7e814d6473bc9256b2e2af3813f77045f185178f6fbc64af84de16fb"
+      "size_bytes": 16030,
+      "sha256": "1adf4d57201da1427d08f2629cd7f97428b30f67448c3f270d1420dcd1127eeb"
     },
     {
       "path": "scripts/package-delivery.mjs",
-      "size_bytes": 7949,
-      "sha256": "d2335782479f20d3a38ca22710e5b9ff90d9bf91bb3ca07f1770c32c6c1c68ac"
+      "size_bytes": 8124,
+      "sha256": "d73347aa8a86db045fad4076b7f5b48e2142fa1dfb747b987224f4abab407466"
     },
     {
       "path": "scripts/preflight.mjs",
@@ -589,18 +659,18 @@
     },
     {
       "path": "scripts/scene-lint.mjs",
-      "size_bytes": 19978,
-      "sha256": "03ea266351a7472bb50336bb755be7d00bd9768f62a1e7b072ff81381b8d8490"
+      "size_bytes": 19777,
+      "sha256": "f4478ec4c7ec10c3931ff3c5316cb60f993e03c6f749070eedabff3c7e687136"
     },
     {
       "path": "scripts/sfx-check.mjs",
-      "size_bytes": 12577,
-      "sha256": "22a0240534b8f5ba62cdfd638f1a01136405a2986ffc5cd4408158227683c6c8"
+      "size_bytes": 12810,
+      "sha256": "7bdb6656f7a20289870c8801847127504fbcf8e0abc99a3a348b53f9328cbc6e"
     },
     {
       "path": "scripts/stillness.mjs",
-      "size_bytes": 28201,
-      "sha256": "1a8b6f76f0bdf8906503b2995aeaf2b892fa6d1c7f7ed1cd2f9ad6f059eb15a7"
+      "size_bytes": 28587,
+      "sha256": "3f4a0545c3a168ce2971b039e99044b6b4bf74612cab970e60dd55a397517a73"
     },
     {
       "path": "scripts/subtitle-burn.mjs",
@@ -609,8 +679,8 @@
     },
     {
       "path": "scripts/subtitle-diff.mjs",
-      "size_bytes": 9970,
-      "sha256": "d44f7023f7fa67c03fd680c60c819bafa2173533ba07485af785c6d4d41a3e13"
+      "size_bytes": 10191,
+      "sha256": "a6d3b400ed9f1b4b1b62540f7a998bacf3e733bcb62da0548358cc587cbb212b"
     },
     {
       "path": "scripts/teardown-prep.mjs",
@@ -619,18 +689,23 @@
     },
     {
       "path": "scripts/tests/afeng-video.test.mjs",
-      "size_bytes": 51632,
-      "sha256": "1337fe444a6058663d347bfeda4af882cc710bab259e382ddf0056e494430788"
+      "size_bytes": 52726,
+      "sha256": "781c657888cef744d7858d9a071222e9c71a74d6ad81d6784840b5929740af33"
     },
     {
       "path": "scripts/timeline.mjs",
-      "size_bytes": 21384,
-      "sha256": "fbf909997f46aa176184f84b7b7f687e7a65344cced8e313ee8184fb9c328e17"
+      "size_bytes": 21380,
+      "sha256": "ab4ef78a18d9ad202f26c4b3fdbcb5bccecdf389fae41e5dec44d57dbc9b7d5c"
     },
     {
       "path": "scripts/tts-voice.mjs",
       "size_bytes": 35292,
       "sha256": "60f316334a5738060868d6f4a55feecdc6714ebc82ff34c566529134b2b8cd45"
+    },
+    {
+      "path": "SKILL.md",
+      "size_bytes": 22040,
+      "sha256": "98ba9e590e34d331b72976eff7df2cee85d682d28fb03d1d0072d9ecf7b26e2a"
     }
   ]
 }

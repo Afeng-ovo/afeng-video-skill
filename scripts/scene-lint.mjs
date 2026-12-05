@@ -249,20 +249,7 @@ export function lintSceneHtml(html, {file = 'scene.html', baseDir = null} = {}) 
     }
   }
 
-  // V2 Rule 2: Warn against soft large border-radius (14px-32px) on cards/panels diluting 0px Neobrutalism
-  for (const rm of styleBlocks.matchAll(/([^{}]+)\{([^}]+)\}/g)) {
-    const sel = rm[1].trim();
-    if (!/(?:card|panel|box|wall|bin|banner|stamp|win|post|note|bar|pill)/i.test(sel)) continue;
-    const br = rm[2].match(/\bborder-radius\s*:\s*(\d+(?:\.\d+)?)\s*px/i);
-    if (br && Number(br[1]) >= 14 && Number(br[1]) <= 32) {
-      warnings.push({
-        code: 'SOFT_ROUNDED_CARD_STYLE',
-        file,
-        message: `样式选择器 "${sel}" 使用了圆角 border-radius: ${br[1]}px，易稀释「一只阿风」0px 锐利新粗野主义波普锋芒；主卡片/印章/框体请保持 0px 直角。`,
-      });
-      break;
-    }
-  }
+  // V2 Rule 2 (v2.4.3): Visual style is decoupled from Neo-Brutalism; rounded cards / liquid glass are allowed.
 
 
   // V2 Rule 3: Warn against crude solid-color rectangle blink bars covering anime hair/bangs

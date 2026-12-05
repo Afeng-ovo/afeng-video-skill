@@ -56,13 +56,13 @@
   - 核心文字必须锁死在**抖音安全区**（竖版顶部 `45%–55%`、横版左上/中上安全区，躲开底端播控/头像区），大字紧扣**整期视频总命题**（8–14 字高对比主副标题，禁止误把某一小节的局部痛点当成全片总标题），并让**阿风平直死鱼眼个人 IP 融入剧情/场景冲突**（如被 Rules 便签和账单埋住、拍桌对峙、敲槌喊停）：
     1. **方案 A（AI 故事底图 + HTML 确定性超大字）**：先以 `ip-turnaround-01.jpg` 生无字 `3:4` / `4:3` 戏剧场景插画底图（顶部留干净深色暗区），再用 HTML + `render-cdp.mjs` 叠加 **占满画幅宽度（`148–168px` 粗黑描边硬投影，黄白高饱和撞色）** 的超醒目大字；
     2. **方案 C（AI 一步直出故事海报）**：同风格由 `image-generator` 直接一体化出字与画面，并用 `read_file` 逐字核查零错别字/零圆眼后定稿（配套生成 `1600×1200` 横版与 `1080×1440` 竖版）。
-    - **每次新做封面默认同时出 A 与 C 两版给用户二选一确认**；若仍需纯 Neobrutalism 无 AI 底图版式，再回退 [横版封面模板](../assets/templates/cover-horizontal.template.html) / [竖版封面模板](../assets/templates/cover-vertical.template.html)。
+    - **每次新做封面默认同时出 A 与 C 两版给用户二选一确认**；若需纯代码排版封面，可配合 [横版封面模板](../assets/templates/cover-horizontal.template.html) / [竖版封面模板](../assets/templates/cover-vertical.template.html) 或当前视频所选视觉母基自由排版。
 
-## 2. Neobrutalism 招牌视觉体系（默认锁定）
+## 2. 视觉体系（风格解耦，按选题自选，不再锁定新丑风）
 
-品牌默认视觉锚定 **Signature Neobrutalism**：warm cream 暖奶油圆点网格渐变背景（`#FFFDF5 -> #FFF2C2` / `36px` 点阵）、`4–5px solid #111111` 粗黑实线边框、零模糊硬边缘 `#111111` 偏移投影、高饱和明黄 `#FFDB58` 与警示红 `#FF5C5C` 强调色，与赛璐珞扁平线条阿风形象强协同：
-- **配色与卡片令牌**：默认引入 [neobrutalism-tokens.css](../assets/brand/neobrutalism-tokens.css) 与 [stage-shell.css](../assets/stage-shell/stage-shell.css)；
-- **拒绝顶栏 4 格 PPT 进度条**：小剧场/辩论段落取消臃肿的顶部 4 格 PPT 导航条，改用紧凑角落 `.nb-badge` 标签与大字号 `.afeng-kw-stamp`；
+自 **V2.4.3** 起，**正式取消 Neobrutalism（新丑风 / `0px` 粗黑框硬投影）默认锁定**（[neobrutalism-tokens.css](../assets/brand/neobrutalism-tokens.css) 仅作历史兼容保留）。当前**首选视觉锚点为 `motion-studio` 的 `paper-desk-editorial`（暖纸拼贴手账·品牌点睛风）**：`100%` 全幅暖奶油 `48px` 网格纸台（`#FBF6EE`，无大人物站桩，仅左下角极简声波胶囊 `.ms-pde-voice-pill`）、`22px` 大圆角粗墨边偏置阴影拼贴白卡（`#FFFFFF` / `#1E1D1B`）、杏橙/粉/青绿多色斜贴胶囊、手绘赤橙圈选与黄便签、以及居中深炭色高对比高亮字幕条（`#F6B88A` 关键词高亮），兼容 `16:9` 与 `4:3` 且一变量切换品牌主题色（默认 `#E0763E`）；完整规范见 [paper-desk-editorial/STYLE.md](../bundled-skills/motion-studio/styles/paper-desk-editorial/STYLE.md) 与高频镜头配方卡 [shot-recipes.md](../bundled-skills/motion-studio/references/shot-recipes.md)。也可按题材调用 `motion-studio --dna auto` 或内置 `sketchnote-handdrawn` 等现代母基，仅守住以下跨风格通用底线：
+- **舞台与基础引擎**：确定性渲染可继续复用 [stage-shell.css](../assets/stage-shell/stage-shell.css) / `stage-shell.js`（及 `motion-studio` 原语库），禁止依赖 CSS `transition` / `@keyframes`；
+- **拒绝顶栏 4 格 PPT 进度条**：小剧场/辩论段落取消臃肿的顶部 4 格 PPT 导航条，改用紧凑角落徽标与焦点大字；
 - **真实品牌图标与高清截图**：提及软件、模型或产品时必须用 `scripts/asset-fetch.mjs` 抓取官方图标或实机图；真实截图展示宽度必须 **≥ 920px** 且 `object-fit: contain` 不裁字。
 
 ## 3. 本机工具路径与混合边界

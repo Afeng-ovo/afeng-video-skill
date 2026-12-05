@@ -61,3 +61,10 @@
 - **P1-1 逐缝交接表与接缝 `±0.5s` 抽帧**（`references/tutorial-storyboard-spec.md` §2.5、`references/qc-and-repair.md` §5.1）：同章禁淡入淡出/PPT 擦除，分镜必填逐缝交接表，Gate 2 核查接缝前后 `±0.5s`。
 - **P1-3 三层音效 + 提前落点 + 全片限量**（`references/motion-and-render.md` §4、`references/qc-and-repair.md` §5.2）：明确音乐床/转场冲击/触感细节三层；入场音效比视觉落点提前 `0.01s–0.02s`（快切重击 `0.07s–0.10s`）；`ding_ok` 与聚集/滚动类高辨识 SFX 全片各限 `1–2` 处。
 - **钩子与封面验收边界**（`SKILL.md` Gate 0/1 & V2.1 §5、`references/qc-and-repair.md` §2.5）：`afeng-video` 仅保留口播钩子 3 行验收与封面标题 3 行验收，完整创作方法论归 `afeng-growth`。
+
+## V2.4.3（视觉风格解耦：正式取消新丑风默认锁定，联动 `motion-studio`）
+- **解除 `SOFT_ROUNDED_CARD_STYLE` 静态拦截**（`scripts/scene-lint.mjs`、`scripts/tests/afeng-video.test.mjs`）：不再对 `border-radius: 14px–32px` 的卡片/面板发出“稀释新粗野主义”警告，允许液态玻璃、圆角现代卡片与极简排版。
+- **解耦文档与默认配置**（`SKILL.md`、`README.md`、`references/afeng-profile.md`、`references/motion-and-render.md`、`scripts/timeline.mjs`、`assets/templates/timeline.template.json`、`assets/templates/teardown-report.template.md`）：默认 `profile` 改为 `afeng-v2-flexible`，不再锁定 `0px` 粗黑框硬投影；支持按选题自由选择现代风格或联动 `motion-studio` `--dna auto`，同时保留 `assets/brand/neobrutalism-tokens.css` 与历史模板向后兼容。
+- **新增并升级专属风格 `paper-desk-editorial`（暖纸拼贴手账·品牌点睛）**：融合暖奶油 `48px` 网格底（`#FBF6EE`）、圆角 `22px` 粗墨边偏置阴影拼贴白卡、杏/粉/青多色斜贴胶囊、左下角极简声波胶囊（`voiceWaveBars`）与高对比深炭色高亮字幕条，默认品牌主色 `#E0763E` 一变量可换。
+- **吸收 `video-shotcraft` 与 `lemo-opuscar` 架构精华（零 Remotion/二进制膨胀）**：在 `motion-archetypes.js` 新增 9 组纯确定性物理/样条/发牌原语（`velocityAt`、`lagged`、`dampedSettle`、`handheld`、`docParkAndDeal`、`mulberry`、`monotone`、`track`、`envelope`）；沉淀 12 张高频镜头配方卡（`references/shot-recipes.md`）与 11 段式模块化 `STYLE.md` 风格系统（含 `paper-desk-editorial` 与 `sketchnote-handdrawn`）。
+- **单仓打包联动 Skill `bundled-skills/motion-studio/`**：完整内置 `motion-studio` 15 个纯文本代码/文档/风格/样板文件（含 `showcase-preview.html` 与 `paper-desk-editorial-demo.html`），支持新机器 clone 后一键同步双 Skill，不提交大体积 MP4/WAV 产物。

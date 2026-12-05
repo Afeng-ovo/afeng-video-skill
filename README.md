@@ -1,6 +1,6 @@
 # afeng-video（「一只阿风」视频与程序化 MG 工作流 Skill）
 
-跨电脑可移植的「一只阿风」单人 AI 视频自动化工作流：支持 **口播起稿 → 火山引擎豆包 TTS 2.0 配音 + Faster-Whisper 词级对齐 → Edge CDP 确定性渲染（Neobrutalism + 死鱼眼多姿态立绘）→ 客观静止门禁 → 中文语义分词字幕压制 → 故事感双封面与抖音打包**。
+跨电脑可移植的「一只阿风」单人 AI 视频自动化工作流：支持 **口播起稿 → 火山引擎豆包 TTS 2.0 配音 + Faster-Whisper 词级对齐 → Edge CDP 确定性渲染（多风格解耦，可联动 `motion-studio` + 死鱼眼多姿态立绘）→ 客观静止门禁 → 中文语义分词字幕压制 → 故事感双封面与抖音打包**。
 
 ---
 
@@ -12,6 +12,17 @@
 git clone <你的仓库URL> "$HOME/.gemini/config/skills/afeng-video"
 ```
 > 以后任一电脑改进过 Skill 并 `git push` 后，另一台电脑进入该目录执行 `git pull` 即可同步最新版本。
+
+#### 同步联动动效 Skill（`motion-studio`）
+本仓库已在 `bundled-skills/motion-studio/` 内置配套动效库，新机器 `clone` / `pull` 后同步到同级全局 Skill 目录即可双 Skill 联动：
+- **Windows PowerShell**：
+  ```powershell
+  Copy-Item -Recurse -Force "$HOME\.gemini\config\skills\afeng-video\bundled-skills\motion-studio" "$HOME\.gemini\config\skills\motion-studio"
+  ```
+- **macOS / Linux**：
+  ```bash
+  cp -R "$HOME/.gemini/config/skills/afeng-video/bundled-skills/motion-studio" "$HOME/.gemini/config/skills/motion-studio"
+  ```
 
 ### 2. 安装本机基础依赖
 - **Node.js**（`>= 20`，用于全部自动化脚本与 `Intl.Segmenter` 中文分词）
@@ -43,8 +54,9 @@ node --test scripts/tests/afeng-video.test.mjs
 ## 目录说明
 
 - `SKILL.md`：3-Gate 主工作流与 CLI 速查
+- `bundled-skills/motion-studio/`：同仓打包的联动动效 Skill（15 个纯文本核心文件：51 套即梦动效目录、12 组确定性 JS 原语与物理/样条引擎、12 张高频电影感镜头配方卡、11 段式模块化 `STYLE.md` 风格库、暖纸拼贴 `paper-desk-editorial` 套件与双 HTML 样板）
 - `references/`：阿风 IP 规范、动效渲染协议、质检与返修手册
 - `assets/afeng_library/`：阿风主参考图（`ip-turnaround-01.jpg`）、`p1–p21` 三态口型透明立绘、`pose-rig.json` 面部锚点表
-- `assets/stage-shell/`：确定性动画引擎 `stage-shell.js` 与 Neobrutalism 舞台样式
+- `assets/stage-shell/`：确定性动画引擎 `stage-shell.js` 与舞台布局样式（历史 `neobrutalism-tokens.css` 仅作兼容保留）
 - `assets/sfx/`：UI 动效音与 Lo-fi BGM
 - `scripts/`：配音、抠图三嘴型生成、分镜门禁、Edge CDP 渲染、QC、字幕压制与打包脚本

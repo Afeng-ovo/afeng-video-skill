@@ -1,0 +1,555 @@
+/* Motion Studio Visual Textures (Style-Agnostic, Deterministic, Zero Network Deps, Zero CSS Animations) */
+
+.ms-stage-1080 {
+  --ms-bg: #FAFAFA;
+  --ms-surface: #FFFFFF;
+  --ms-ink: #111827;
+  --ms-muted: #475569;
+  --ms-accent: #2563EB;
+  --ms-border: rgba(15, 23, 42, 0.12);
+  --ms-radius: 14px;
+  --ms-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.ms-stage-1080 *,
+.ms-stage-1080 *::before,
+.ms-stage-1080 *::after {
+  box-sizing: border-box;
+}
+
+/* Modern Editorial & Minimal Cards (Replaces rigid styles) */
+.ms-editorial-card {
+  background: var(--ms-surface);
+  color: var(--ms-ink);
+  border: 1.5px solid var(--ms-border);
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.ms-clean-card {
+  background: #FFFFFF;
+  color: #1C1917;
+  border: 1px solid rgba(28, 25, 23, 0.09);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(28, 25, 23, 0.07), 0 1px 4px rgba(28, 25, 23, 0.04);
+}
+
+/* 1. Riso Print & Halftone Textures (A07) */
+.ms-riso-paper {
+  background-color: #F5EFE4;
+  background-image:
+    radial-gradient(rgba(24, 24, 27, 0.06) 1px, transparent 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 22px 22px, 180px 180px;
+}
+
+.ms-riso-halftone {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.11) 1.6px, transparent 1.6px);
+  background-size: 12px 12px;
+}
+
+.ms-riso-ink-c {
+  color: #0EA5E9;
+  mix-blend-mode: multiply;
+}
+
+.ms-riso-ink-m {
+  color: #EC4899;
+  mix-blend-mode: multiply;
+}
+
+.ms-riso-ink-y {
+  color: #F59E0B;
+  mix-blend-mode: multiply;
+}
+
+/* 2. Notebook Paper & Highlighter (A02) */
+.ms-notebook-bg {
+  background-color: #FDFCF8;
+  background-image:
+    linear-gradient(90deg, transparent 138px, rgba(239, 68, 68, 0.28) 138px, rgba(239, 68, 68, 0.28) 141px, transparent 141px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 74px, rgba(59, 130, 246, 0.14) 74px, rgba(59, 130, 246, 0.14) 76px);
+}
+
+.ms-highlighter {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+
+.ms-highlighter-bar {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 4px;
+  height: 50%;
+  background: rgba(253, 224, 71, 0.72);
+  border-radius: 6px;
+  z-index: -1;
+  transform-origin: left center;
+}
+
+.ms-word-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 18px 38px;
+  font-weight: 800;
+  border: 1.5px solid rgba(15, 23, 42, 0.10);
+  border-radius: 14px;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+/* 3. Torn Collage & Film Leak (A08) */
+.ms-torn-card {
+  position: relative;
+  background: #FAF8F5;
+  filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.16));
+  clip-path: polygon(
+    0% 2%, 6% 0%, 13% 3%, 22% 0%, 31% 2%, 44% 0%, 56% 3%, 68% 0%, 79% 2%, 91% 0%, 100% 2%,
+    99% 18%, 100% 37%, 98% 58%, 100% 81%, 99% 98%,
+    90% 100%, 78% 97%, 65% 100%, 51% 98%, 38% 100%, 24% 97%, 11% 100%, 1% 98%,
+    0% 80%, 2% 62%, 0% 42%, 1% 20%
+  );
+}
+
+.ms-film-leak {
+  background: radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.32), rgba(236, 72, 153, 0.15) 42%, transparent 72%);
+  pointer-events: none;
+}
+
+/* 4. Liquid Glass (A05) */
+.ms-liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.80), rgba(241, 245, 249, 0.58));
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 24px 56px rgba(15, 23, 42, 0.13),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+}
+
+.ms-liquid-glass-dark {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(30, 41, 59, 0.66));
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1.5px solid rgba(148, 163, 184, 0.30);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.42);
+  border-radius: 22px;
+}
+
+.ms-glass-orb {
+  border-radius: 9999px;
+  filter: blur(52px);
+  opacity: 0.72;
+}
+
+/* 5. Split-Flap Mechanical Board (A01) */
+.ms-split-flap-card {
+  position: relative;
+  perspective: 1100px;
+  background: linear-gradient(180deg, #272932 0%, #181A20 100%);
+  color: #F8FAFC;
+  border: 1.5px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 44px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ms-flap-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, #262830 0%, #1B1D24 100%);
+}
+
+.ms-flap-top {
+  top: 0;
+  border-radius: 14px 14px 0 0;
+  transform-origin: center bottom;
+  border-bottom: 2px solid #090A0E;
+}
+
+.ms-flap-bottom {
+  bottom: 0;
+  border-radius: 0 0 14px 14px;
+  transform-origin: center top;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 6. Pixel & Terminal CRT / Sci-Fi HUD (A10 / A11) */
+.ms-pixel-panel {
+  background: #1A1C2C;
+  color: #F4F4F4;
+  border: 4px solid #3B4261;
+  box-shadow: 0 16px 36px rgba(9, 10, 20, 0.45);
+  border-radius: 2px;
+  image-rendering: pixelated;
+}
+
+.ms-pixel-meter {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: #0F111A;
+  border: 3px solid #E2E8F0;
+}
+
+.ms-terminal-crt {
+  background-color: #0B0F14;
+  color: #22FF88;
+  font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(34, 255, 136, 0.05) 0px,
+    rgba(34, 255, 136, 0.05) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.ms-hud-frame {
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  border-radius: 8px;
+  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.14), 0 0 24px rgba(56, 189, 248, 0.18);
+  background: rgba(11, 15, 20, 0.74);
+}
+
+/* 7. Paper Desk Editorial — Warm Cream Grid Collage Signature Theme (paper-desk-editorial) */
+.ms-pde-stage {
+  --pde-accent: #E0763E;
+  --pde-accent-soft: rgba(224, 118, 62, 0.20);
+  --pde-bg: #FBF6EE;
+  --pde-grid: rgba(218, 203, 184, 0.42);
+  --pde-surface: #FFFFFF;
+  --pde-ink: #1E1D1B;
+  --pde-muted: #6E6963;
+  --pde-border: #1E1D1B;
+  --pde-peach: #F6B88A;
+  --pde-pink: #F29EB0;
+  --pde-teal: #2E7A7F;
+  --pde-slate: #44464A;
+  --pde-butter: #F4DF8F;
+  --pde-mint: #EBF2EC;
+  --pde-dark: #2C2927;
+  background-color: var(--pde-bg);
+  background-image:
+    linear-gradient(to right, var(--pde-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pde-grid) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, #FDF9F2 0%, #FBF5EC 68%, #F3E9DC 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  color: var(--pde-ink);
+}
+
+.ms-pde-display-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ms-pde-letter {
+  display: inline-block;
+  color: var(--pde-accent);
+  -webkit-text-stroke: 2.2px #1E1D1B;
+  text-shadow: 2px 3px 0 #1E1D1B;
+}
+
+.ms-pde-letter.is-pink {
+  color: var(--pde-pink);
+}
+
+.ms-pde-letter.is-peach {
+  color: var(--pde-peach);
+}
+
+.ms-pde-repo-bar {
+  background: #FFFFFF;
+  border: 2.5px solid var(--pde-border);
+  border-radius: 20px;
+  box-shadow: 6px 7px 0 rgba(30, 29, 27, 0.88);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ms-pde-split-badge {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(30, 29, 27, 0.22), 3px 4px 0 rgba(30, 29, 27, 0.78);
+  overflow: hidden;
+  font-weight: 800;
+  color: #FFFDF9;
+}
+
+.ms-pde-split-left {
+  background: var(--pde-slate);
+  padding: 8px 18px;
+}
+
+.ms-pde-split-right {
+  background: var(--pde-teal);
+  padding: 8px 20px;
+}
+
+.ms-pde-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 38px;
+  border-radius: 34px;
+  background: var(--pde-peach);
+  color: #1E1D1B;
+  border: 3px solid #1E1D1B;
+  outline: 4px solid #FFFFFF;
+  box-shadow: 0 14px 28px rgba(30, 29, 27, 0.20), 6px 7px 0 rgba(30, 29, 27, 0.85);
+  font-weight: 900;
+}
+
+.ms-pde-dark-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  border-radius: 14px;
+  background: var(--pde-dark);
+  color: #FFFDF9;
+  font-weight: 800;
+}
+
+.ms-pde-collage-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pde-border);
+  border-radius: 22px;
+  box-shadow: 6px 7px 0 rgba(30, 29, 27, 0.88);
+}
+
+.ms-pde-sticker-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: var(--pde-pink);
+  color: #1E1D1B;
+  border: 2.5px solid var(--pde-border);
+  box-shadow: 3px 4px 0 rgba(30, 29, 27, 0.85);
+  font-weight: 800;
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+.ms-pde-sticker-tag.is-peach {
+  background: var(--pde-peach);
+}
+
+.ms-pde-sticker-tag.is-coral {
+  background: #F4A982;
+}
+
+.ms-pde-sticker-tag.is-mint {
+  background: var(--pde-mint);
+}
+
+.ms-pde-sticker-tag.is-white {
+  background: #FFFFFF;
+}
+
+.ms-pde-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: var(--pde-accent);
+  color: #FFFFFF;
+  font-weight: 800;
+  border: 2.5px solid var(--pde-border);
+  border-radius: 14px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 5px 0 rgba(30, 29, 27, 0.85);
+}
+
+.ms-pde-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.ms-pde-step {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #44464A;
+  border: 2px solid var(--pde-border);
+  font-size: 23px;
+  font-weight: 800;
+  box-shadow: 3px 4px 0 rgba(30, 29, 27, 0.78);
+  white-space: nowrap;
+}
+
+.ms-pde-step.is-active {
+  background: var(--pde-accent);
+  color: #FFFFFF;
+  border-color: var(--pde-border);
+  box-shadow: 4px 5px 0 rgba(30, 29, 27, 0.90);
+}
+
+.ms-pde-step-line {
+  width: 56px;
+  height: 3px;
+  background: rgba(30, 29, 27, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-pde-window {
+  background: #FFFFFF;
+  border: 2.5px solid var(--pde-border);
+  border-radius: 22px;
+  box-shadow: 7px 8px 0 rgba(30, 29, 27, 0.88);
+  overflow: hidden;
+}
+
+.ms-pde-win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  background: #FBF7F0;
+  border-bottom: 2px solid #E8DFD1;
+}
+
+.ms-pde-win-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #D4C8B8;
+  margin-right: 7px;
+}
+
+.ms-pde-skeleton {
+  height: 14px;
+  border-radius: 7px;
+  background: #EAE2D6;
+}
+
+.ms-pde-sticky {
+  background: var(--pde-butter);
+  color: #2B2410;
+  padding: 16px 26px;
+  font-weight: 800;
+  border: 2px solid var(--pde-border);
+  border-radius: 10px;
+  box-shadow: 5px 6px 0 rgba(30, 29, 27, 0.85);
+}
+
+.ms-pde-gauge {
+  height: 24px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pde-border);
+  overflow: hidden;
+}
+
+.ms-pde-gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pde-accent);
+}
+
+.ms-pde-voice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96);
+  border: 2px solid var(--pde-border);
+  box-shadow: 4px 5px 0 rgba(30, 29, 27, 0.85);
+}
+
+.ms-pde-voice-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--pde-accent);
+  color: #FFFDF9;
+  font-size: 21px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--pde-border);
+}
+
+.ms-pde-voice-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+}
+
+.ms-pde-voice-bar {
+  width: 4px;
+  border-radius: 999px;
+  background: #2C2927;
+}
+
+.ms-pde-watermark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 900;
+  color: #2C2927;
+}
+
+.ms-pde-watermark-tag {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--pde-accent);
+  color: #FFFDF9;
+  font-size: 18px;
+  font-weight: 800;
+  transform: rotate(-3deg);
+  border: 2px solid var(--pde-border);
+}
+
+.ms-pde-subtitle {
+  display: inline-block;
+  padding: 12px 34px;
+  border-radius: 14px;
+  background: rgba(44, 41, 39, 0.94);
+  color: #FFFDF9;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 26px rgba(30, 29, 27, 0.24);
+}
+
+.ms-pde-sub-hl {
+  color: var(--pde-peach);
+  font-weight: 800;
+}
+

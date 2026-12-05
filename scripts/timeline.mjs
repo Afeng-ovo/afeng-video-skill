@@ -377,7 +377,7 @@ export async function initTimeline({project, name, script}) {
   const base = {
     schemaVersion: 1,
     projectName: name || path.basename(root),
-    profile: 'afeng-neobrutalism-v1',
+    profile: 'afeng-v2-flexible',
     createdAt: new Date().toISOString(),
     output: {width: 1920, height: 1080, fps: 30},
     voice: {

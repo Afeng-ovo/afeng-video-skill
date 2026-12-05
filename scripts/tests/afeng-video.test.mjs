@@ -785,7 +785,7 @@ test('17. Volcano TTS parser/casting, visual heartbeat lint, and post-TTS durati
 });
 
 
-test('18. V2 style lint catches STATIC_STANDING_NPC & SOFT_ROUNDED_CARD_STYLE, and v2-showcase.template.html has valid relative assets', async () => {
+test('18. V2 style lint catches STATIC_STANDING_NPC, permits rounded/glass cards (v2.4.3), and v2-showcase.template.html has valid relative assets', async () => {
   const {lintSceneHtml} = await import('../scene-lint.mjs');
 
   const badV2Html = `<!doctype html><html><head><style>
@@ -799,7 +799,7 @@ test('18. V2 style lint catches STATIC_STANDING_NPC & SOFT_ROUNDED_CARD_STYLE, a
     </script></body></html>`;
   const rBad = lintSceneHtml(badV2Html, {file: 'bad_v2.html'});
   assert.ok(rBad.warnings.some(w => w.code === 'STATIC_STANDING_NPC'), 'Expected STATIC_STANDING_NPC warning');
-  assert.ok(rBad.warnings.some(w => w.code === 'SOFT_ROUNDED_CARD_STYLE'), 'Expected SOFT_ROUNDED_CARD_STYLE warning');
+  assert.equal(rBad.warnings.some(w => w.code === 'SOFT_ROUNDED_CARD_STYLE'), false, 'Rounded/glass cards must be permitted after v2.4.3 style decoupling');
 
   const tplDir = path.resolve(SCRIPTS_DIR, '..', 'assets', 'templates');
   const tplPath = path.join(tplDir, 'v2-showcase.template.html');
