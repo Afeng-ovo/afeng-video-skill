@@ -1,0 +1,10 @@
+@font-face{font-family:N;src:local("Noto Sans SC"),local("NotoSansSC-Regular"),local("Noto Sans CJK SC"),local("PingFang SC"),local("PingFangSC-Regular"),local("Microsoft YaHei");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1440px;position:relative;overflow:hidden;font-family:N,sans-serif;font-variant-numeric:tabular-nums;color:#1d1c1a}
+.a{position:absolute;display:block}
+/* 白条：画面铺到 y 1083，下面这条写名字、名次、数字 */
+.strip{position:absolute;left:0;top:1083px;width:1920px;height:357px;background:#fff}
+/* 纸卡：纸面 + 一实一虚两层影子，影子朝右下 */
+.card{position:absolute;background:#f7f4ec url(paper.jpg) 0 0/1039px 762px;border-radius:10px;box-shadow:2px 4px 5px rgba(40,34,24,.28),18px 28px 46px rgba(40,34,24,.30)}
+.pill{display:inline-block;padding:4px 18px 6px;border-radius:12px;font-weight:700;white-space:nowrap}
+.nw{white-space:nowrap}

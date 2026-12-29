@@ -1,0 +1,6 @@
+{
+  "name": "video-animation-skill",
+  "private": true,
+  "description": "video-animation 技能出片要用的小工具",
+  "dependencies": { "puppeteer-core": "^25.0.0" }
+}

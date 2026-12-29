@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=kit.css><div id=r></div><script src=kit.js></script><script>
+// 最小样例：一张纸卡落下来。放到 动画/<你那段>/ 里用时，上面两处改成 ../kit/kit.css 和 ../kit/kit.js。人头圈和字幕条只在静帧里盖上，不进成片
+window.示意={人头:[[0,'平时']],字幕:[[0,9,'字幕在这一条，别放东西']]};
+let c; window.init=async s=>{ c=$('div','card','left:80px;top:200px;width:900px;height:420px'); c.append($('div','a nw','left:80px;top:62px;font-size:72px;font-weight:800','先放一句结论')); r.append(c) };
+window.frame=async i=>{ const t=i/30; drop(c,P(t,.2,.75),{rot:-1.2}) };
+</script>

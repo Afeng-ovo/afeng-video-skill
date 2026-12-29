@@ -1,0 +1,21 @@
+// 把一个公开网页截成高清图：node 截网页.mjs 网址 出.png [--宽 1200] [--倍 3] [--从 "页面里的一句话"] [--高 1400] [--只 "CSS选择器"] [--去 "选择器,选择器"] [--整页] [--划 "要标的那句话" …]
+// --从：滚到含这句话的那一段，前后留一点；--只：只截这个元素。常见的同意条、弹窗、固定顶栏会先藏掉（只在截图里藏，不点同意）
+// --划：顺手把这句话在图里的位置记到 出.json（每行一个框，像素），给划线标亮用；可以写好几句
+// 打不开、要登录、要验证码的直接报错退出，不绕
+import {puppeteer,CHROME} from './环境.mjs';
+const a=process.argv.slice(2), o=(k,d)=>{ const i=a.indexOf('--'+k); return i<0?d:a[i+1] }, [url,out]=a, W=+o('宽',1200), H=+o('高',1400);
+const b=await puppeteer.launch({executablePath:CHROME,headless:'new',args:['--hide-scrollbars','--lang=zh-CN','--force-color-profile=srgb']}); const p=(await b.pages())[0]; let code=0;
+try{ await p.setUserAgent((await b.userAgent()).replace('Headless','')); await p.setViewport({width:W,height:H,deviceScaleFactor:+o('倍',3)});
+ const r=await p.goto(url,{waitUntil:'load',timeout:40000}); if(r&&r.status()>=400) throw Error('网站返回 '+r.status()); await new Promise(r=>setTimeout(r,1800));
+ await p.evaluate(async()=>{ for(let y=0;y<Math.min(document.body.scrollHeight,20000);y+=900){ scrollTo(0,y); await new Promise(r=>setTimeout(r,60)) } scrollTo(0,0) });
+ const 藏=await p.evaluate(去=>{ let n=0; const 词=/cookie|consent|gdpr|onetrust|didomi|truste|newsletter|subscribe-?(modal|bar)|paywall-?bar|banner-?ad/i; for(const e of document.querySelectorAll('body *')){ const s=getComputedStyle(e), id=(e.id+' '+(e.className?.baseVal??e.className)).toString(); if((s.position==='fixed'||s.position==='sticky')||(词.test(id)&&e.offsetHeight<innerHeight&&(+s.zIndex>10||s.position==='absolute'))){ e.style.setProperty('display','none','important'); n++ } } if(去) for(const e of document.querySelectorAll(去)) { e.style.setProperty('display','none','important'); n++ } document.documentElement.style.overflow=document.body.style.overflow='visible'; return n },o('去',''));
+ const 句=o('从',''), 只=o('只',''); let clip=null;
+ if(只){ const e=await p.$(只); if(!e) throw Error('页面里没有 '+只); await e.screenshot({path:out}) }
+ else { if(句){ const y=await p.evaluate(s=>{ const n=x=>x.replace(/[\s\u00a0]+/g,' ').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').toLowerCase(); let 小=null; for(const e of document.querySelectorAll('p,li,h1,h2,h3,h4,td,blockquote,span,div,a')) if(n(e.textContent).includes(n(s))&&(!小||e.textContent.length<小.textContent.length)&&e.offsetHeight) 小=e; return 小?小.getBoundingClientRect().top+scrollY:null },句); if(y==null) throw Error('页面里没找到：'+句); clip={x:0,y:Math.max(0,y-H*.3),width:W,height:H} }
+  const 划=a.flatMap((x,i)=>x==='--划'?a.slice(i+1).slice(0,(k=>k<0?99:k)(a.slice(i+1).findIndex(y=>y.startsWith('--')))):[]);
+  if(划.length){ const 倍=+o('倍',3), oy=clip?clip.y:0, 行=await p.evaluate((句们,oy,倍)=>{ const n=c=>/[\s\u00a0]/.test(c)?'':c.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').toLowerCase(); const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.offsetHeight&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(x.parentElement.tagName)?1:2}); let 串='',位=[],x; while(x=w.nextNode()) for(let i=0;i<x.data.length;i++){ const c=n(x.data[i]); if(c){ 串+=c; for(const _ of c) 位.push([x,i]) } }
+    return 句们.map(q=>{ const k=[...q].map(n).join(''), at=串.indexOf(k); if(at<0) return null; const r=document.createRange(); r.setStart(...位[at]); const e=位[at+k.length-1]; r.setEnd(e[0],e[1]+1); const L=[]; for(const b of r.getClientRects()){ if(b.width<2) continue; const l=L.find(l=>Math.abs(l[1]+l[3]/2-(b.top+b.height/2))<b.height*.6); if(l){ const R=Math.max(l[0]+l[2],b.right), T=Math.min(l[1],b.top), B=Math.max(l[1]+l[3],b.bottom); l[0]=Math.min(l[0],b.left); l[2]=R-l[0]; l[1]=T; l[3]=B-T } else L.push([b.left,b.top,b.width,b.height]) } return L.map(([x,y,w,h])=>[x,y+scrollY-oy,w,h].map(v=>Math.round(v*倍))) }) },划,oy,倍);
+   划.forEach((q,i)=>{ if(!行[i]) console.log('没找到要标的：'+q) }); const fs=await import('fs'); fs.writeFileSync(out.replace(/\.\w+$/,'')+'.json',JSON.stringify(划.map((q,i)=>({话:q,行:行[i]})))) }
+  await p.screenshot(a.includes('--整页')?{path:out,fullPage:true}:clip?{path:out,clip,captureBeyondViewport:true}:{path:out}) }
+ console.log(out,'｜',await p.title(),'｜',p.url(),'｜藏了',藏,'块') }catch(e){ console.log('没截到：'+String(e.message||e).slice(0,200)); code=1 }
+await Promise.race([b.close(),new Promise(r=>setTimeout(r,3000))]); b.process()?.kill('SIGKILL'); process.exit(code);

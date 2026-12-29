@@ -1,0 +1,10 @@
+// 找电脑上的 Chrome、ffmpeg、puppeteer-core 和技能文件夹。找不到就用环境变量指给它：KIT_CHROME、KIT_FFMPEG、KIT_NODE_MODULES
+import {createRequire} from 'module'; import {fileURLToPath,pathToFileURL} from 'url'; import {spawnSync} from 'child_process'; import fs from 'fs'; import path from 'path'; import os from 'os';
+export const 家=path.dirname(fileURLToPath(import.meta.url));
+const 记=path.join(家,'技能位置.txt'); // 装到本期.py 写的，记着技能装在哪
+export const 技能=[fs.existsSync(记)?fs.readFileSync(记,'utf8').trim():'',path.resolve(家,'../..'),path.join(os.homedir(),'.gemini/config/skills/video-animation'),path.join(os.homedir(),'.claude/skills/video-animation')].find(p=>p&&fs.existsSync(path.join(p,'SKILL.md')))||path.resolve(家,'../..');
+const 停=s=>{ console.error(s); process.exit(2) }, 有=n=>spawnSync(process.platform==='win32'?'where':'which',[n],{encoding:'utf8'}).stdout?.split(/\r?\n/)[0].trim();
+export const puppeteer=(()=>{ for(const d of [process.env.KIT_NODE_MODULES,path.join(技能,'node_modules'),path.join(家,'node_modules')].filter(Boolean)) try{ return createRequire(pathToFileURL(d+path.sep))('puppeteer-core') }catch(e){ if(e.code!=='MODULE_NOT_FOUND') throw e } 停(`缺 puppeteer-core。到技能文件夹里装一次：cd "${技能}" && npm install`) })();
+export const CHROME=[process.env.KIT_CHROME,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',process.env.LOCALAPPDATA&&path.join(process.env.LOCALAPPDATA,'Google/Chrome/Application/chrome.exe'),'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe',有('google-chrome'),有('chromium'),有('chrome'),有('msedge')].find(p=>p&&fs.existsSync(p))||停('没找到 Chrome 或 Edge。装一个，或者用 KIT_CHROME 写它的路径');
+export const FF=process.env.KIT_FFMPEG||有('ffmpeg')||停('没找到 ffmpeg。Mac 上 brew install ffmpeg，或者用 KIT_FFMPEG 写它的路径');
+export const 显卡=process.platform==='darwin'?['--use-angle=metal']:[], PY=process.platform==='win32'?'python':'python3';
