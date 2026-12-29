@@ -199,17 +199,55 @@ def split_chunks(text, max_units=15.0):
             if cur_s < b:
                 final_spans.append((cur_s, b))
 
-    # 避免末尾出现 1-3 字孤儿句（合并到上一条，前提是总长 <= max_units + 3）
-    merged = []
+    # 避免出现 1-3 字孤儿句：绝不跨强句界（。！？；\n）合并；序数/起句词并入下一条而非上一条
+    lead_re = re.compile(r"^(第[一二三四五六七八九十0-9]+|首先|其次|最后|另外|但是|不过|而且|所以)$")
+    raw_items = []
     for a, b in final_spans:
         clean = re.sub(r"\s+", " ", text[a:b]).strip()
-        if not clean:
+        if clean:
+            raw_items.append([a, b, clean])
+
+    def has_strong_break(i_prev_end, i_next_start):
+        between = text[i_prev_end:i_next_start]
+        return bool(re.search(r"[。！？!?；;\n]", between))
+
+    def join_text(left, right, comma=False):
+        if comma:
+            return f"{left}，{right}"
+        if (re.search(r"[A-Za-z0-9]$", left) and re.search(r"^[A-Za-z0-9\u4e00-\u9fff]", right)) or (
+            re.search(r"[\u4e00-\u9fff]$", left) and re.search(r"^[A-Za-z0-9]", right)
+        ):
+            return f"{left} {right}"
+        return left + right
+
+    merged = []
+    i = 0
+    while i < len(raw_items):
+        a, b, clean = raw_items[i]
+        # 若当前是短起句/序数词且后面有同句内容，向前并入下一条
+        if (
+            lead_re.match(clean)
+            and i + 1 < len(raw_items)
+            and not has_strong_break(b, raw_items[i + 1][0])
+            and visual_len(clean) + visual_len(raw_items[i + 1][2]) <= max_units + 3.0
+        ):
+            na, nb, ntxt = raw_items[i + 1]
+            raw_items[i + 1] = [a, nb, join_text(clean, ntxt, comma=True)]
+            i += 1
             continue
-        if merged and visual_len(clean) <= 3.5 and visual_len(merged[-1][2]) + visual_len(clean) <= max_units + 3.0:
+        # 仅在同一强句内部、且非起句词时，把 <=3.5 字尾孤儿合并到上一条
+        if (
+            merged
+            and visual_len(clean) <= 3.5
+            and not lead_re.match(clean)
+            and not has_strong_break(merged[-1][1], a)
+            and visual_len(merged[-1][2]) + visual_len(clean) <= max_units + 3.0
+        ):
             pa, _, ptxt = merged[-1]
-            merged[-1] = (pa, b, ptxt + " " + clean if re.match(r"[A-Za-z0-9]$", ptxt) and re.match(r"^[A-Za-z0-9]", clean) else ptxt + clean)
+            merged[-1] = (pa, b, join_text(ptxt, clean))
         else:
             merged.append((a, b, clean))
+        i += 1
     return merged
 
 
